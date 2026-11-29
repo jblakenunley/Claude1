@@ -160,3 +160,21 @@ Template:
 **Registry:** no scores.
 **Doctrine change:** §6 v1.4 secrets rules; §10 keyed-source rule. Queue #26 added, #18 amended.
 **Cost:** tokens not reported; fetch subagents 136.7k.
+
+## Day 11 — Keeping pins current (2026-11-29, cycle 1)
+**Exercise:** Dependabot against Renovate for our SHA pins, from docs, GitHub docs source and advisories; config check on 27 branches. Scout 2026-11-28 was current (11 of 28 repos with errors), without either tool.
+**Findings:**
+- No Dependabot or Renovate config surfaced on any branch.
+- Recommend Dependabot version updates (queue #27): no fee surfaced, [no included minutes used](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-on-actions), no new third-party grant. Estimate: at most about 10 grouped PRs a year (Day 7 release days).
+- It [updates SHA version comments](https://github.blog/changelog/2022-10-31-dependabot-now-updates-comments-in-github-actions-workflows-referencing-action-versions/) and [waits 3 days](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown/) by default.
+- It sends [no alerts for SHA pins](https://docs.github.com/en/actions/reference/security/secure-use.md).
+- It reads the [default branch](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) unless told otherwise.
+- Renovate is free hosted or CLI; [Enterprise up to $250](https://www.mend.io/pricing/) per developer yearly. Its hosted app takes [write on code and workflows](https://docs.renovatebot.com/security-and-permissions/).
+- Renovate before 44.3.1 let digest updates [skip `minimumReleaseAge`](https://github.com/renovatebot/renovate/security/advisories/GHSA-g4qr-hw2h-687r). [Advisory search](https://github.com/github/advisory-database) surfaced six critical-rated unreviewed entries; each names a fix, 44.60.1 or earlier.
+- Both update `actions.lock` ([Dependabot](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles)); Renovate's support is [experimental](https://docs.renovatebot.com/modules/manager/github-actions/). No locked run observed.
+- Rubric: the entry rule admits no application or Action (Adoption blank).
+- Route: web-fetch and code search. Scorecard fetch refused for both and searches surfaced no record; both added to watchlist. Upkeep unscored: the git route leaves session scope.
+**Feed load:** feed 2026-11-28: 9,927 rows read, 24 new (Treasury 14, FRED 10), ledger 13,904; SEC-EDGAR failed (NVDA HTTP 403, queue #3). Saved `ledger-2026-11-29.db.gz`, hash verified.
+**Registry:** Fit only: Dependabot 3, Renovate 2 (posture U).
+**Doctrine change:** §6 v1.5: every pin needs a named update route; advisories stay separate. Queue #27 added.
+**Cost:** tokens not reported; fetch subagents 305.9k.

@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -288,6 +288,23 @@ shows it fire. (6) Do not count GitHub's scanning of Actions logs as a backstop:
 announced for enterprises with Secret Protection or Advanced Security, reads logs for provider patterns, and does not mention free personal
 repositories. (7) The live secret-bearing job does not pass all of this
 today (queue #26); tools in use stay.
+
+*Note 2026-11-29 (Day 11, LEARNING_LOG).* **Rubric v1.5: every pin has a named update route.** (1) Recommended route, awaiting Blake's
+yes (queue #27): Dependabot version updates, ecosystem `github-actions`, directory `/`, grouped, with a stated cooldown. It
+[rewrites the version comment](https://github.blog/changelog/2022-10-31-dependabot-now-updates-comments-in-github-actions-workflows-referencing-action-versions/)
+on SHA pins, so every pin keeps one (Renovate also [disables a bare SHA](https://docs.renovatebot.com/modules/manager/github-actions/) by default). Runs on standard
+runners [do not count against included minutes](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-on-actions). (2) An update route is not an advisory
+route: Dependabot "will not create alerts for actions pinned to SHA values" ([secure use](https://docs.github.com/en/actions/reference/security/secure-use.md)), so the Day 9 advisory search stays
+until queue #23 ships. (3) Release age is set in config, not assumed: Dependabot's [default is 3 days](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown/),
+for version updates only; Renovate before 44.3.1 let digest updates [bypass `minimumReleaseAge`](https://github.com/renovatebot/renovate/security/advisories/GHSA-g4qr-hw2h-687r).
+Day 14 sets the house number. (4) Both read the default branch unless configured otherwise ([`target-branch`](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference),
+[`baseBranchPatterns`](https://docs.renovatebot.com/configuration-options/)), so a side-branch workflow has no update route by default: retire it or configure one. (5) An update bot is vetted
+on the write grant it holds: Mend's hosted app asks for write on code and workflows among others ([permissions](https://docs.renovatebot.com/security-and-permissions/)), and
+self-hosting uses [a token or app of one's own](https://docs.renovatebot.com/modules/platform/github/). Renovate is the one to re-weigh if tags must be pinned to SHAs
+automatically ([preset](https://docs.renovatebot.com/modules/manager/github-actions/) `helpers:pinGitHubActionDigests`) or many branches matched by pattern. (6) Both can update `actions.lock`
+(Renovate's support is [experimental](https://docs.renovatebot.com/modules/manager/github-actions/); Dependabot [does not onboard](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles) a workflow). SHA pins stay the rule until a locked
+run and a mismatch have been observed (queue #12). (7) Open for Day 14: the v1.1 entry rule needs four scores, and Adoption has no
+route for an application or Action, so as written none can enter.
 
 ## 7. Run contract — state back before any run of size
 

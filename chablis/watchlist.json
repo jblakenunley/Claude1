@@ -112,6 +112,14 @@
     {
       "repo": "polygon-io/client-python",
       "category": "market-data"
+    },
+    {
+      "repo": "dependabot/dependabot-core",
+      "category": "pin-updates"
+    },
+    {
+      "repo": "renovatebot/renovate",
+      "category": "pin-updates"
     }
   ]
 }
