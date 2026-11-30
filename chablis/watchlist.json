@@ -120,6 +120,14 @@
     {
       "repo": "renovatebot/renovate",
       "category": "pin-updates"
+    },
+    {
+      "repo": "zizmorcore/zizmor",
+      "category": "workflow-analysis"
+    },
+    {
+      "repo": "rhysd/actionlint",
+      "category": "workflow-analysis"
     }
   ]
 }

@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -305,6 +305,23 @@ automatically ([preset](https://docs.renovatebot.com/modules/manager/github-acti
 (Renovate's support is [experimental](https://docs.renovatebot.com/modules/manager/github-actions/); Dependabot [does not onboard](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles) a workflow). SHA pins stay the rule until a locked
 run and a mismatch have been observed (queue #12). (7) Open for Day 14: the v1.1 entry rule needs four scores, and Adoption has no
 route for an application or Action, so as written none can enter.
+
+*Note 2026-11-30 (Day 12, LEARNING_LOG).* **Rubric v1.6: no expression in script text; a detector's coverage is read, not assumed.** (1) In a
+1+Claude workflow no `${{ }}` expression sits in `run:` or an `actions/github-script` `script:`. Set it in `env:` and use the shell's own quoted variable,
+"that is, not *${{ env.VAR }}*" ([CodeQL](https://codeql.github.com/codeql-query-help/actions/actions-code-injection-medium/)). This widens the v1 line:
+GitHub's potentially untrusted context endings include `ref` and `name`, and it names branch names as a source
+([GHES 3.20 docs](https://docs.github.com/en/enterprise-server@3.20/actions/concepts/security/script-injections)). A branch filter or prefix
+test fixes the start of a name, not the rest. (2) A clean actionlint run or a Scorecard Dangerous-Workflow 10 does not clear a workflow.
+actionlint's built-in list under `github` holds `head_ref` and `event.*` paths only
+([expr_insecure.go](https://www.github.com/rhysd/actionlint/blob/main/expr_insecure.go), read in full 2026-11-30), and Scorecard's matcher as quoted
+from an older commit in [issue 3915](https://github.com/ossf/scorecard/issues/3915) does the same; its current source was not read. (3) Audit method:
+parse every workflow version on every branch for expressions in script text, with zizmor `--offline` as the cross-check. zizmor is a candidate, not
+entered (v1.1 entry rule: Adoption, Upkeep and Security blank); use 1.28.0 or later
+([GHSA-f42p-wjw5-97qh](https://github.com/advisories/GHSA-f42p-wjw5-97qh) affects 1.27.0). (4) A run uses the workflow file at the event's commit
+(Day 10), so a fix to a push-triggered workflow also restricts or renames its trigger; older commits keep the old file. (5) GitHub blocks
+`pull_request_target` by default in public repositories from 2026-12-02 unless an Actions event policy allows it
+([changelog](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/)). Adding the trigger or such a policy is
+Blake's call. Repo items are in the private recon folder (queue #28).
 
 ## 7. Run contract — state back before any run of size
 

@@ -178,3 +178,21 @@ Template:
 **Registry:** Fit only: Dependabot 3, Renovate 2 (posture U).
 **Doctrine change:** §6 v1.5: every pin needs a named update route; advisories stay separate. Queue #27 added.
 **Cost:** tokens not reported; fetch subagents 305.9k.
+
+## Day 12 — Workflow injection (2026-11-30, cycle 1)
+**Exercise:** Parsed all 11 workflow versions on 27 branches for triggers and script-text expressions; cross-checked with zizmor 1.33.1 offline and six local fixtures. Scout 2026-11-29 was current (11 of 30 repos with errors). Second repo: search returned only Claude1 and no repository-listing tool was available, so none was checked.
+**Findings:**
+- No version triggers on `pull_request_target`, pull request, issue, comment or `workflow_run`.
+- GitHub [blocks `pull_request_target` by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) in public repositories from 2026-12-02.
+- GitHub's [untrusted context endings](https://docs.github.com/en/enterprise-server@3.20/actions/concepts/security/script-injections) include `ref` and `name`; it shows a hostile branch name.
+- The safe form is an [environment variable read by the shell](https://codeql.github.com/codeql-query-help/actions/actions-code-injection-medium/), not `${{ env.X }}`.
+- zizmor flagged five of five unsafe fixtures and passed the safe one.
+- actionlint's [built-in list](https://www.github.com/rhysd/actionlint/blob/main/expr_insecure.go) covers only `github.head_ref` and `github.event.*`; Scorecard's matcher, [as quoted at an older commit](https://github.com/ossf/scorecard/issues/3915), likewise.
+- Events made with `GITHUB_TOKEN` [start no new run](https://docs.github.com/en/actions/concepts/security/github_token), with listed exceptions.
+- zizmor 1.27.0 [logged GitHub tokens](https://github.com/advisories/GHSA-f42p-wjw5-97qh) at debug level; fixed 1.28.0.
+- Results for this repo's script text are in the private recon folder.
+- actionlint was not run: the permission check refused the install. Two Scorecard pages were rate-limited.
+**Feed load:** feed 2026-11-29: 9,903 rows read, 0 new, ledger 13,904; SEC-EDGAR failed (NVDA HTTP 403, 11 of 11 feeds, queue #3). Saved `ledger-2026-11-30.db.gz`, hash verified.
+**Registry:** Security: Dependabot 3, Renovate 2. zizmor Fit 3; actionlint evidence only. Both added to the watchlist.
+**Doctrine change:** §6 v1.6: no expression in script text; detector coverage is read; trigger restricted with the fix. Queue #28 added.
+**Cost:** tokens not reported; fetch and lookup subagents 222.1k.
