@@ -196,3 +196,20 @@ Template:
 **Registry:** Security: Dependabot 3, Renovate 2. zizmor Fit 3; actionlint evidence only. Both added to the watchlist.
 **Doctrine change:** §6 v1.6: no expression in script text; detector coverage is read; trigger restricted with the fix. Queue #28 added.
 **Cost:** tokens not reported; fetch and lookup subagents 222.1k.
+
+## Day 13 — Actions cost (2026-12-01, cycle 1)
+**Exercise:** Timed the 79 runs the Actions API lists (2026-11-06 to 12-01, one job each) and read GitHub's billing pages. Scout 2026-11-30 was current (15 of 32 repos with Scorecard errors).
+**Findings:**
+- Scout, 12 scheduled runs: 47–82 s, median 64; 20 rounded minutes. The 32-repo run took 82 s.
+- Scheduled runs, 11-19 to 11-30 averages: about 118 rounded minutes per 30 days (feed 30, scout 50, morning brief 38). One run each at its timeout would be 1,350.
+- All 79 runs: 112 rounded minutes, 0 billable.
+- Public-repo standard runners are free; private repos get [a dollar allowance](https://docs.github.com/en/billing/concepts/product-billing/github-actions): Free $12, Pro $18.
+- Jobs [round up](https://docs.github.com/en/billing/reference/actions-runner-pricing); at $0.006, $12 is 2,000 Linux minutes, as the [pricing page](https://github.com/pricing) shows.
+- Estimate for a private repo: 118 is 5.9% of 2,000; the read/write split (queue #25) makes it about 208. Account plan and other usage not read.
+- Private runners are [half the size](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) (2 CPU, 8 GB).
+- The self-hosted charge is [postponed](https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/).
+- Scheduled starts on 11-30 ran 12.7–13.2 h late, each workflow's longest.
+**Feed load:** feed 2026-11-30: 11,808 rows read, 1,929 new (CFTC 1,905, report date 11-24; Treasury 14; FRED 10), ledger 15,833; SEC-EDGAR failed (NVDA HTTP 403, 12 of 12 feeds, queue #3). Saved `ledger-2026-12-01.db.gz`, hash verified.
+**Registry:** no scores.
+**Doctrine change:** §6 v1.7: cost is rounded job minutes at the repo's visibility. §10: an earlier cron no longer suffices. Queue #8, #13, #25 annotated.
+**Cost:** tokens not reported; fetch subagents 116.2k.

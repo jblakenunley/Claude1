@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -323,6 +323,24 @@ entered (v1.1 entry rule: Adoption, Upkeep and Security blank); use 1.28.0 or la
 ([changelog](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/)). Adding the trigger or such a policy is
 Blake's call. Repo items are in the private recon folder (queue #28).
 
+*Note 2026-12-01 (Day 13, LEARNING_LOG).* **Rubric v1.7: a workflow's cost is rounded job minutes, priced at the repo's
+visibility.** (1) Terms read 2026-12-01: standard GitHub-hosted runners in public repositories, and self-hosted runners, are free.
+A private repository draws on the account's monthly allowance, "expressed as a monetary amount, not a fixed number of minutes or other usage
+units": GitHub Free $12, Pro $18, and without a valid payment method usage is blocked once it is consumed
+([billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)). "GitHub rounds the minutes and partial
+minutes each job uses up to the nearest whole minute", and Linux 2-core is $0.006 a minute
+([runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)), so $12 is 2,000 such minutes, the figure
+the [pricing page](https://github.com/pricing) shows. At the listed rates $12 is 1,200 Windows 2-core or about 193 macOS minutes.
+(2) Estimate from job `started_at` and `completed_at` (Actions API): each job rounded up, times runs. The run timing endpoint gave
+0 billable ms for all 79 runs here, so it cannot size a private move. (3) Every added job costs at least one minute in a private
+repository. The Day 8 read/write split stays; there it adds about one minute per workflow run (estimate: about 208 minutes per
+30 days against 118 for the three live workflows, scheduled runs only) and costs nothing in this public repo. (4) Times measured
+here come from 4 CPU / 16 GB runners; a private repository's `ubuntu-latest` is 2 CPU / 8 GB
+([runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)), so re-measure after any move. (5) The
+announced $0.002-a-minute self-hosted charge reads as
+[postponed](https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/),
+with no new date on the pages read.
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -402,6 +420,10 @@ key as a `&key=` query parameter ([user guide](https://www.census.gov/data/devel
 2026-05-14, no header alternative on that page), and `feed.py` writes request URLs into every row and the manifest, which are committed to a
 public branch. The adapter therefore builds the recorded URL without the key, redacts error text, records `auth_ref` and never the value, and
 shows this in `selftest` with a fake key before the secret is set.
+
+*Note 2026-12-01 (Day 13, LEARNING_LOG).* A cron 10 h earlier, offered in the Day 1 note, is no longer enough. It leaves
+about 11.2 h before the 11:53Z lesson, and 2 of the latest 12 scheduled feed runs started later than that (11.5 h on
+2026-11-23, 13.0 h on 2026-11-30). Use the other route named there, the push trigger (queue #13, after #28).
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
