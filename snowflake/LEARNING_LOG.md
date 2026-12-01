@@ -119,3 +119,12 @@ Items 1–8 block delivery; 9–10 score the archive. Report a 14-day pass rate 
 **Fix:** Add items 2–4 and 7 to `check_edition` (data file and last three edition records as inputs), make the 11-06 sample a regression case, and write `factcheck` as item results.
 **Doctrine change:** §6 — see Amendments.
 **Sources:** [Anthropic — Demystifying evals for AI agents (Jan 2026)](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## 2026-12-01 — Cycle 1, Day 14: Observability
+**System:** morning-brief (`morning-brief-data.yml` run history via the Actions API, `mb-data` logs and data files 11-06 to 11-30, the playbook `editions` records)
+**Finding:** Every data run is green with "0 validation issues"; three faults went unflagged. (1) No consumer. The last edition record is 11-17, and the last `mb-trigger-*` push run is 11-17 (the edition task has been disabled since that day). Since then the workflow ran 13 times, about 97 fetches each, for no edition; nothing reconciles production with consumption. (2) The backup is never on time. The 4:30am cron (11:30 UTC) started between 16:55 and 00:11 UTC on every scheduled run, 5.4 to 12.7 hours late. Always after the 5:33am edition, so it never served a paper. GitHub says scheduled runs can be delayed under load. (3) A dead source reads as health. RSS The TRADE failed on every run checked from 11-11 to 11-30, but the log shows it only as "96/97 fetches ok".
+**Minimum signal:** a check that sits outside the pipeline, plus four numbers: edition record present by 06:30 MT; age of the data at render time (≤ 2 h); per-source consecutive failures (alert at 3); weekday story count against its 14-day median (alert below 70%).
+**Risk:** The owner learns the paper stopped, or ran on stale data, only by noticing it himself.
+**Fix:** A watchdog step at 06:30 MT that reads `editions/TODAY` and `mb-data` and fails loudly when any signal trips. Pause the cron, or move it to 05:15 MT, while the edition task is off.
+**Doctrine change:** §6 — see Amendments.
+**Sources:** [GitHub Actions API, workflow runs](https://docs.github.com/en/rest/actions/workflow-runs); [GitHub community — no assurance on scheduled jobs](https://github.com/orgs/community/discussions/27130)
