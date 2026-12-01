@@ -77,3 +77,22 @@ Run: `python -m desk backtest --start 2005-01-01`, 2026-12-01, on data through 2
 - **Excluded:** cash interest, which adds roughly the T-bill rate on unused margin.
 - **Carry:** weak since 2005, with Sharpe 0.18 alone. Trend carried the book.
 - **Robustness:** buffer 0.05–0.2 changes Sharpe by under 0.03. $250k capital gives Sharpe 0.59.
+
+## Short-horizon alpha search, run 1 (2026-12-01)
+
+Run with `python -m desk.research.shortterm`. Seven candidates were fixed in
+advance. Discovery window 1990–2009, holdout 2010–2024/03, costs included.
+Alpha is measured against S&P 500 futures and the trend book, with Newey-West t-stats.
+
+| Candidate | Holdout alpha t | Verdict |
+|---|---|---|
+| Month-end Treasuries: long ZT/ZF/ZN/ZB/UB over the last 5 trading days | 4.24 (Sharpe 1.10, corr to trend book 0.01) | Survives. Published (Hartley & Schwarz, 2019); 2021–2023 negative after publication |
+| Equity pullback above the 200-day average | 0.38 | No alpha beyond equity beta |
+| Turn of month, equity indices | −0.74 | Dead, consistent with Maberly & Waggoner (2000) |
+| Time-series reversal 1d and 5d | negative | Dead |
+| Cross-sectional reversal 5d | unstable sign | Contaminated by asynchronous daily stamps |
+| Cross-sectional momentum 20d | negative | Dead |
+
+Daily public data cannot test anything faster than a day cleanly: the series'
+timestamps are not synchronized settlements. The next search needs intraday bars
+(handoff item 9).
