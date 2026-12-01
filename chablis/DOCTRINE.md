@@ -1,7 +1,7 @@
 # Chablis doctrine
 
 The overarching instructions for Chablis. Section 6, the tool rubric, is
-amended by the daily learning path. Every amendment is dated and traced to a
+amended by dated notes. Every amendment is dated and traced to a
 log entry.
 
 ---
@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note).*
+*Amended by dated notes. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).

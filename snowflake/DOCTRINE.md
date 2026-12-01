@@ -3,7 +3,7 @@
 Source: *A Practical Guide to AI Agents: Key agentic AI concepts, use cases and
 considerations to drive ROI*, Snowflake Inc., December 2025 (21 pp.). Distilled
 and paraphrased here as working doctrine; not a reproduction. Amended by the
-daily learning path — every amendment is dated and traced to a log entry.
+dated notes — every amendment is dated and traced to a log entry.
 
 ---
 

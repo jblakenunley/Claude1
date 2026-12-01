@@ -8,9 +8,6 @@ commitment.
 |---|---|
 | `../.claude/agents/salesforce.md` | Agent definition (Claude Code subagent), including the panel protocol |
 | `DOCTRINE.md` | Salesforce's published architect guidance, distilled; review protocol; known gaps |
-| `LEARNING_PATH.md` | 30-day daily curriculum, run against real systems |
-| `LEARNING_LOG.md` | Dated findings, one per lesson |
-| `progress.json` | Where the path stands |
 
 ## Use
 

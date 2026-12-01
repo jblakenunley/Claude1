@@ -7,8 +7,6 @@ tool quality and selection. "Chablis exists to connect you to data."
 |---|---|
 | `../.claude/agents/chablis.md` | Agent definition (Claude Code subagent) |
 | `DOCTRINE.md` | The overarching instructions and the tool rubric (§6) |
-| `LEARNING_PATH.md` | 30-day curriculum on GitHub tool quality and selection |
-| `LEARNING_LOG.md` | Dated findings, one per lesson |
 | `TOOL_REGISTRY.md` | Every tool vetted: scores, evidence, review dates |
 | `watchlist.json` | Repos the nightly scout pulls signals for |
 | `scout.py` | Signal collector and Actions pin audit (stdlib, no model) |
@@ -17,7 +15,6 @@ tool quality and selection. "Chablis exists to connect you to data."
 | `ledger/schema.sql` | Shared ledger schema, including the market data tables |
 | `feed/feed.py` | Market data feed: public lane (US-government sources), private lane (crypto, Yahoo, Massive), ledger loader |
 | `feed/feed_config.json` | Which series, contracts and companies the feed pulls |
-| `progress.json` | Where the path stands |
 
 ## Use
 
