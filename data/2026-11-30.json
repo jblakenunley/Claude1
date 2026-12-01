@@ -1,0 +1,1109 @@
+{
+ "schema": 2,
+ "paper": {
+  "date": "2026-11-30",
+  "issue": "064",
+  "weekday": "Monday",
+  "snow": {
+   "stations": [
+    {
+     "id": 542,
+     "name": "Independence Pass",
+     "swe_in": 3.8,
+     "depth_in": 17.0,
+     "pct_median": 88,
+     "swe_24h_in": -0.1,
+     "depth_24h_in": -1.0
+    },
+    {
+     "id": 737,
+     "name": "Schofield Pass",
+     "swe_in": 6.4,
+     "depth_in": 25.0,
+     "pct_median": 89,
+     "swe_24h_in": 0.1,
+     "depth_24h_in": -1.0
+    },
+    {
+     "id": 618,
+     "name": "McClure Pass",
+     "swe_in": 1.4,
+     "depth_in": 4.0,
+     "pct_median": 50,
+     "swe_24h_in": 0.0,
+     "depth_24h_in": 0.0
+    },
+    {
+     "id": 669,
+     "name": "North Lost Trail",
+     "swe_in": 2.7,
+     "depth_in": 11.0,
+     "pct_median": 93,
+     "swe_24h_in": 0.0,
+     "depth_24h_in": 0.0
+    },
+    {
+     "id": 556,
+     "name": "Kiln",
+     "swe_in": 2.6,
+     "depth_in": 14.0,
+     "pct_median": 100,
+     "swe_24h_in": 0.0,
+     "depth_24h_in": 1.0
+    },
+    {
+     "id": 547,
+     "name": "Ivanhoe",
+     "swe_in": 3.5,
+     "depth_in": 16.0,
+     "pct_median": 100,
+     "swe_24h_in": -0.1,
+     "depth_24h_in": -1.0
+    },
+    {
+     "id": 369,
+     "name": "Brumley",
+     "swe_in": 3.4,
+     "depth_in": 19.0,
+     "pct_median": 131,
+     "swe_24h_in": 0.0,
+     "depth_24h_in": -1.0
+    }
+   ],
+   "median_depth_in": 16.0,
+   "median_swe_in": 3.4,
+   "new_24h_in": 0,
+   "indep_swe_in": 3.8,
+   "indep_pct_median": 88
+  },
+  "summit": {
+   "name": "Aspen Mountain summit",
+   "elev_ft": 10850,
+   "days": [
+    {
+     "date": "2026-11-30",
+     "day": "Mon",
+     "high_f": 27,
+     "pop_pct": 6,
+     "low_f": 21
+    },
+    {
+     "date": "2026-12-01",
+     "day": "Tue",
+     "high_f": 31,
+     "pop_pct": 4,
+     "low_f": 23
+    },
+    {
+     "date": "2026-12-02",
+     "day": "Wed",
+     "high_f": 32,
+     "snow_day": "about 1 in",
+     "pop_pct": 87,
+     "low_f": 22,
+     "snow_night": "1–2 in"
+    },
+    {
+     "date": "2026-12-03",
+     "day": "Thu",
+     "high_f": 28,
+     "snow_day": "0 in",
+     "pop_pct": 27,
+     "low_f": 18
+    },
+    {
+     "date": "2026-12-04",
+     "day": "Fri",
+     "high_f": 31,
+     "pop_pct": 28,
+     "low_f": 22
+    }
+   ],
+   "next48h": {
+    "text": "none",
+    "low_in": 0.0,
+    "high_in": 0.0,
+    "when": null
+   }
+  },
+  "aspen_mountains": [
+   {
+    "name": "Aspen Mountain",
+    "next48h": "none"
+   },
+   {
+    "name": "Aspen Highlands",
+    "status": "Opens 12 Dec",
+    "next48h": "none"
+   },
+   {
+    "name": "Snowmass",
+    "next48h": "none"
+   },
+   {
+    "name": "Buttermilk",
+    "status": "Opens 12 Dec",
+    "next48h": "none"
+   },
+   {
+    "name": "Sunlight",
+    "next48h": "none"
+   }
+  ],
+  "mountains": [
+   {
+    "name": "Crested Butte",
+    "region": "Gunnison",
+    "depth_in": 10.0,
+    "depth_24h_in": 1.0,
+    "pct_median": 63,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Monarch",
+    "region": "Gunnison",
+    "depth_in": 15.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 106,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Ski Cooper",
+    "region": "Sawatch",
+    "status": "Opens 9 Dec",
+    "depth_in": 13.0,
+    "depth_24h_in": -2.0,
+    "pct_median": 56,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Vail",
+    "region": "Vail Valley",
+    "depth_in": 7.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 38,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Beaver Creek",
+    "region": "Vail Valley",
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Arapahoe Basin",
+    "region": "Summit",
+    "depth_in": 14.0,
+    "depth_24h_in": -2.0,
+    "pct_median": 38,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Keystone",
+    "region": "Summit",
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Breckenridge",
+    "region": "Summit",
+    "depth_in": 13.0,
+    "depth_24h_in": -2.0,
+    "pct_median": 57,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Copper",
+    "region": "Summit",
+    "depth_in": 8.0,
+    "depth_24h_in": 0.0,
+    "pct_median": 35,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Loveland",
+    "region": "Summit",
+    "depth_in": 11.0,
+    "depth_24h_in": -3.0,
+    "pct_median": 55,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Steamboat",
+    "region": "Northern",
+    "depth_in": 22.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 45,
+    "next48h": "none"
+   },
+   {
+    "name": "Winter Park",
+    "region": "Northern",
+    "depth_in": 8.0,
+    "depth_24h_in": -2.0,
+    "pct_median": 39,
+    "next48h": "none",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Wolf Creek",
+    "region": "Southwest",
+    "depth_in": 35.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 137,
+    "next48h": "1–3 in",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Telluride",
+    "region": "Southwest",
+    "depth_in": 12.0,
+    "depth_24h_in": 0.0,
+    "pct_median": 91,
+    "next48h": "under ½ in",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Purgatory",
+    "region": "Southwest",
+    "depth_in": 18.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 133,
+    "next48h": "1–2 in",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Silverton",
+    "region": "Southwest",
+    "status": "Opens 31 Dec",
+    "depth_in": 35.0,
+    "depth_24h_in": -1.0,
+    "pct_median": 177,
+    "next48h": "about 1 in",
+    "avalanche": "Moderate"
+   },
+   {
+    "name": "Powderhorn",
+    "region": "Grand Mesa",
+    "depth_in": 10.0,
+    "depth_24h_in": 0.0,
+    "pct_median": 76,
+    "next48h": "none"
+   }
+  ],
+  "avalanche_aspen": "Moderate",
+  "roads": [
+   {
+    "route": "Snowmass & Highlands",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Sunlight",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Vail & Beaver Creek",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Summit County",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Winter Park",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Steamboat",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Crested Butte",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Ski Cooper",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Monarch & Wolf Creek",
+    "verdict": "CAUTION",
+    "reason": "Road Construction MP 176 to 176.4"
+   },
+   {
+    "route": "Telluride & Purgatory",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   },
+   {
+    "route": "Independence Pass",
+    "verdict": "GO",
+    "reason": "Open, no incidents reported"
+   }
+  ],
+  "cdot_notice": true,
+  "markets": [
+   {
+    "name": "S&P 500",
+    "value": 7344.73,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 0.6
+   },
+   {
+    "name": "Dow",
+    "value": 50823.73,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 0.1
+   },
+   {
+    "name": "Nasdaq",
+    "value": 24479.21,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 1.4
+   },
+   {
+    "name": "Stoxx 600",
+    "value": 643.92,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 0.0
+   },
+   {
+    "name": "FTSE 100",
+    "value": 10695.16,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": -0.0
+   },
+   {
+    "name": "Nikkei",
+    "value": 60070.75,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 2.3
+   },
+   {
+    "name": "US 10-yr",
+    "value": 4.923,
+    "as_of": "2026-11-30",
+    "fmt": "yield",
+    "change_bp": -1
+   },
+   {
+    "name": "Dollar index",
+    "value": 104.42,
+    "as_of": "2026-11-30",
+    "fmt": "index",
+    "change_pct": 0.4
+   },
+   {
+    "name": "Euro",
+    "value": 1.0887,
+    "as_of": "2026-12-01",
+    "fmt": "fx",
+    "change_pct": -0.4
+   },
+   {
+    "name": "Brent",
+    "value": 88.0,
+    "as_of": "2026-11-30",
+    "fmt": "usd",
+    "change_pct": -7.8
+   },
+   {
+    "name": "Gold",
+    "value": 3643.5,
+    "as_of": "2026-11-30",
+    "fmt": "usd",
+    "change_pct": 0.1
+   },
+   {
+    "name": "Bitcoin",
+    "value": 59403.07,
+    "as_of": "2026-12-01",
+    "fmt": "usd",
+    "change_pct": -0.9
+   }
+  ],
+  "sources": [
+   "NRCS SNOTEL 30 Nov",
+   "NWS 30 Nov 3:51pm",
+   "CAIC via avalanche.org",
+   "COtrip 30 Nov 5:11pm",
+   "Yahoo Finance"
+  ]
+ },
+ "archive": {
+  "generated_at": "2026-12-01T00:11:16.846019+00:00",
+  "dropped": [],
+  "forecast_calls": [
+   {
+    "source": "NWS point, Aspen summit",
+    "issued": "2026-11-30T22:51:44+00:00",
+    "date": "2026-12-02",
+    "low_in": 2.0,
+    "high_in": 3.0,
+    "bands": [
+     "about 1 in",
+     "1–2 in"
+    ],
+    "lead_days": 2
+   }
+  ],
+  "nws_age_h": 1.3,
+  "caic_zones": 7,
+  "roads_matched": {
+   "Snowmass & Highlands": 0,
+   "Sunlight": 0,
+   "Vail & Beaver Creek": 0,
+   "Summit County": 0,
+   "Winter Park": 0,
+   "Steamboat": 0,
+   "Crested Butte": 0,
+   "Ski Cooper": 0,
+   "Monarch & Wolf Creek": 2,
+   "Telluride & Purgatory": 0,
+   "Independence Pass": 0
+  },
+  "scores": [],
+  "news_candidates": 249,
+  "fetch_log": [
+   {
+    "source": "NRCS SNOTEL Aspen",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultipleStationReport/daily/542:CO:SNTL%7C737:CO:SNTL%7C618:CO:SNTL%7C669:CO:SNTL%7C556:CO:SNTL%7C547:CO:SNTL%7C369:CO:SNTL/-1,0/stationId,name,WTEQ::value,SNWD::value,WTEQ::pctOfMedian_1991",
+    "status": "ok",
+    "ms": 1486
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.1514,-106.8186",
+    "status": "ok",
+    "ms": 340
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/156,100/forecast",
+    "status": "ok",
+    "ms": 271
+   },
+   {
+    "source": "NWS alerts Aspen Mountain summit",
+    "url": "https://api.weather.gov/alerts/active?point=39.1514,-106.8186",
+    "status": "ok",
+    "ms": 272
+   },
+   {
+    "source": "NWS alerts Aspen",
+    "url": "https://api.weather.gov/alerts/active?point=39.1911,-106.8175",
+    "status": "ok",
+    "ms": 186
+   },
+   {
+    "source": "NWS alerts Snowmass Village",
+    "url": "https://api.weather.gov/alerts/active?point=39.213,-106.9378",
+    "status": "ok",
+    "ms": 315
+   },
+   {
+    "source": "NWS AFD list GJT",
+    "url": "https://api.weather.gov/products/types/AFD/locations/GJT",
+    "status": "ok",
+    "ms": 142
+   },
+   {
+    "source": "NWS AFD GJT",
+    "url": "https://api.weather.gov/products/7028211b-1dff-4d7d-b91c-df51455d6877",
+    "status": "ok",
+    "ms": 187
+   },
+   {
+    "source": "CAIC via avalanche.org",
+    "url": "https://api.avalanche.org/v2/public/products/map-layer/CAIC",
+    "status": "ok",
+    "ms": 3769
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.18,-106.86",
+    "status": "ok",
+    "ms": 169
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/155,102/forecast",
+    "status": "ok",
+    "ms": 389
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.195,-106.96",
+    "status": "ok",
+    "ms": 365
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/151,103/forecast",
+    "status": "ok",
+    "ms": 278
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.205,-106.86",
+    "status": "ok",
+    "ms": 162
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/155,103/forecast",
+    "status": "ok",
+    "ms": 254
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.4,-107.34",
+    "status": "ok",
+    "ms": 349
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/139,113/forecast",
+    "status": "ok",
+    "ms": 285
+   },
+   {
+    "source": "NRCS SNOTEL mountains",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultipleStationReport/daily/380:CO:SNTL%7C701:CO:SNTL%7C485:CO:SNTL%7C842:CO:SNTL%7C505:CO:SNTL%7C531:CO:SNTL%7C415:CO:SNTL%7C602:CO:SNTL%7C825:CO:SNTL%7C335:CO:SNTL%7C874:CO:SNTL%7C586:CO:SNTL%7C632:CO:SNTL%7C713:CO:SNTL%7C622:CO:SNTL/-1,0/stationId,name,WTEQ::value,SNWD::value,WTEQ::pctOfMedian_1991",
+    "status": "ok",
+    "ms": 2082
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/38.89,-106.96",
+    "status": "ok",
+    "ms": 572
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/150,89/forecast",
+    "status": "ok",
+    "ms": 269
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/38.51,-106.33",
+    "status": "ok",
+    "ms": 219
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/PUB/36,81/forecast",
+    "status": "ok",
+    "ms": 307
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.36,-106.3",
+    "status": "ok",
+    "ms": 199
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/175,108/forecast",
+    "status": "ok",
+    "ms": 234
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.61,-106.36",
+    "status": "ok",
+    "ms": 119
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/174,119/forecast",
+    "status": "ok",
+    "ms": 234
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.6,-106.52",
+    "status": "ok",
+    "ms": 476
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/168,119/forecast",
+    "status": "ok",
+    "ms": 284
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.64,-105.87",
+    "status": "ok",
+    "ms": 434
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/32,59/forecast",
+    "status": "ok",
+    "ms": 314
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.6,-105.95",
+    "status": "ok",
+    "ms": 426
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/29,58/forecast",
+    "status": "ok",
+    "ms": 365
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.47,-106.08",
+    "status": "ok",
+    "ms": 398
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/24,52/forecast",
+    "status": "ok",
+    "ms": 235
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.5,-106.15",
+    "status": "ok",
+    "ms": 203
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/22,54/forecast",
+    "status": "ok",
+    "ms": 247
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.68,-105.9",
+    "status": "ok",
+    "ms": 436
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/31,61/forecast",
+    "status": "ok",
+    "ms": 121
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/40.46,-106.8",
+    "status": "ok",
+    "ms": 252
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/162,159/forecast",
+    "status": "ok",
+    "ms": 260
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.89,-105.76",
+    "status": "ok",
+    "ms": 158
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/BOU/37,70/forecast",
+    "status": "ok",
+    "ms": 285
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/37.47,-106.79",
+    "status": "ok",
+    "ms": 195
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/PUB/16,36/forecast",
+    "status": "ok",
+    "ms": 240
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/37.92,-107.84",
+    "status": "ok",
+    "ms": 481
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/115,48/forecast",
+    "status": "ok",
+    "ms": 233
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/37.63,-107.81",
+    "status": "ok",
+    "ms": 250
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/115,35/forecast",
+    "status": "ok",
+    "ms": 557
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/37.88,-107.67",
+    "status": "ok",
+    "ms": 388
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/121,46/forecast",
+    "status": "ok",
+    "ms": 274
+   },
+   {
+    "source": "NWS points",
+    "url": "https://api.weather.gov/points/39.07,-108.15",
+    "status": "ok",
+    "ms": 405
+   },
+   {
+    "source": "NWS forecast",
+    "url": "https://api.weather.gov/gridpoints/GJT/109,101/forecast",
+    "status": "ok",
+    "ms": 211
+   },
+   {
+    "source": "COtrip incidents",
+    "url": "https://data.cotrip.org/api/v1/incidents?apiKey=***",
+    "status": "ok",
+    "ms": 213
+   },
+   {
+    "source": "COtrip plannedEvents",
+    "url": "https://data.cotrip.org/api/v1/plannedEvents?apiKey=***",
+    "status": "ok",
+    "ms": 476
+   },
+   {
+    "source": "Yahoo S&P 500",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 105
+   },
+   {
+    "source": "Yahoo Dow",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 68
+   },
+   {
+    "source": "Yahoo Nasdaq",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 62
+   },
+   {
+    "source": "Yahoo Stoxx 600",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 95
+   },
+   {
+    "source": "Yahoo FTSE 100",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EFTSE?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 58
+   },
+   {
+    "source": "Yahoo Nikkei",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 123
+   },
+   {
+    "source": "Yahoo US 10-yr",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 55
+   },
+   {
+    "source": "Yahoo Dollar index",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 59
+   },
+   {
+    "source": "Yahoo Euro",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD%3DX?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 115
+   },
+   {
+    "source": "Yahoo Brent",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 50
+   },
+   {
+    "source": "Yahoo Gold",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 53
+   },
+   {
+    "source": "Yahoo Bitcoin",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=5d&interval=1d",
+    "status": "ok",
+    "ms": 42
+   },
+   {
+    "source": "RSS BBC",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "status": "ok",
+    "ms": 102
+   },
+   {
+    "source": "RSS BBC",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "status": "ok",
+    "ms": 164
+   },
+   {
+    "source": "RSS BBC",
+    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "status": "ok",
+    "ms": 125
+   },
+   {
+    "source": "RSS BBC",
+    "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "status": "ok",
+    "ms": 104
+   },
+   {
+    "source": "RSS The Guardian",
+    "url": "https://www.theguardian.com/world/rss",
+    "status": "ok",
+    "ms": 17
+   },
+   {
+    "source": "RSS The Guardian",
+    "url": "https://www.theguardian.com/us-news/rss",
+    "status": "ok",
+    "ms": 92
+   },
+   {
+    "source": "RSS The Guardian",
+    "url": "https://www.theguardian.com/uk-news/rss",
+    "status": "ok",
+    "ms": 58
+   },
+   {
+    "source": "RSS The Guardian",
+    "url": "https://www.theguardian.com/business/rss",
+    "status": "ok",
+    "ms": 46
+   },
+   {
+    "source": "RSS The Guardian",
+    "url": "https://www.theguardian.com/environment/rss",
+    "status": "ok",
+    "ms": 189
+   },
+   {
+    "source": "RSS Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "status": "ok",
+    "ms": 174
+   },
+   {
+    "source": "RSS Euronews",
+    "url": "https://www.euronews.com/rss",
+    "status": "ok",
+    "ms": 38
+   },
+   {
+    "source": "RSS NPR",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "status": "ok",
+    "ms": 143
+   },
+   {
+    "source": "RSS NPR",
+    "url": "https://feeds.npr.org/1014/rss.xml",
+    "status": "ok",
+    "ms": 23
+   },
+   {
+    "source": "RSS PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+    "status": "ok",
+    "ms": 47
+   },
+   {
+    "source": "RSS CNBC",
+    "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+    "status": "ok",
+    "ms": 260
+   },
+   {
+    "source": "RSS CNBC",
+    "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
+    "status": "ok",
+    "ms": 77
+   },
+   {
+    "source": "RSS investingLive",
+    "url": "https://investinglive.com/feed/",
+    "status": "ok",
+    "ms": 52
+   },
+   {
+    "source": "RSS TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "status": "ok",
+    "ms": 66
+   },
+   {
+    "source": "RSS The Register",
+    "url": "https://www.theregister.com/headlines.atom",
+    "status": "ok",
+    "ms": 620
+   },
+   {
+    "source": "RSS Markets Media",
+    "url": "https://www.marketsmedia.com/feed/",
+    "status": "ok",
+    "ms": 175
+   },
+   {
+    "source": "RSS The TRADE",
+    "url": "https://www.thetradenews.com/feed/",
+    "status": "failed",
+    "error": "HTTPError: HTTP Error 410: Gone"
+   },
+   {
+    "source": "RSS Federal Reserve",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "status": "ok",
+    "ms": 35
+   },
+   {
+    "source": "RSS ECB",
+    "url": "https://www.ecb.europa.eu/rss/press.html",
+    "status": "ok",
+    "ms": 373
+   },
+   {
+    "source": "RSS Bank of England",
+    "url": "https://www.bankofengland.co.uk/rss/news",
+    "status": "ok",
+    "ms": 486
+   },
+   {
+    "source": "RSS SEC",
+    "url": "https://www.sec.gov/news/pressreleases.rss",
+    "status": "ok",
+    "ms": 58
+   },
+   {
+    "source": "RSS Colorado Sun",
+    "url": "https://coloradosun.com/feed/",
+    "status": "ok",
+    "ms": 50
+   },
+   {
+    "source": "RSS Quanta",
+    "url": "https://www.quantamagazine.org/feed/",
+    "status": "ok",
+    "ms": 32
+   },
+   {
+    "source": "RSS ProPublica",
+    "url": "https://feeds.propublica.org/propublica/main",
+    "status": "ok",
+    "ms": 263
+   },
+   {
+    "source": "RSS Aeon",
+    "url": "https://aeon.co/feed.rss",
+    "status": "ok",
+    "ms": 156
+   },
+   {
+    "source": "RSS Noema",
+    "url": "https://www.noemamag.com/feed/",
+    "status": "ok",
+    "ms": 404
+   },
+   {
+    "source": "RSS Longreads",
+    "url": "https://longreads.com/feed/",
+    "status": "ok",
+    "ms": 43
+   }
+  ],
+  "validation": []
+ },
+ "nws": {
+  "issued": "2026-11-30T22:51:44+00:00",
+  "summit": [
+   {
+    "name": "This Afternoon",
+    "text": "Mostly cloudy, with a high near 27. Southwest wind around 10 mph."
+   },
+   {
+    "name": "Tonight",
+    "text": "Mostly cloudy, with a low around 21. South wind around 10 mph."
+   },
+   {
+    "name": "Tuesday",
+    "text": "Mostly sunny, with a high near 31. South wind 5 to 10 mph."
+   },
+   {
+    "name": "Tuesday Night",
+    "text": "Partly cloudy, with a low around 23. South wind around 15 mph."
+   },
+   {
+    "name": "Wednesday",
+    "text": "Snow showers after 11am. Partly sunny, with a high near 32. South southwest wind 5 to 15 mph. Chance of precipitation is 90%. New snow accumulation of around one inch possible."
+   },
+   {
+    "name": "Wednesday Night",
+    "text": "Snow showers. Mostly cloudy, with a low around 22. Chance of precipitation is 90%. New snow accumulation of 1 to 2 inches possible."
+   }
+  ],
+  "discussion": {
+   "office": "GJT",
+   "issued": "2026-11-30T23:34:00+00:00",
+   "key_messages": "- Mostly dry and mild conditions continue through Tuesday.\n- Mountain snow and valley rain chances return Wednesday through Thursday evening, favoring the area south of the I-70 corridor.\n- Unsettled weather will remain through the weekend and into early next week, but most details remain uncertain at this time."
+  }
+ }
+}
