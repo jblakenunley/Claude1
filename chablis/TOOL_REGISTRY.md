@@ -56,7 +56,7 @@ Third-party Actions in use, verified or not: none in the 11 workflow file versio
 ## Candidates
 
 Watchlist in `watchlist.json`; the nightly scout pulls their signals. Scored
-by the learning path, week 1 onward.
+by dated review.
 
 Day 3 (2026-11-21) scored Upkeep for scrapy, duckdb, yfinance, fredapi and OpenBB (rows below). Day 2 (2026-11-20) scored nothing. Adoption is scored from dependents, and none were
 obtained: WebFetch was refused for `api.deps.dev` and `github.com/*/network/dependents`

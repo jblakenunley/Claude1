@@ -1,0 +1,44 @@
+{
+  "capital_usd": 1000000,
+  "vol_target": 0.25,
+  "asset_class_weights": {
+    "rates": 0.25,
+    "equity": 0.20,
+    "fx": 0.15,
+    "energy": 0.13,
+    "metals": 0.12,
+    "ags": 0.15
+  },
+  "rule_weights": {
+    "ewmac8": 0.10,
+    "ewmac16": 0.10,
+    "ewmac32": 0.10,
+    "ewmac64": 0.10,
+    "breakout40": 0.075,
+    "breakout80": 0.075,
+    "breakout160": 0.05,
+    "carry": 0.40
+  },
+  "forecast_cap": 20,
+  "buffer_fraction": 0.10,
+  "idm_cap": 2.5,
+  "fdm_cap": 2.5,
+  "vol_span_days": 35,
+  "vol_long_run_weight": 0.3,
+  "min_history_days": 260,
+  "max_gross_leverage": 8.0,
+  "risk": {
+    "drawdown_steps": [[0.15, 0.75], [0.25, 0.5], [0.35, 0.25], [0.45, 0.0]],
+    "max_order_fraction_of_target": 1.5,
+    "price_collar_pct": 0.01,
+    "max_margin_to_equity": 0.5
+  },
+  "broker": {
+    "host": "127.0.0.1",
+    "paper_port": 7497,
+    "client_id": 17,
+    "limit_step_ticks": 1,
+    "limit_max_steps": 3,
+    "limit_step_seconds": 120
+  }
+}

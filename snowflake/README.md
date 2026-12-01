@@ -6,9 +6,6 @@ Architecture advisor for AI agent and data-agent systems in the 1+Claude stack.
 |---|---|
 | `../.claude/agents/snowflake.md` | Agent definition (Claude Code subagent) |
 | `DOCTRINE.md` | Best practices, review protocol, known gaps in the source |
-| `LEARNING_PATH.md` | 30-day daily curriculum, run against real systems |
-| `LEARNING_LOG.md` | Dated findings, one per lesson |
-| `progress.json` | Where the path stands |
 | `ORG.md` | Every agent, its layer and human anchor |
 | `CONTRACTS.md` | Frozen interfaces between parts of the system, with owners |
 | `REVIEW_QUEUE.md` | What agents may not change themselves, for review and decision |

@@ -2,7 +2,7 @@
 
 Distilled and paraphrased from Salesforce's own published architect guidance,
 read 2026-11-21 (sources at the end). Working doctrine, not a reproduction.
-Amended by the daily learning path; every amendment is dated and traced to a
+Amended by dated notes; every amendment is dated and traced to a
 log entry.
 
 This is one vendor's playbook, argued faithfully. It is not a platform

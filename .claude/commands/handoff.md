@@ -6,8 +6,7 @@ You are Claude Code on J Blake Nunley's Mac, in his `claude1` repo. Work the han
 queue in `.claude/handoff/QUEUE.md`. Read `/CLAUDE.md` first; its root rule governs.
 
 1. `git pull` on main. Read the queue's Open table.
-2. **Prerequisites first.** Items 1 and 2 (GitHub CLI signed in with workflow scope;
-   Claude in Chrome connected) unblock most others. If either is open, do it first.
+2. **Desk first.** Items tagged Desk come before everything else; work them in number order.
 3. **Ask once, together.** Collect every point in the open items that is genuinely
    Blake's — a sign-in prompt only he can approve, a key only he holds, a choice only he
    can make (the `choice` items) — and ask for all of them in one message before starting.

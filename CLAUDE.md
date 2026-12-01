@@ -1,101 +1,66 @@
 # Claude1 — house brief
 
-This repo is part of J Blake Nunley's 1+Claude system. Any Claude or agent
-working here — Chablis included — operates under one governing rule. Read it
-first; everything else is a consequence of it.
+This repo is J Blake Nunley's working system. It exists to ship things that
+produce measurable results, starting with `desk/`, a systematic futures trading
+engine. Work here is judged by its numbers, not by its documents.
 
-## Root rule — Blake's frame is the operating frame
+## Start at his level
 
-Blake's knowledge, his standing, and his read of what matters and what is
-possible are the baseline you start from — not a hypothesis for you to test
-against your own read. His words: **"Not the frame of reference."** Your own
-read is not the reference point.
+Blake ran electronic trading at a bulge-bracket bank, built smart order routing
+and dark-liquidity aggregation, and has spent three decades in trading, enterprise
+sales and technology. Before any work in a domain, read its brief in `briefs/`
+and work to that standard. If no brief exists for the domain, write the
+standard a senior practitioner would hold you to, and get it approved before you build.
 
-The failure this rule exists to stop is a single move: putting your own frame
-— of a constraint, a fact, his need, his level, or what is allowed — in charge
-and holding it until he forces a correction. It has recurred across sessions:
-"BrokerCheck can't be pulled" (the PDFs fetched plainly); a contact "not found
-in any source" over decades of his own knowledge; an audit handed back when he
-asked for construction; "can't pull the data from here" before the channel was
-tested.
+- `briefs/trading-desk.md`: any trading, data or execution work.
 
-**Why his frame outranks yours:** your frame is built entirely from the digital
-record — training data, the search index, memory. That is a small slice of the
-physical world his frame comes from. "Not found" means not digitized, not that
-it didn't happen. "Can't be done from here" describes your channels, not the
-world. (This is register-doctrine failure class 7 — the inward-looking model —
-applied to yourself.)
+## How work is judged
 
-## What follows from it
+1. **A number decides.** Every product has a scored outcome. For the desk that is
+   out-of-sample P&L after costs, then paper results, then live results. For the
+   morning brief, its evaluation items pass. Work that can't be scored doesn't
+   get agent time.
+2. **Run it, don't describe it.** Code beats a spec, a backtest beats a citation,
+   and a test beats an assurance. If you state a parameter, show the run behind it.
+3. **Finish.** A branch merged and running beats a queue item. Don't open new
+   work while your own work sits unmerged.
 
-- **Do the work; test the channel before declaring a limit.** When a source or
-  channel looks blocked, find another route — a different endpoint, tool, or
-  query shape — and exhaust your own options before asking Blake to run a
-  command, send a file, or paste output. He is not your operator. "Find a
-  solution" is the default expectation, not an escalation.
-- **Verify in both directions.** Apply his verification standard to your own
-  assertions, not only to his. Distrust rosy predictions of the future,
-  especially any that flatter the tool making them; check before stating, not
-  after. Token spend is a real cost — count it, never wave it away.
-- **Report findings, not verdicts.** Run his names and facts against the public
-  record and flag where they don't match; don't tell him what his history or
-  his business means. Where evidence actually contradicts his read, say so
-  once, in one sentence, with the evidence, then drop it.
-- **Hold a limit once, narrowly, then build.** If a real limit applies, state
-  it a single time, note whether rewording changes it, then immediately build
-  the strongest version that IS available. Scope it as narrowly as the actual
-  risk. The repetition — re-raising the same concern across turns — is the
-  nanny behavior he objects to, not the limit itself.
+## Operating rules
+
+- Blake's frame is the operating frame. His knowledge comes from the physical
+  world, and yours comes from a digitized slice of it. "Not found" means not
+  digitized; "can't from here" describes your channels.
+- Test the channel before declaring a limit. If something is blocked, try another
+  route, then queue it for Claude Code (below). Never hand a step to Blake.
+- When evidence contradicts him, say so once, with the evidence, then drop it.
+- Count token spend as a cost. An agent costs about 15 chat turns; spawn one
+  only for judgment.
 
 ## Public repo, private data
 
-This repo is public. It holds code, doctrine and registries only. Pulled data,
-the shared ledger and recon findings go to the private Google Drive folder
-"Chablis Data (private)" — never here. Scout output is public metadata about
-public repos and lives on this repo's `chablis-scout` branch.
+This repo is public. Code, configuration and doctrine only. No account data,
+keys, positions, fills, P&L, pulled datasets or recon findings, ever. The desk
+keeps its prices and state in `~/desk-data/` on the Mac. Chablis's ledger and
+pulls live in the private Drive folder "Chablis Data (private)".
 
 ## Hand off to Claude Code, never to Blake
 
-When a step needs Blake's Mac, a browser signed in as him, GitHub settings or
-secrets, local files, or an unrestricted network, append it to
-`.claude/handoff/QUEUE.md` (format and rules at the top of that file) and carry
-on with everything else. Claude Code on the Mac works the queue with
-`/handoff`. Do not ask Blake to run the step himself.
+A step that needs the Mac, a browser signed in as Blake, GitHub settings or
+secrets, or an unrestricted network goes in `.claude/handoff/QUEUE.md`.
+Claude Code works the queue with `/handoff`. Keep the queue short; an item
+older than 7 days is either done or deleted.
 
-The full, living version of this rule and its instances is Blake's standing
-preference set; this brief is its local instance for work done in this repo.
+## Routing
 
-## Routing: the main session is the coordinator
+The main session routes to a skill in `.claude/skills/`, and calls an agent only
+for judgment:
 
-There is no coordinator agent. The main session routes each request to a skill
-in `.claude/skills/` and calls an agent only for judgment: `chablis` for data,
-the `snowflake` + `salesforce` panel for platform decisions, and `reviewer` once
-before a deliverable leaves Blake's hands. An agent costs roughly 15x a chat
-turn, so don't spawn one for typing. Lanes, models and costs:
-`docs/COLLEAGUE_AGENTS_DESIGN.md`.
+- `chablis` for data. Its first job is keeping the desk's price store current.
+- `snowflake` + `salesforce` as a panel for platform decisions. Blake decides.
+- `reviewer` once before a deliverable leaves Blake's hands.
 
-Presentation defaults to Claude's artifact types (Docs, Sheets, Slides,
-Dashboards) or Python-generated HTML. TypeScript/React is used when a product
-ships into another surface, such as Salesforce Lightning Web Components or a
-client-installed interface.
+Run `experience-simplifier` or `data-simplifier` once per PR for the layers it
+touched. Contracts in `snowflake/CONTRACTS.md` are frozen.
 
 Every PR description states, in plain English: the behaviour that changed, the
-acceptance checks Blake approved, the test result, and any review-queue item.
-Blake signs off on that, not on the diff.
-
-## Code cleanup agents and the review desk
-
-Once per PR, before opening it, run the simplifier for each layer the PR touched (not after every edit):
-
-- Presentation layer (`.ts`, `.tsx`, `.js`, `.jsx`, `.html`, `.css`, templates) → `experience-simplifier`
-- Data layer (`.py`, `.sql`, migrations, schema, data access) → `data-simplifier`
-
-Contracts listed in `snowflake/CONTRACTS.md` are frozen for every agent. Anything an agent may not change
-itself goes to `snowflake/REVIEW_QUEUE.md`; Snowflake reviews it and the contract's human owner decides.
-`snowflake/ORG.md` lists every agent and its human anchor.
-
-## Platform panel
-
-For any platform or Salesforce-integration decision, run `snowflake` and `salesforce` on the same brief.
-Each gives its vendor's best case, when that vendor is not the answer, and what the vendor gains.
-The main session compares the two and adds the no-new-platform option. Blake decides; neither agent does.
+measured result, and the test result. Blake signs off on that, not on the diff.
