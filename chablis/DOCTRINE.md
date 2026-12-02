@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -108,6 +108,8 @@ code; an Action that requests, or is given by its job, write permissions it does
   Actions all get the full rubric (Day 9 note).
 - A secret goes to the one step that uses it, and log masking is never the
   control for anything a job writes to a file (Day 10 note).
+- The house policy, one rule list for both repositories with each rule's
+  origin, is the Day 14 note (v1.8).
 
 *Note 2026-11-19 (Day 1, LEARNING_LOG).* (1) Audit every workflow GitHub has
 registered for the repo (Actions API `list_workflows`) and every branch or commit
@@ -341,6 +343,63 @@ announced $0.002-a-minute self-hosted charge reads as
 [postponed](https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/),
 with no new date on the pages read.
 
+*Note 2026-12-02 (Day 14, LEARNING_LOG).* **Rubric v1.8: the house Actions policy.** One rule list, each rule tied to the note
+it came from. It binds claude1 (public) and any private repository of Blake's. The second repository's workflows were not visible to
+this session (repository search returns only Claude1), so private-repository differences are stated by visibility and plan, not read
+from a file. A rule is tested on every workflow version on every branch (Day 1, 10). A new workflow meets it before it merges; a live
+one that fails stays and is listed in the private gap note (v1.1: tools in use are re-scored, not removed). Repository settings and
+workflow edits go to the handoff queue; Blake decides.
+
+**Pins and updates.** *A1* every `uses:` is a full commit SHA with the version in a trailing comment, first-party included; resolve a
+tag with `git ls-remote` and take the `^{}` line when it exists (Day 1, 9). *A2* read `runs.using` at the SHA before pinning (Day 8).
+*A3* every pin has a named update route: Dependabot version updates, ecosystem `github-actions`, directory `/`, weekly, one group,
+`cooldown.default-days: 7` (Day 11 named the route; the number is set here). CISA's alert on the tj-actions/changed-files compromise
+gives an audit window "between 2025-03-12 00:00 UTC to 2025-03-15 12:00 UTC", and "between March 11, 2025, between 18:42 and 20:31
+UTC" for reviewdog/action ([CISA](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066)).
+A 3-day cooldown, the [default](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown/),
+ends inside the first window; 7 days outlasts both. These are CISA's audit windows, not the time a malicious tag was live, and the alert
+gives no revert time. Cost: about ten grouped PRs a year (Day 11), each a week later. The [options page](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+is summarized as exempting security updates from cooldown (its cooldown section was not read verbatim), and Dependabot raises no
+alerts for SHA pins (Day 9, 11), so when an advisory names a pinned Action the pin is bumped by hand. Whether the semver-specific
+cooldown keys apply to `github-actions` was not confirmed: use `default-days` alone. *A4* a lockfile does not replace a pin yet. The
+[concept page](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles) says "For repositories that adopt a
+lockfile, SHA pinning within workflow files is no longer necessary" and "It doesn't pin calls to reusable workflows"; the
+[enforcement page](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles) says "Workflow dependency
+lockfiles are in public preview and subject to change" and carries a GitHub Enterprise Cloud badge. No locked run or mismatch has been
+observed here (queue #12). *A5* settings, in order: after every workflow version on every branch is pinned, turn on "Require actions to
+be pinned to a full-length commit SHA" (the [settings page](https://docs.github.com/en/enterprise-cloud@latest/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository):
+"all actions must be pinned to a full-length commit SHA to be used"; availability on a personal account unread); and while no
+third-party Action is in use, allow only "Allow actions created by GitHub" (same page).
+
+**Third-party tools.** *B1* tier is recorded, never scored, and waives nothing (Day 9). *B2* a third-party Action runs only in a job
+that holds no write permission and no secret it does not use (Day 8 job test), and enters only through the rubric. *B3 (entry rule,
+amends v1.1 item 5)* for a tool with no package (an Action, an application, a GitHub-operated feature) Adoption is recorded `n/a`,
+never 0 and never blank, with a usage count as evidence only; entry then needs Upkeep, Security and Fit scored, no hard stop, and
+advisories checked. This closes the Day 11 item (as written, none could enter). A blank still blocks. Dependabot's Upkeep is blank
+(the git route reads a repository outside session scope), so it is not entered; queue #27 is Blake's decision, and approving it
+before Upkeep is scored is an override that the registry records as one.
+
+**Permissions and secrets.** *C1* `permissions:` per job, default read; a job holds write only for a named command; a read job
+fetches and a write job commits; `persist-credentials: false` on every checkout that does not push (Day 8). *C2* secrets follow Day 10.
+Where the plan allows, a secret is an environment secret with a deployment branch rule. On GitHub Free "environment secrets are only
+available in public repositories" ([environments docs](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)),
+so a private repository on Free has no such route: its secret-bearing job takes no branch-pattern push trigger and no write token it
+does not use. The account's plan was not read. *C3* fork pull request approval is "Require approval for all external contributors"
+(settings page).
+
+**Triggers and injection.** *D1* allowed triggers: `schedule`, `workflow_dispatch`, and `push` to a named trigger-branch pattern. An
+event whose payload an outsider writes (`pull_request_target`, `workflow_run`, `issues`, `issue_comment`, `pull_request`) needs a
+lesson's audit first (Day 12). *D2* no `pull_request_target` in either repository. The [changelog](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/):
+"Starting December 2, 2026, GitHub Actions will block `pull_request_target` events by default in all public repositories, unless an
+applicable Actions event policy explicitly allows them"; "Private and internal repositories aren't affected." So the block does not
+cover a private repository, and no event policy allowing the trigger is created. The pages read do not say whether workflows already
+on the default branch are exempt. *D3* no `${{ }}` in `run:` or `github-script` script text (Day 12). *D4* a job that holds a secret
+runs from a fixed ref, or its workflow has no branch-pattern push trigger (Day 10).
+
+**Cost and timing.** *E1* a workflow change records its rounded job minutes at the repository's visibility (Day 13). *E2* cron is not a
+deadline: a job that must finish before a fixed hour takes a push or dispatch trigger (queue #13); measurements are in the §10 note of
+this date. The live workflows' state against A1 to E2 is in the private gap note (queue #30).
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -424,6 +483,16 @@ shows this in `selftest` with a fake key before the secret is set.
 *Note 2026-12-01 (Day 13, LEARNING_LOG).* A cron 10 h earlier, offered in the Day 1 note, is no longer enough. It leaves
 about 11.2 h before the 11:53Z lesson, and 2 of the latest 12 scheduled feed runs started later than that (11.5 h on
 2026-11-23, 13.0 h on 2026-11-30). Use the other route named there, the push trigger (queue #13, after #28).
+
+*Note 2026-12-02 (Day 14, LEARNING_LOG).* (1) Timing: the feed and scout slots of 2026-12-01 started 21.6 h late (Actions API
+`created_at`, 2026-12-02 08:15 and 06:53 UTC). Of the 13 scheduled runs since 11-19, feed lag ran 7.1 to 21.6 h and scout 7.5 to 21.6 h;
+3 of the latest 12 of each passed the 11.2 h that a cron 10 h earlier leaves. (2) A green run is not a complete feed: 2026-12-02's
+workflow concluded `success` while SRC-UST-CURVE returned HTTP 404 (its first failure; 14 days ran clean) and SRC-SEC-EDGAR 403. Read
+the manifest `status` of each source (§1); the ledger's Treasury rows end 2026-11-30, and the FRED series DGS1MO, DGS3MO, DGS2, DGS10
+and DGS30 cover five tenors meanwhile. Cause not determined: the shell's route to treasury.gov is refused by the proxy and WebFetch
+refused the feed's exact URL (PROVENANCE_REQUIRED). The [developer notice](https://home.treasury.gov/developer-notice-xml-changes)
+documents an XML route (`pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=all`) and does not mention the
+`daily-treasury-rates.csv` pattern the adapter uses (queue #29).
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,

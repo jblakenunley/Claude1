@@ -213,3 +213,20 @@ Template:
 **Registry:** no scores.
 **Doctrine change:** §6 v1.7: cost is rounded job minutes at the repo's visibility. §10: an earlier cron no longer suffices. Queue #8, #13, #25 annotated.
 **Cost:** tokens not reported; fetch subagents 116.2k.
+
+## Day 14 — Actions policy (2026-12-02, cycle 1)
+**Exercise:** Wrote the house Actions policy from Days 1–13 and today's reads; tested the three live workflows against it. Scout 2026-12-01 was current (12 of 32 repos with Scorecard errors). The second repository was not visible, so private-repository rules rest on docs.
+**Findings:**
+- Policy A1–E2 is in `DOCTRINE.md` §6. Cooldown is 7 days: CISA's [alert](https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066) gives audit windows (not time live) of 3.5 days (tj-actions) and under 2 h (reviewdog); the 3-day default ends inside the first.
+- Lockfiles stay out of the rule: the [how-to page](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles) says "public preview" and carries an Enterprise Cloud badge.
+- [`pull_request_target`](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/) is blocked by default in public repositories from today; "Private and internal repositories aren't affected."
+- On GitHub Free, [environment secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) exist only in public repositories, so Day 10's narrowing route is unavailable in a private one; plan unread.
+- Entry rule: Adoption is `n/a` for a tool with no package (closes Day 11's open item).
+- Gap list: private recon folder (queue #30).
+- Both 2026-12-01 slots ran 21.6 h late; 3 of the latest 12 runs of each passed 11.2 h.
+- Treasury returned HTTP 404, its first failure, and the run stayed green. Cause untested: shell proxy and WebFetch both refused (queue #29).
+- Not read verbatim: Dependabot's cooldown section.
+**Feed load:** feed 2026-12-02: 11,550 rows read, 10 new (FRED), ledger 15,843. Failing: SRC-UST-CURVE (HTTP 404, new); SRC-SEC-EDGAR (NVDA HTTP 403, 13 of 13 feeds, queue #3). Saved `ledger-2026-12-02.db.gz`, hash verified (`update_file` changes metadata only).
+**Registry:** Security re-read for checkout, setup-python, Dependabot, Renovate (2, 2, 3, 2, unchanged); Adoption `n/a` on 9 rows.
+**Doctrine change:** §6 v1.8 house policy and entry rule; §10 timing and green-run note.
+**Cost:** tokens not reported; fetch subagent 46.7k (first call).
