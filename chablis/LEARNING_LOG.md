@@ -230,3 +230,18 @@ Template:
 **Registry:** Security re-read for checkout, setup-python, Dependabot, Renovate (2, 2, 3, 2, unchanged); Adoption `n/a` on 9 rows.
 **Doctrine change:** §6 v1.8 house policy and entry rule; §10 timing and green-run note.
 **Cost:** tokens not reported; fetch subagent 46.7k (first call).
+
+## Day 15 — Feed health (2026-12-03, cycle 1)
+**Exercise:** Read all 13 `chablis-feed` manifests and rows (11-19 to 12-02), the last week closely; fixed the worst defect fixable from here. Scout 2026-12-03 was current (13 of 32 repos with Scorecard errors).
+**Findings:**
+- Rows per source, six feeds 11-26 to 12-02: Treasury 266–294, then 0; FRED 3,967–3,986; CFTC 5,670–7,595; SEC 0.
+- Silent defect: CPI, M2, unemployment and payrolls came back with their whole history in 13 of 13 feeds, `cosd` notwithstanding. On 12-02, 3,770 of 3,975 FRED rows predated `since`, though the manifest said "Silent on: values before the lookback" and status `complete`.
+- On 11-24 six past M2 values changed, and `load` overwrote them in the ledger.
+- Fixed in `feed.py`: rows inside the lookback, else the latest 3 ([CES estimates revise for up to 2 months](https://www.bls.gov/web/empsit/cesvininfo.htm)). Selftest passes with a synthetic fixture; offline replay of 12-02 gives 3,975 → 217, no mismatch. No live run yet: expect about 217 next feed.
+- Gaps: no `feed/2026-12-01` (a late run is dated by its start); the 12-02 slot had not started 25 h after cron.
+- CFTC swings are three or four weekly reports in the window; no week is missing.
+- SEC (HTTP 403, 13 of 13) waits on queue #3; Treasury's one 404 stays on #29.
+**Feed load:** no newer feed; 12-02 re-read: 11,550 rows, 0 new, ledger 15,843. Failing: SRC-UST-CURVE (HTTP 404), SRC-SEC-EDGAR (HTTP 403). Saved `ledger-2026-12-03.db.gz`, hash verified.
+**Registry:** no scores.
+**Doctrine change:** §10: adapters enforce the lookback; health reads check rows against it. Older revisions are no longer re-pulled (Day 17 decides vintages). Queue #13 annotated.
+**Cost:** tokens not reported; fetch subagent 50.7k.

@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA = os.path.join(HERE, "..", "ledger", "schema.sql")
 UA = os.environ.get("CHABLIS_UA", "chablis-feed/0.1 (+https://github.com/jblakenunley/claude1)")
 PUBLIC_REPO = "jblakenunley/claude1"
+FRED_MIN_ROWS = 3  # a series with fewer rows than this inside the lookback keeps its latest this-many
 
 
 def now():
@@ -65,7 +66,9 @@ def parse_treasury_curve(text, url, retrieved, since):
     return out
 
 
-def parse_fred_csv(text, series, url, retrieved):
+def parse_fred_csv(text, series, url, retrieved, since):
+    """Rows inside the lookback, or the latest FRED_MIN_ROWS if fewer (monthly series). fredgraph was observed
+    returning a series' whole history when `cosd` is later than its last observation, so the cut is made here."""
     out = []
     r = csv.reader(io.StringIO(text))
     next(r, None)  # header: observation_date (or DATE), SERIES
@@ -73,7 +76,8 @@ def parse_fred_csv(text, series, url, retrieved):
         if len(row) < 2 or row[1] in (".", ""):
             continue
         out.append(obs(f"FRED_{series}", row[0], float(row[1]), "as published", url, retrieved))
-    return out
+    out.sort(key=lambda o: o["date"])
+    return out[-max(sum(o["date"] >= since for o in out), FRED_MIN_ROWS):]
 
 
 COT_FIELDS = ["open_interest_all", "noncomm_positions_long_all", "noncomm_positions_short_all",
@@ -138,8 +142,9 @@ def src_treasury(cfg, since):
 def src_fred(cfg, since):
     m = meta("SRC-FRED-GOV", "FRED (government-source series only)", "PUBLIC", "structural",
              "Series from US government originators (Fed, Treasury, BLS, BEA); FRED terms apply",
-             "Latest published values via FRED for the configured government series. "
-             "Silent on: revision history (no vintages), any non-government series, values before the lookback.")
+             "Latest published values via FRED for the configured government series: the lookback window, or the "
+             f"latest {FRED_MIN_ROWS} observations of a series with fewer inside it. Silent on: revision history (no vintages), "
+             "any non-government series, older observations and later revisions to them.")
     rows, urls, errs = [], [], []
     for s in cfg.get("series", []):
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={since}"
@@ -148,7 +153,7 @@ def src_fred(cfg, since):
         if err:
             errs.append(f"{s}: {err}")
         else:
-            rows += parse_fred_csv(body.decode(), s, url, now())
+            rows += parse_fred_csv(body.decode(), s, url, now(), since)
         time.sleep(0.5)
     return m, urls, rows, "; ".join(errs) or None
 
@@ -352,8 +357,12 @@ def cmd_selftest():
     fx = lambda n: open(os.path.join(HERE, "fixtures", n), encoding="utf-8").read()
     t = parse_treasury_curve(fx("treasury.csv"), "u", "2026-11-18T00:00:00Z", "2026-11-01")
     assert {r["series"] for r in t} >= {"UST_1M", "UST_10Y", "UST_30Y"} and all(r["date"] >= "2026-11-01" for r in t), t[:3]
-    f = parse_fred_csv(fx("fred.csv"), "DGS10", "u", "2026-11-18T00:00:00Z")
+    f = parse_fred_csv(fx("fred.csv"), "DGS10", "u", "2026-11-18T00:00:00Z", "2026-11-01")
     assert len(f) == 2 and f[0]["series"] == "FRED_DGS10", f  # the "." row is skipped
+    # whole history returned for a monthly series: only the latest three survive; a long enough window is kept whole
+    mo = lambda since: [r["date"] for r in parse_fred_csv(fx("fred_monthly.csv"), "TESTM", "u", "2026-11-18T00:00:00Z", since)]
+    assert mo("2026-10-19") == ["2026-07-01", "2026-09-01", "2026-10-01"], mo("2026-10-19")
+    assert mo("2026-01-01") == ["2026-06-01", "2026-07-01", "2026-09-01", "2026-10-01"], mo("2026-01-01")
     c = parse_cftc(json.loads(fx("cftc.json")), "u", "2026-11-18T00:00:00Z")
     assert len(c) == 5 and c[0]["date"] == "2026-11-10", c[:1]
     s = parse_sec_facts(json.loads(fx("sec_facts.json")), "NVDA", ["Revenues"], "u", "2026-11-18T00:00:00Z", "2025-01-01")

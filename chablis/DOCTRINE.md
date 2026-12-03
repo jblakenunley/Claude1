@@ -494,6 +494,14 @@ refused the feed's exact URL (PROVENANCE_REQUIRED). The [developer notice](https
 documents an XML route (`pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=all`) and does not mention the
 `daily-treasury-rates.csv` pattern the adapter uses (queue #29).
 
+*Note 2026-12-03 (Day 15, LEARNING_LOG).* A source's date parameter is a request, not a guarantee. The adapter enforces the
+lookback itself, and a feed-health read does more than read `status`: it compares each series' oldest row with the manifest's
+`since` and `Silent on:` line, and lists missing `feed/` dates. Evidence: with `cosd` later than their last observation, fredgraph
+returned the whole history of the four monthly series in 13 of 13 feeds, each marked `complete`. `feed.py` now keeps rows inside
+the lookback, or a series' latest 3 if fewer (`FRED_MIN_ROWS`). Open for Day 17 (vintages): older observations and later revisions
+to them are no longer re-pulled. The history already in the ledger stays, and flips to `_current` 0 90 days after its last pull
+(`structural` class; about 2027-03).
+
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
 and use it if it clears the rubric; write stdlib code only where none does.
