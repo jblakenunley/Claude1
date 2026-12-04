@@ -146,3 +146,17 @@ Items 1–8 block delivery; 9–10 score the archive. Report a 14-day pass rate 
 **Fix:** Add a role to each dependency link and warrant, qualifier and rebuttal fields to findings; the checker flags a blank warrant or stability test. Raise it as a new decision record, since the spec is locked.
 **Doctrine change:** §6 — see Amendments.
 **Sources:** [W3C PROV-O](https://www.w3.org/TR/prov-o/); [Toulmin model of argumentation (UTSA)](https://www.utsa.edu/twc/documents/Toulmin_Model_of_Argumentation.pdf)
+
+## 2026-12-04 — Cycle 1, Day 17: Accuracy tolerance
+**System:** all five (morning-brief and Chablis from this repo; ERM, opc and Dragonwing Signal from their briefs and earlier entries)
+**Finding:** No system records an accuracy bar, and a single rating per system does not hold: each mixes tolerant outputs with zero-tolerance ones. Scale 1 (claims: partial, fast, appealable) to 5 (fiduciary: none tolerated).
+- morning-brief: 2 overall (one reader who corrects it). NWS alerts and snow bands: 5, exact source wording (Day 13 item 4).
+- Chablis: 4. A wrong identity match, or a figure feeding a thesis, misleads the owner's own decisions; a match is held, not guessed (Day 15).
+- Dragonwing Signal: 4 to paying readers. If it comments on securities, the publisher's exclusion covers "bona fide" ("genuine", "disinterested commentary") publications "of general and regular circulation"; individualized advice is outside it. So: approved rationale block per claim (Day 16), fixed cadence, no per-reader tailoring. Not legal advice; a close call goes to counsel.
+- ERM: record content 3 (operational, correctable by the tenant); access scope 5 (a cross-tenant record is a breach, not an error, Day 6).
+- opc: no bar of its own; it inherits each client's domain, so the bar must be set at install.
+NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the owner, law and sector norms.
+**Risk:** One system-level bar is either too loose for its exact fields or too costly for the rest, and no gate can read an unwritten bar.
+**Fix:** A per-output tolerance table in each system's config (output, rating, bar, gate, human step). opc's installer refuses to run until the client fills its table.
+**Doctrine change:** §7 — see Amendments.
+**Sources:** [Lowe v. SEC, 472 U.S. 181 (1985)](https://www.law.cornell.edu/supremecourt/text/472/181); [NIST AI RMF 1.0 — Framing risk](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Foundational_Information/1-sec-risk)
