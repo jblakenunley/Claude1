@@ -12,7 +12,7 @@ Commands
 
 Every record carries its source URL and retrieval time. Every source declares what it is silent on.
 """
-import csv, io, json, os, sqlite3, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, gzip, io, json, os, sqlite3, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, zlib
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,13 +26,20 @@ def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def unpack(body, encoding):
+    """Decode a response by its Content-Encoding; urllib does not do it."""
+    if encoding == "gzip":
+        return gzip.decompress(body)
+    return zlib.decompress(body) if encoding == "deflate" else body
+
+
 def fetch(url, ua=UA, headers=None):
     """GET bytes. Returns (body, error). One polite retry on 429/503 honoring Retry-After."""
     h = {"User-Agent": ua, "Accept-Encoding": "identity", **(headers or {})}
     for attempt in (1, 2):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
-                return r.read(), None
+                return unpack(r.read(), r.headers.get("Content-Encoding")), None
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and attempt == 1:
                 time.sleep(min(int(e.headers.get("Retry-After") or 5), 60))
@@ -95,6 +102,24 @@ def parse_cftc(rows, url, retrieved):
     return out
 
 
+def period_suffix(item):
+    """'' for a point-in-time fact, else '_<months>M'. A 10-Q carries the quarter and the year to date with the same
+    end and filing date, and the ledger key (series, date, as_of) has no start, so the series name carries the length."""
+    if not item.get("start"):
+        return ""
+    days = (date.fromisoformat(item["end"]) - date.fromisoformat(item["start"])).days + 1
+    return f"_{round(days / 30.44)}M"
+
+
+def key_clashes(rows):
+    """Count rows that share a ledger key with a different value or unit: the load would keep only one."""
+    seen, n = {}, 0
+    for r in rows:
+        v = (r["value"], r["unit"])
+        n += seen.setdefault((r["series"], r["date"], r["as_of"]), v) != v
+    return n
+
+
 def parse_sec_facts(facts, ticker, concepts, url, retrieved, since):
     """Point-in-time: one row per (period end, filing). as_of = the date it was filed."""
     out = []
@@ -104,7 +129,8 @@ def parse_sec_facts(facts, ticker, concepts, url, retrieved, since):
             for it in items:
                 if it.get("filed", "") < since:
                     continue
-                out.append(obs(f"SEC_{ticker}_{c}", it["end"], it["val"], unit, url, retrieved, as_of=it.get("filed"),
+                out.append(obs(f"SEC_{ticker}_{c}{period_suffix(it)}", it["end"], it["val"], unit, url, retrieved,
+                               as_of=it.get("filed"),
                                extra={k: it.get(k) for k in ("fy", "fp", "form", "accn", "start")}))
     return out
 
@@ -172,8 +198,9 @@ def src_cftc(cfg, since):
 def src_sec(cfg, since):
     ua = os.environ.get("SEC_USER_AGENT")
     m = meta("SRC-SEC-EDGAR", "SEC EDGAR submissions and XBRL company facts", "PUBLIC", "reference", "US Government work, public domain",
-             "Filings index and XBRL facts as filed, point-in-time by filing date. "
-             "Silent on: private companies, intra-quarter figures, non-XBRL footnote detail, anything not yet filed.")
+             "Filings index and XBRL facts as filed, point-in-time by filing date. Duration facts carry the period "
+             "length in the series name (_3M, _9M). Silent on: private companies, intra-quarter figures, non-XBRL footnote "
+             "detail, company-defined tags and segment (below whole-entity) facts, anything not yet filed.")
     if not ua:
         return m, [], [], "SEC_USER_AGENT not set (SEC requires a declared contact); skipped"
     rows, urls, errs = [], [], []
@@ -182,13 +209,17 @@ def src_sec(cfg, since):
         for kind, url in (("sub", f"https://data.sec.gov/submissions/CIK{cik}.json"),
                           ("facts", f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json")):
             urls.append(url)
-            body, err = fetch(url, ua=ua)
+            body, err = fetch(url, ua=ua, headers={"Accept-Encoding": "gzip, deflate"})  # SEC's sample header
             if err:
                 errs.append(f"{t} {kind}: {err}")
             elif kind == "sub":
                 rows += parse_sec_filings(json.loads(body), t, url, now(), since)
             else:
-                rows += parse_sec_facts(json.loads(body), t, cfg.get("concepts", []), url, now(), since)
+                facts = parse_sec_facts(json.loads(body), t, cfg.get("concepts", []), url, now(), since)
+                clashes = key_clashes(facts)
+                if clashes:
+                    errs.append(f"{t} facts: {clashes} rows share a ledger key with a different value")
+                rows += facts
             time.sleep(0.2)  # SEC fair access: well under 10 requests/second
     return m, urls, rows, "; ".join(errs) or None
 
@@ -366,7 +397,11 @@ def cmd_selftest():
     c = parse_cftc(json.loads(fx("cftc.json")), "u", "2026-11-18T00:00:00Z")
     assert len(c) == 5 and c[0]["date"] == "2026-11-10", c[:1]
     s = parse_sec_facts(json.loads(fx("sec_facts.json")), "NVDA", ["Revenues"], "u", "2026-11-18T00:00:00Z", "2025-01-01")
-    assert len(s) == 1 and s[0]["as_of"] == "2025-11-19", s
+    # quarter and year to date: same end and filing date, so they must land in different series
+    assert [(r["series"], r["as_of"]) for r in s] == [("SEC_NVDA_Revenues_3M", "2025-11-19"),
+                                                      ("SEC_NVDA_Revenues_9M", "2025-11-19")], s
+    assert key_clashes(s) == 0 and key_clashes([s[0], {**s[0], "value": 1}]) == 1
+    assert unpack(gzip.compress(b"x"), "gzip") == unpack(zlib.compress(b"x"), "deflate") == unpack(b"x", None) == b"x"
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         man = {"generated_at": "2026-11-18T10:00:00Z", "lane": "public", "since": "2026-11-01", "sources": [

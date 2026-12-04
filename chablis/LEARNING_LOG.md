@@ -245,3 +245,18 @@ Template:
 **Registry:** no scores.
 **Doctrine change:** §10: adapters enforce the lookback; health reads check rows against it. Older revisions are no longer re-pulled (Day 17 decides vintages). Queue #13 annotated.
 **Cost:** tokens not reported; fetch subagent 50.7k.
+
+## Day 16 — EDGAR (2026-12-04, cycle 1)
+**Exercise:** Scored edgartools 6.5.0 (wheel read, not run) against `feed.py`'s stdlib SEC adapter; added two candidate sources. Scout 2026-12-03.
+**Findings:**
+- edgartools: Adoption 1, Upkeep 2, Security blank (no Scorecard record), Fit 1 (18 dependencies). Not entered; the adapter stays.
+- Adapter defect: a 10-Q carries [quarter and year-to-date](https://www.law.cornell.edu/cfr/text/17/210.10-01) figures with one end and filing date; the ledger key kept one. Reproduced with synthetic facts. No SEC row had loaded.
+- Fixed in `feed.py`: series carries the length (`_3M`, `_9M`); differing values on one key mark the pull `partial`. Selftest and a local-server end-to-end run pass; no SEC run yet.
+- Companyfacts omits [custom-tag and below-entity facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces?ref=edgartools.io); now in `Silent on:`.
+- The adapter now sends SEC's [sample](https://www.sec.gov/os/accessing-edgar-data) `Accept-Encoding`. Whether it affects the 403 is untested.
+- Candidates: [13F data sets](https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets) (quarterly; newest ends 2026-08-31) and [full-text search](https://www.sec.gov/edgar/search/efts-faq.html) (since 2001; FAQ names no API). edgartools covers both.
+- Treasury's rates page loads, but its download link is script-rendered (queue #29).
+**Feed load:** feed 2026-12-03: 7,794 rows read, 12 new (FRED), ledger 15,855. Failing: SRC-UST-CURVE (HTTP 404, 2 in a row), SRC-SEC-EDGAR (HTTP 403, 14 of 14). Saved `ledger-2026-12-04.db.gz`, hash verified.
+**Registry:** edgartools scored (A, U, F).
+**Doctrine change:** §10: prove the ledger key against the source's grain; two candidate sources.
+**Cost:** tokens not reported; fetch subagents 100.7k.

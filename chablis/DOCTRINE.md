@@ -502,6 +502,34 @@ the lookback, or a series' latest 3 if fewer (`FRED_MIN_ROWS`). Open for Day 17 
 to them are no longer re-pulled. The history already in the ledger stays, and flips to `_current` 0 90 days after its last pull
 (`structural` class; about 2027-03).
 
+*Note 2026-12-04 (Day 16, LEARNING_LOG).* (1) **Check the ledger key against the source's grain.** Before an adapter lands, name what
+makes two source records distinct and show in `selftest` that each survives a load. `market_observation` is keyed (series, date,
+as_of), with no period start, and a 10-Q gives interim income statements for the quarter and for the year to date
+([17 CFR 210.10-01(c)(2)](https://www.law.cornell.edu/cfr/text/17/210.10-01)): the SEC adapter would have kept one and silently dropped
+the other (reproduced with synthetic facts). No SEC row had loaded, so nothing needs repair. Duration facts now carry the length in the series name (`_3M`, `_9M`), a
+shared key with differing values marks the pull `partial`, and the schema (contract C2) is unchanged. (2) The XBRL APIs aggregate only
+non-custom taxonomy facts that "Apply to the entire filing entity"
+([SEC](https://www.sec.gov/search-filings/edgar-application-programming-interfaces?ref=edgartools.io), reviewed 2025-04-08), now in
+`Silent on:`. The same page documents a nightly bulk `companyfacts.zip`. (3) The adapter now sends `Accept-Encoding: gzip, deflate`,
+as in SEC's [sample headers](https://www.sec.gov/os/accessing-edgar-data) (reviewed 2026-11-20; limit 10 requests/s). Not tested
+against SEC; the declared contact (queue #3) is still unset. (4) edgartools is not entered (Security blank, `TOOL_REGISTRY.md`); the
+stdlib adapter stays.
+
+**Candidate sources, not yet adapters** (2026-12-04). Both are PUBLIC and US-government hosted; stdlib is the first choice, so no
+library score applies. Both wait on queue #3, and `robots.txt` is read and recorded before a first pull (§2).
+
+- **Form 13F data sets** (bulk). [Seven tab-delimited UTF-8 tables](https://sec.gov/files/form_13f_readme.pdf); market value in
+  dollars from 2023-01-03, thousands before; SEC does not guarantee accuracy. [Posted quarterly](https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets)
+  by filing window (newest listed 2026-12-04: 01jun2026-31aug2026, 96 MB). Take links from the page: the newest file sits under a
+  different path from the earlier ones. Managers with [$100 million or more](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f)
+  in 13(f) securities file within 45 days of quarter end. Silent on: short positions, securities off the official 13(f) list, smaller
+  managers, trades inside a quarter, holdings under confidential treatment, small positions a filer may omit. Filter before anything
+  reaches the public feed branch; terms for republishing CUSIP numbers are unread (Day 21).
+- **EDGAR full-text search.** [All electronic filings since 2001, attachments included](https://www.sec.gov/edgar/search/efts-faq.html);
+  the FAQ names no API. edgartools 6.5.0 calls `efts.sec.gov/LATEST/search-index`, and its source says 100 hits a request and a
+  10,000-result window (not verified at SEC). Use: filing discovery into `market_filing`, not a numeric series. Silent on: paper and
+  pre-2001 filings; the endpoint is undocumented and may change.
+
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
 and use it if it clears the rubric; write stdlib code only where none does.
