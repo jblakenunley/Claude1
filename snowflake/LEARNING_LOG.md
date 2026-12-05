@@ -160,3 +160,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** A per-output tolerance table in each system's config (output, rating, bar, gate, human step). opc's installer refuses to run until the client fills its table.
 **Doctrine change:** §7 — see Amendments.
 **Sources:** [Lowe v. SEC, 472 U.S. 181 (1985)](https://www.law.cornell.edu/supremecourt/text/472/181); [NIST AI RMF 1.0 — Framing risk](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Foundational_Information/1-sec-risk)
+
+## 2026-12-05 — Cycle 1, Day 18: Scalability
+**System:** opc, worked from this repo as its reference instance (`ORG.md`, `CONTRACTS.md`, handoff queue, workflows, git history). No separate opc code exists.
+**Finding:** Compute is not the first limit; people and shared files are.
+1. **Anchor.** 6 agents and 7 skills, every anchor Blake. The queue holds 30 open items, 1 done in 18 days, 12 waiting on his choice. At 10 agents his decisions cap throughput; at 10 clients there is no other anchor.
+2. **One branch, many writers.** Both lessons push straight to `main` with one rebase retry; 38 of 49 commits since 11-18 are agent commits. Ten scheduled writers turn that retry into lost runs.
+3. **No tenant key.** One public repo, one queue, one Drive folder, one ledger. Queue rows, contracts and `ORG.md` have no client field. The ledger already exceeded the Drive connector's per-call cap at 13.8k rows (queue #15); ten clients' data cannot ride that route.
+4. **Cost multiplies by copy.** Agents use about 4× a chat's tokens, multi-agent systems about 15×. Copying 10 agents with daily lessons into 10 clients is 100 sessions a day; learning shared once is 10.
+5. **Runner ceiling.** GitHub Free allows 20 concurrent hosted jobs per account, and this repo's schedules already start 5–13 h late (Day 14).
+**Risk:** One inbox and one branch become the outage.
+**Fix:** Split shared (doctrine, agent definitions, lessons) from per-client (private repo or folder, data, queue, contracts, anchor, schedules). Add client and age columns to the queue. Each writer appends to its own path, or lands through a PR with a lock. An agent is added only with an anchor who has capacity.
+**Doctrine change:** §5 — see Amendments.
+**Sources:** [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system); [GitHub Docs — Actions limits](https://docs.github.com/en/actions/reference/limits)
