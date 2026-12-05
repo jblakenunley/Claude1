@@ -260,3 +260,19 @@ Template:
 **Registry:** edgartools scored (A, U, F).
 **Doctrine change:** §10: prove the ledger key against the source's grain; two candidate sources.
 **Cost:** tokens not reported; fetch subagents 100.7k.
+
+## Day 17 — Macro (2026-12-05, cycle 1)
+**Exercise:** Scored fredapi 0.5.2 (read, not run); compared values across the 15 feed snapshots (11-19 to 12-04). Scout 2026-12-04 (12 of 32 repos with errors).
+**Findings:**
+- Of 15,912 observations, 8 changed between pulls: 6 M2 (11-24, the [H.6](https://www.federalreserve.gov/releases/h6/current/default.htm) release date), 2 payrolls (12-04). Treasury, CFTC: 0. `load` overwrote all 8.
+- The payroll pair matches [BLS's 12-04 release](https://www.bls.gov/news.release/archives/empsit_12042026.htm), which revised September's monthly change down 57,000 and October's 21,000.
+- Fixed in `feed.py`: a changed value is a new row, dated when first retrieved; schema unchanged. Selftest passes; replaying all 15 feeds keeps all 8, latest values identical. Today's ledger holds only the later values (queue #32).
+- Vintages belong in the ledger; ALFRED does not enter. FRED's [terms](https://fred.stlouisfed.org/legal/) restrict storing and archiving and name ALFRED. Effect on the existing source: private note (queue #31).
+- BLS keeps [CES values as first released](https://www.bls.gov/web/empsit/cesfaq.htm), updated annually.
+- fredapi: key sent as a query parameter; `get_series_as_of_date` returns every release up to the date, not one value per period (source read).
+- Annual revisions reach past the 3 monthly rows re-pulled (2027-01-08, February).
+- SEC still 403 with the Day 16 header. Treasury recovered (queue #29 closed).
+**Feed load:** feed 2026-12-04: 6,187 rows read, 57 new, ledger 15,912. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 15 of 15). Saved `ledger-2026-12-05.db.gz`, hash verified.
+**Registry:** fredapi A1, U0, S1, F3; not adopted.
+**Doctrine change:** §10: revisions are new rows; read a host's service terms before a source enters; Upkeep 0 libraries are not used.
+**Cost:** tokens not reported; fetch subagents 153k (one follow-up uncounted).

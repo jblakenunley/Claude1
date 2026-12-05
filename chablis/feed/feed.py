@@ -169,8 +169,9 @@ def src_fred(cfg, since):
     m = meta("SRC-FRED-GOV", "FRED (government-source series only)", "PUBLIC", "structural",
              "Series from US government originators (Fed, Treasury, BLS, BEA); FRED terms apply",
              "Latest published values via FRED for the configured government series: the lookback window, or the "
-             f"latest {FRED_MIN_ROWS} observations of a series with fewer inside it. Silent on: revision history (no vintages), "
-             "any non-government series, older observations and later revisions to them.")
+             f"latest {FRED_MIN_ROWS} observations of a series with fewer inside it. Silent on: vintages before the first "
+             "pull, publication dates of revisions (the ledger dates a change when first retrieved), any non-government "
+             "series, older observations and later revisions to them.")
     rows, urls, errs = [], [], []
     for s in cfg.get("series", []):
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd={since}"
@@ -340,6 +341,25 @@ def cmd_run(lane, config, out):
 
 # ---------------------------------------------------------------- ledger load
 
+def place_undated(db, r):
+    """Where an observation with no publication date goes, so a changed value never overwrites an earlier one.
+    The first value seen for (series, date) keeps as_of ''. A later, different value gets as_of = the UTC date it was
+    first retrieved (the full timestamp for a second change that day): known-by, not the publication date.
+    Returns the as_of to write, or None to write nothing, plus whether the row is new to the ledger's history."""
+    rows = db.execute("""SELECT as_of, value, unit, _retrieved_at FROM market_observation
+                         WHERE series=? AND date=? ORDER BY as_of""", (r["series"], r["date"])).fetchall()
+    if not rows:
+        return "", False
+    as_of, value, unit, seen = rows[-1]
+    new = (r["value"], r["unit"])
+    if r["retrieved_at"] < seen:  # a replay older than the newest row: it never moves a series backwards
+        return None, all(new != (v, u) for _, v, u, _ in rows)
+    if new == (value, unit):
+        return as_of, False
+    day = r["retrieved_at"][:10]
+    return (day if day > as_of else r["retrieved_at"]), True
+
+
 def cmd_load(indir, ledger, project="chablis-feed"):
     with open(os.path.join(indir, "manifest.json"), encoding="utf-8") as fh:
         man = json.load(fh)
@@ -347,7 +367,7 @@ def cmd_load(indir, ledger, project="chablis-feed"):
     with open(SCHEMA, encoding="utf-8") as fh:
         db.executescript(fh.read())
     ttl = dict(db.execute("SELECT class, ttl_days FROM freshness_class"))
-    loaded = 0
+    loaded = revised = held = 0
     for s in man["sources"]:
         db.execute("""INSERT INTO source(source_id,name,base_url,access_class,auth_ref,license,scope,freshness_class,load_mode)
                       VALUES(?,?,?,?,?,?,?,?,'upsert') ON CONFLICT(source_id) DO UPDATE SET scope=excluded.scope,
@@ -368,17 +388,34 @@ def cmd_load(indir, ledger, project="chablis-feed"):
                 valid = (datetime.fromisoformat(r["retrieved_at"].replace("Z", "+00:00")) +
                          timedelta(days=ttl[s["freshness_class"]])).strftime("%Y-%m-%dT%H:%M:%SZ")
                 table = "market_filing" if r["kind"] == "filing" else "market_observation"
+                loaded += 1
+                as_of, extra = r.get("as_of") or "", r.get("extra")
+                if table == "market_observation" and not as_of:
+                    as_of, changed = place_undated(db, r)
+                    if as_of is None:
+                        if changed:  # an older value the ledger does not hold: kept aside, not silently dropped
+                            db.execute("INSERT INTO quarantine(pull_id,payload,reason,at) VALUES(?,?,?,?)",
+                                       (pull_id, line.strip(), "older than the ledger's newest row and not on file; "
+                                        "load feeds oldest first", now()))
+                            held += 1
+                        continue
+                    if as_of:
+                        extra = {**(extra or {}), "as_of_basis": "first_retrieved"}
+                    if changed:  # superseded rows stop being current, so _current=1 never gives two values for a date
+                        db.execute("UPDATE market_observation SET _current=0 WHERE series=? AND date=?",
+                                   (r["series"], r["date"]))
+                        revised += 1
                 db.execute(f"""INSERT OR REPLACE INTO {table}(series,date,as_of,value,unit,label,extra,
                                _source_id,_pull_id,_retrieved_at,_source_class,_valid_until,_current)
                                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1)""",
-                           (r["series"], r["date"], r.get("as_of") or "", r.get("value"), r.get("unit"), r.get("label"),
-                            json.dumps(r.get("extra")) if r.get("extra") else None, s["source_id"], pull_id,
+                           (r["series"], r["date"], as_of, r.get("value"), r.get("unit"), r.get("label"),
+                            json.dumps(extra) if extra else None, s["source_id"], pull_id,
                             r["retrieved_at"], s["freshness_class"], valid))
-                loaded += 1
     for t in ("market_observation", "market_filing"):
         db.execute(f"UPDATE {t} SET _current=0 WHERE _current=1 AND _valid_until < strftime('%Y-%m-%dT%H:%M:%SZ','now')")
     db.commit()
-    print(f"loaded {loaded} rows from {len(man['sources'])} sources into {ledger}")
+    print(f"loaded {loaded} rows from {len(man['sources'])} sources into {ledger}"
+          f" ({revised} revised values kept as new rows, {held} held in quarantine)")
     return 0
 
 
@@ -415,9 +452,33 @@ def cmd_selftest():
         cmd_load(d, db)  # idempotent
         n = sqlite3.connect(db).execute("SELECT COUNT(*) FROM market_observation").fetchone()[0]
         assert n == len(t), (n, len(t))
+    with tempfile.TemporaryDirectory() as d:
+        # a revised value is a new row; reloading it or an earlier feed changes nothing; the old value survives
+        db = os.path.join(d, "ledger.db")
+
+        def feed(day, value):
+            at = f"2026-11-{day}T00:00:00Z"
+            json.dump({"generated_at": at, "lane": "public", "since": "2026-11-01", "sources": [
+                {**meta("SRC-FRED-GOV", "t", "PUBLIC", "structural", "pd", "x Silent on: y"), "urls": ["u"], "count": 1,
+                 "error": None, "status": "complete"}]}, open(os.path.join(d, "manifest.json"), "w"))
+            with open(os.path.join(d, "SRC-FRED-GOV.jsonl"), "w") as fh:
+                fh.write(json.dumps(obs("FRED_TESTM", "2026-09-01", value, "as published", "u", at)) + "\n")
+            cmd_load(d, db)
+
+        def held():
+            return sqlite3.connect(db).execute("""SELECT substr(as_of,1,10), value, _current FROM market_observation
+                                                  ORDER BY as_of""").fetchall()
+
+        for day, value in (("18", 100.0), ("19", 100.0), ("20", 99.0), ("20", 99.0), ("19", 100.0)):
+            feed(day, value)
+        assert held() == [("", 100.0, 0), ("2026-11-20", 99.0, 1)], held()
+        feed("21", 100.0)  # a value that reverts is a change too
+        assert held() == [("", 100.0, 0), ("2026-11-20", 99.0, 0), ("2026-11-21", 100.0, 1)], held()
+        feed("17", 55.0)  # older than the ledger and not on file: quarantined, series unmoved
+        assert len(held()) == 3 and sqlite3.connect(db).execute("SELECT COUNT(*) FROM quarantine").fetchone()[0] == 1
     assert inside_public_repo(HERE) == (PUBLIC_REPO in subprocess.run(["git", "-C", HERE, "remote", "get-url", "origin"],
                                                                        capture_output=True, text=True).stdout.lower())
-    print(f"selftest ok (treasury {len(t)}, fred {len(f)}, cftc {len(c)}, sec {len(s)}; load idempotent)")
+    print(f"selftest ok (treasury {len(t)}, fred {len(f)}, cftc {len(c)}, sec {len(s)}; load idempotent; revisions kept)")
     return 0
 
 

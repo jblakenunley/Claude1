@@ -530,6 +530,23 @@ library score applies. Both wait on queue #3, and `robots.txt` is read and recor
   10,000-result window (not verified at SEC). Use: filing discovery into `market_filing`, not a numeric series. Silent on: paper and
   pre-2001 filings; the endpoint is undocumented and may change.
 
+*Note 2026-12-05 (Day 17, LEARNING_LOG).* (1) **A revision is a new row.** `load` used to overwrite a changed value
+that carried no publication date. Now the first value seen for (series, date) keeps `as_of` ''; a different one arrives as
+a new row whose `as_of` is the date it was first retrieved (`extra.as_of_basis` = `first_retrieved`: known by then, not
+published then); superseded rows go to `_current` 0, so `_current` 1 never gives two values for a date; a replay older than the
+ledger never moves a series, and an unseen older value goes to `quarantine`. The schema (contract C2) is unchanged. Load
+feeds oldest first. As-known history starts at the first pull (2026-11-19). (2) **Vintages come from our own pulls and the
+publishers, not ALFRED.** Earlier history is taken from a publisher's own vintage files, such as BLS's
+[CES vintage data](https://www.bls.gov/web/empsit/cesfaq.htm), updated annually. (3) **Revision calendar.** A pull that
+keeps the latest 3 monthly observations misses annual revisions: BLS household-survey seasonal revisions (up to 5 years)
+arrive 2027-01-08 ([release](https://www.bls.gov/news.release/archives/empsit_12042026.htm)); the
+[CES benchmark](https://www.bls.gov/web/empsit/cestn.htm) arrives with January data in February (queue #32). (4) **Read
+the host's terms, not only the originator's license.** Before a source enters, and at the next audit for one already in,
+read the service terms for the exact route used (storing, archiving, redistribution, automated access, use with AI) and
+quote them in the run contract. A public-domain originator does not free the host's copy. FRED's
+[terms](https://fred.stlouisfed.org/legal/) are the case that prompted this (queue #31). (5) A "maintained library" below
+means Upkeep 1 or more: at 0 a library is not used for the feed, whatever its other scores.
+
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
 and use it if it clears the rubric; write stdlib code only where none does.
