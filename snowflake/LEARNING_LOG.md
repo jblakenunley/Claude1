@@ -173,3 +173,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Split shared (doctrine, agent definitions, lessons) from per-client (private repo or folder, data, queue, contracts, anchor, schedules). Add client and age columns to the queue. Each writer appends to its own path, or lands through a PR with a lock. An agent is added only with an anchor who has capacity.
 **Doctrine change:** §5 — see Amendments.
 **Sources:** [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system); [GitHub Docs — Actions limits](https://docs.github.com/en/actions/reference/limits)
+
+## 2026-12-06 — Cycle 1, Day 19: Flexibility
+**System:** morning-brief, Chablis and opc from this repo (`fetch.py`, `render.py`, `TASK.md`, workflows, `.claude/agents`, skills). ERM and Dragonwing Signal have no code here; not assessed.
+**Finding:** The deterministic layers already pass a model swap; the model layer and its state do not.
+1. **Code is vendor-free.** `fetch.py` is stdlib Python; `scout.py` and the feed run "No model". No workflow calls a model API.
+2. **Aliases, not IDs.** All six agent files set `model:` to an alias (opus ×3, sonnet ×3). Claude Code says aliases "update over time"; a release changes every agent's model on the same day, with no eval run.
+3. **The edition prompt is harness-bound.** `TASK.md` names Claude-only tools (ToolSearch, ArtifactData, SendUserFile, PushNotification, Artifact publish). Its registries and edition records live in a claude.ai artifact store reachable only through ArtifactData. Swapping vendors loses the memory, not just the prompt.
+4. **Graders are model-specific.** Day 13 items 9–10 are model graders calibrated on one model; a swap voids the calibration.
+5. **Planned API workflow (queue #9).** Anthropic gives "at least 60 days' notice" before retirement, and requests to a retired model fail (404). An unpinned or unwatched ID ends the lesson silently.
+**Risk:** The model changes under a green run, and the edition's history cannot leave its vendor.
+**Fix:** Pin full model IDs in agent files and any API workflow; change them deliberately after re-running the Day 13 eval set. Export `editions` and registries daily to `mb-data` as JSON. List each prompt's harness tool names in a manifest so a port knows what to replace.
+**Doctrine change:** §8 — see Amendments.
+**Sources:** [Claude Code — Model configuration](https://code.claude.com/docs/en/model-config); [Anthropic — Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
