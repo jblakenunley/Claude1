@@ -1,0 +1,1187 @@
+{
+  "generated_at": "2026-12-06T17:53:07Z",
+  "count": 32,
+  "repos": [
+    {
+      "repo": "actions/checkout",
+      "retrieved_at": "2026-12-06T17:52:10Z",
+      "errors": {},
+      "stars": 9063,
+      "forks": 2749,
+      "open_issues": 709,
+      "archived": false,
+      "pushed_at": "2026-12-04T12:23:27Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v7.0.1",
+        "published_at": "2026-07-20T15:10:05Z"
+      },
+      "commits_90d": 0,
+      "contributors": 60,
+      "scorecard": {
+        "score": 6,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 10,
+          "Maintained": 0,
+          "Binary-Artifacts": 10,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "License": 10,
+          "Fuzzing": 0,
+          "Packaging": -1,
+          "Signed-Releases": -1,
+          "Security-Policy": 9,
+          "Branch-Protection": 6,
+          "SAST": 9,
+          "Pinned-Dependencies": 5
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/actions/checkout",
+        "https://api.securityscorecards.dev/projects/github.com/actions/checkout"
+      ],
+      "category": "actions-in-use"
+    },
+    {
+      "repo": "actions/setup-python",
+      "retrieved_at": "2026-12-06T17:52:12Z",
+      "errors": {},
+      "stars": 2268,
+      "forks": 759,
+      "open_issues": 62,
+      "archived": false,
+      "pushed_at": "2026-12-05T16:51:06Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v7.1.0",
+        "published_at": "2026-10-22T02:56:04Z"
+      },
+      "commits_90d": 17,
+      "contributors": 111,
+      "scorecard": {
+        "score": 6.6,
+        "date": "2026-11-30",
+        "checks": {
+          "Maintained": 10,
+          "Code-Review": 10,
+          "Binary-Artifacts": 10,
+          "Packaging": -1,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Signed-Releases": -1,
+          "Pinned-Dependencies": 7,
+          "Security-Policy": 9,
+          "SAST": 10,
+          "Branch-Protection": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/actions/setup-python",
+        "https://api.securityscorecards.dev/projects/github.com/actions/setup-python"
+      ],
+      "category": "actions-in-use"
+    },
+    {
+      "repo": "scrapy/scrapy",
+      "retrieved_at": "2026-12-06T17:52:14Z",
+      "errors": {},
+      "stars": 65803,
+      "forks": 12195,
+      "open_issues": 175,
+      "archived": false,
+      "pushed_at": "2026-12-03T06:48:19Z",
+      "license": "BSD-3-Clause",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "2.20.0",
+        "published_at": "2026-11-06T18:23:09Z"
+      },
+      "commits_90d": 343,
+      "contributors": 766,
+      "scorecard": {
+        "score": 7.1,
+        "date": "2026-11-09",
+        "checks": {
+          "Code-Review": 7,
+          "Maintained": 10,
+          "Security-Policy": 10,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 10,
+          "Binary-Artifacts": 10,
+          "Pinned-Dependencies": 9,
+          "CII-Best-Practices": 0,
+          "License": 10,
+          "Fuzzing": 0,
+          "Branch-Protection": 0,
+          "Signed-Releases": -1,
+          "Packaging": 10,
+          "SAST": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/scrapy/scrapy",
+        "https://api.securityscorecards.dev/projects/github.com/scrapy/scrapy"
+      ],
+      "category": "crawling"
+    },
+    {
+      "repo": "apify/crawlee-python",
+      "retrieved_at": "2026-12-06T17:52:15Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 9715,
+      "forks": 848,
+      "open_issues": 97,
+      "archived": false,
+      "pushed_at": "2026-12-06T17:16:07Z",
+      "license": "Apache-2.0",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v1.11.5",
+        "published_at": "2026-12-01T08:03:33Z"
+      },
+      "commits_90d": 239,
+      "contributors": 62,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/apify/crawlee-python",
+        "https://api.securityscorecards.dev/projects/github.com/apify/crawlee-python"
+      ],
+      "category": "crawling"
+    },
+    {
+      "repo": "dlt-hub/dlt",
+      "retrieved_at": "2026-12-06T17:52:17Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 6185,
+      "forks": 684,
+      "open_issues": 500,
+      "archived": false,
+      "pushed_at": "2026-12-05T22:13:08Z",
+      "license": "Apache-2.0",
+      "default_branch": "devel",
+      "latest_release": {
+        "tag": "1.33.0",
+        "published_at": "2026-12-02T23:00:18Z"
+      },
+      "commits_90d": 115,
+      "contributors": 231,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/dlt-hub/dlt",
+        "https://api.securityscorecards.dev/projects/github.com/dlt-hub/dlt"
+      ],
+      "category": "elt"
+    },
+    {
+      "repo": "meltano/meltano",
+      "retrieved_at": "2026-12-06T17:52:19Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 2691,
+      "forks": 288,
+      "open_issues": 167,
+      "archived": false,
+      "pushed_at": "2026-12-06T04:54:30Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v4.4.1",
+        "published_at": "2026-10-07T10:57:42Z"
+      },
+      "commits_90d": 150,
+      "contributors": 208,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/meltano/meltano",
+        "https://api.securityscorecards.dev/projects/github.com/meltano/meltano"
+      ],
+      "category": "elt"
+    },
+    {
+      "repo": "airbytehq/airbyte",
+      "retrieved_at": "2026-12-06T17:52:21Z",
+      "errors": {},
+      "stars": 22490,
+      "forks": 5539,
+      "open_issues": 2841,
+      "archived": false,
+      "pushed_at": "2026-12-05T16:23:30Z",
+      "license": "NOASSERTION",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v2.0.0",
+        "published_at": "2025-10-15T21:21:41Z"
+      },
+      "commits_90d": 5628,
+      "contributors": 1275,
+      "scorecard": {
+        "score": 5.2,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 6,
+          "Maintained": 10,
+          "CII-Best-Practices": 0,
+          "Dangerous-Workflow": 0,
+          "License": 9,
+          "Token-Permissions": 0,
+          "Fuzzing": 0,
+          "Binary-Artifacts": 7,
+          "Signed-Releases": -1,
+          "Branch-Protection": 5,
+          "Security-Policy": 10,
+          "Packaging": 10,
+          "SAST": 7,
+          "Pinned-Dependencies": 7
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/airbytehq/airbyte",
+        "https://api.securityscorecards.dev/projects/github.com/airbytehq/airbyte"
+      ],
+      "category": "elt"
+    },
+    {
+      "repo": "duckdb/duckdb",
+      "retrieved_at": "2026-12-06T17:52:22Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 43797,
+      "forks": 4260,
+      "open_issues": 1231,
+      "archived": false,
+      "pushed_at": "2026-12-05T20:50:47Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v2.0.1",
+        "published_at": "2026-11-20T13:34:16Z"
+      },
+      "commits_90d": 12987,
+      "contributors": 1025,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/duckdb/duckdb",
+        "https://api.securityscorecards.dev/projects/github.com/duckdb/duckdb"
+      ],
+      "category": "ledger-engine"
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "retrieved_at": "2026-12-06T17:52:24Z",
+      "errors": {},
+      "stars": 2316,
+      "forks": 268,
+      "open_issues": 202,
+      "archived": false,
+      "pushed_at": "2026-12-04T16:22:13Z",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "4.2.2",
+        "published_at": "2026-11-29T22:28:22Z"
+      },
+      "commits_90d": 26,
+      "contributors": 67,
+      "scorecard": {
+        "score": 4.5,
+        "date": "2026-11-30",
+        "checks": {
+          "Maintained": 10,
+          "Code-Review": 4,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Binary-Artifacts": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Signed-Releases": -1,
+          "Security-Policy": 0,
+          "SAST": -1,
+          "Branch-Protection": 0,
+          "Pinned-Dependencies": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/simonw/sqlite-utils",
+        "https://api.securityscorecards.dev/projects/github.com/simonw/sqlite-utils"
+      ],
+      "category": "ledger-engine"
+    },
+    {
+      "repo": "great-expectations/great_expectations",
+      "retrieved_at": "2026-12-06T17:52:26Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 11973,
+      "forks": 1898,
+      "open_issues": 66,
+      "archived": false,
+      "pushed_at": "2026-12-06T00:45:15Z",
+      "license": "Apache-2.0",
+      "default_branch": "develop",
+      "latest_release": {
+        "tag": "1.25.0",
+        "published_at": "2026-11-12T20:16:26Z"
+      },
+      "commits_90d": 114,
+      "contributors": 514,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/great-expectations/great_expectations",
+        "https://api.securityscorecards.dev/projects/github.com/great-expectations/great_expectations"
+      ],
+      "category": "validation"
+    },
+    {
+      "repo": "frictionlessdata/frictionless-py",
+      "retrieved_at": "2026-12-06T17:52:28Z",
+      "errors": {},
+      "stars": 862,
+      "forks": 211,
+      "open_issues": 283,
+      "archived": false,
+      "pushed_at": "2026-11-24T11:56:28Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v5.21.0",
+        "published_at": "2026-10-15T21:52:26Z"
+      },
+      "commits_90d": 13,
+      "contributors": 93,
+      "scorecard": {
+        "score": 5,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 3,
+          "Maintained": 10,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 0,
+          "Binary-Artifacts": 10,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Branch-Protection": -1,
+          "Signed-Releases": -1,
+          "Security-Policy": 0,
+          "Packaging": 10,
+          "Pinned-Dependencies": 0,
+          "SAST": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/frictionlessdata/frictionless-py",
+        "https://api.securityscorecards.dev/projects/github.com/frictionlessdata/frictionless-py"
+      ],
+      "category": "validation"
+    },
+    {
+      "repo": "moj-analytical-services/splink",
+      "retrieved_at": "2026-12-06T17:52:30Z",
+      "errors": {},
+      "stars": 2626,
+      "forks": 296,
+      "open_issues": 225,
+      "archived": false,
+      "pushed_at": "2026-12-01T15:05:18Z",
+      "license": "MIT",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v5.0.0",
+        "published_at": "2026-09-18T09:39:42Z"
+      },
+      "commits_90d": 186,
+      "contributors": 90,
+      "scorecard": {
+        "score": 7.4,
+        "date": "2026-11-23",
+        "checks": {
+          "Code-Review": 10,
+          "Maintained": 10,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Binary-Artifacts": 7,
+          "Token-Permissions": 9,
+          "CII-Best-Practices": 0,
+          "Security-Policy": 0,
+          "License": 10,
+          "Pinned-Dependencies": 8,
+          "Fuzzing": 0,
+          "Signed-Releases": -1,
+          "Branch-Protection": 7,
+          "SAST": 10
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/moj-analytical-services/splink",
+        "https://api.securityscorecards.dev/projects/github.com/moj-analytical-services/splink"
+      ],
+      "category": "entity-resolution"
+    },
+    {
+      "repo": "dedupeio/dedupe",
+      "retrieved_at": "2026-12-06T17:52:32Z",
+      "errors": {},
+      "stars": 4534,
+      "forks": 578,
+      "open_issues": 93,
+      "archived": false,
+      "pushed_at": "2025-07-29T00:18:20Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": null,
+      "commits_90d": 0,
+      "contributors": 72,
+      "scorecard": {
+        "score": 3.2,
+        "date": "2026-11-30",
+        "checks": {
+          "Maintained": 0,
+          "Code-Review": 0,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Binary-Artifacts": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Security-Policy": 0,
+          "License": 10,
+          "Fuzzing": 0,
+          "Signed-Releases": -1,
+          "Branch-Protection": 0,
+          "SAST": 7,
+          "Pinned-Dependencies": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/dedupeio/dedupe",
+        "https://api.securityscorecards.dev/projects/github.com/dedupeio/dedupe"
+      ],
+      "category": "entity-resolution"
+    },
+    {
+      "repo": "J535D165/recordlinkage",
+      "retrieved_at": "2026-12-06T17:52:33Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 1067,
+      "forks": 153,
+      "open_issues": 64,
+      "archived": false,
+      "pushed_at": "2024-02-21T18:15:38Z",
+      "license": "BSD-3-Clause",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v0.16",
+        "published_at": "2023-07-20T13:00:30Z"
+      },
+      "commits_90d": 0,
+      "contributors": 21,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/J535D165/recordlinkage",
+        "https://api.securityscorecards.dev/projects/github.com/J535D165/recordlinkage"
+      ],
+      "category": "entity-resolution"
+    },
+    {
+      "repo": "projectdiscovery/subfinder",
+      "retrieved_at": "2026-12-06T17:52:35Z",
+      "errors": {},
+      "stars": 14938,
+      "forks": 1685,
+      "open_issues": 7,
+      "archived": false,
+      "pushed_at": "2026-12-04T15:00:47Z",
+      "license": "MIT",
+      "default_branch": "dev",
+      "latest_release": {
+        "tag": "v2.17.0",
+        "published_at": "2026-10-08T07:09:35Z"
+      },
+      "commits_90d": 115,
+      "contributors": 151,
+      "scorecard": {
+        "score": 6,
+        "date": "2026-11-30",
+        "checks": {
+          "Maintained": 10,
+          "Code-Review": 9,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Binary-Artifacts": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Branch-Protection": -1,
+          "Security-Policy": 10,
+          "Signed-Releases": 0,
+          "Pinned-Dependencies": 0,
+          "SAST": 9
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/projectdiscovery/subfinder",
+        "https://api.securityscorecards.dev/projects/github.com/projectdiscovery/subfinder"
+      ],
+      "category": "recon-passive"
+    },
+    {
+      "repo": "owasp-amass/amass",
+      "retrieved_at": "2026-12-06T17:52:37Z",
+      "errors": {},
+      "stars": 15599,
+      "forks": 2227,
+      "open_issues": 272,
+      "archived": false,
+      "pushed_at": "2026-12-06T17:21:58Z",
+      "license": "NOASSERTION",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v5.1.3",
+        "published_at": "2026-10-25T16:20:12Z"
+      },
+      "commits_90d": 4,
+      "contributors": 75,
+      "scorecard": {
+        "score": 3.2,
+        "date": "2026-11-23",
+        "checks": {
+          "Code-Review": 0,
+          "Dangerous-Workflow": 10,
+          "Maintained": 3,
+          "Token-Permissions": 0,
+          "Binary-Artifacts": 10,
+          "SAST": 0,
+          "CII-Best-Practices": 0,
+          "License": 9,
+          "Fuzzing": 0,
+          "Packaging": 10,
+          "Security-Policy": 0,
+          "Branch-Protection": 0,
+          "Signed-Releases": 0,
+          "Pinned-Dependencies": 1
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/owasp-amass/amass",
+        "https://api.securityscorecards.dev/projects/github.com/owasp-amass/amass"
+      ],
+      "category": "recon-passive"
+    },
+    {
+      "repo": "gitleaks/gitleaks",
+      "retrieved_at": "2026-12-06T17:52:38Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 31598,
+      "forks": 2456,
+      "open_issues": 583,
+      "archived": false,
+      "pushed_at": "2026-11-25T04:13:57Z",
+      "license": "MIT",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v8.30.1",
+        "published_at": "2026-03-21T02:17:58Z"
+      },
+      "commits_90d": 2,
+      "contributors": 234,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/gitleaks/gitleaks",
+        "https://api.securityscorecards.dev/projects/github.com/gitleaks/gitleaks"
+      ],
+      "category": "secret-scanning"
+    },
+    {
+      "repo": "trufflesecurity/trufflehog",
+      "retrieved_at": "2026-12-06T17:52:40Z",
+      "errors": {},
+      "stars": 29888,
+      "forks": 2846,
+      "open_issues": 667,
+      "archived": false,
+      "pushed_at": "2026-12-06T02:15:32Z",
+      "license": "AGPL-3.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v3.100.1",
+        "published_at": "2026-11-23T18:17:54Z"
+      },
+      "commits_90d": 186,
+      "contributors": 224,
+      "scorecard": {
+        "score": 7.7,
+        "date": "2026-11-23",
+        "checks": {
+          "Code-Review": 9,
+          "Dangerous-Workflow": 10,
+          "Maintained": 10,
+          "Token-Permissions": 0,
+          "Security-Policy": 10,
+          "CII-Best-Practices": 0,
+          "Binary-Artifacts": 9,
+          "License": 10,
+          "Fuzzing": 10,
+          "Pinned-Dependencies": 7,
+          "Signed-Releases": 8,
+          "Packaging": 10,
+          "Branch-Protection": 5,
+          "SAST": -1
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/trufflesecurity/trufflehog",
+        "https://api.securityscorecards.dev/projects/github.com/trufflesecurity/trufflehog"
+      ],
+      "category": "secret-scanning"
+    },
+    {
+      "repo": "ossf/scorecard",
+      "retrieved_at": "2026-12-06T17:52:42Z",
+      "errors": {},
+      "stars": 5902,
+      "forks": 809,
+      "open_issues": 390,
+      "archived": false,
+      "pushed_at": "2026-12-04T08:24:24Z",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v5.7.0",
+        "published_at": "2026-11-19T03:18:48Z"
+      },
+      "commits_90d": 148,
+      "contributors": 200,
+      "scorecard": {
+        "score": 8.6,
+        "date": "2026-12-05T01:38:56Z",
+        "checks": {
+          "Security-Policy": 10,
+          "Code-Review": 4,
+          "Maintained": 10,
+          "Token-Permissions": 9,
+          "Binary-Artifacts": 10,
+          "Dependency-Update-Tool": 10,
+          "Dangerous-Workflow": 10,
+          "CII-Best-Practices": 5,
+          "Packaging": 10,
+          "Signed-Releases": 10,
+          "License": 10,
+          "Vulnerabilities": 5,
+          "SAST": 10,
+          "Branch-Protection": 5,
+          "Fuzzing": 10,
+          "Pinned-Dependencies": 9,
+          "CI-Tests": 10,
+          "Contributors": 10
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/ossf/scorecard",
+        "https://api.securityscorecards.dev/projects/github.com/ossf/scorecard"
+      ],
+      "category": "supply-chain"
+    },
+    {
+      "repo": "anthropics/claude-code-action",
+      "retrieved_at": "2026-12-06T17:52:43Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 10221,
+      "forks": 2334,
+      "open_issues": 971,
+      "archived": false,
+      "pushed_at": "2026-12-05T23:25:40Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v1",
+        "published_at": "2025-08-26T17:01:10Z"
+      },
+      "commits_90d": 105,
+      "contributors": 143,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/anthropics/claude-code-action",
+        "https://api.securityscorecards.dev/projects/github.com/anthropics/claude-code-action"
+      ],
+      "category": "model-powered"
+    },
+    {
+      "repo": "OpenBB-finance/OpenBB",
+      "retrieved_at": "2026-12-06T17:52:45Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 76105,
+      "forks": 7965,
+      "open_issues": 120,
+      "archived": false,
+      "pushed_at": "2026-11-29T20:31:11Z",
+      "license": "NOASSERTION",
+      "default_branch": "develop",
+      "latest_release": {
+        "tag": "ODP",
+        "published_at": "2026-09-30T01:47:43Z"
+      },
+      "commits_90d": 54,
+      "contributors": 284,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/OpenBB-finance/OpenBB",
+        "https://api.securityscorecards.dev/projects/github.com/OpenBB-finance/OpenBB"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "ccxt/ccxt",
+      "retrieved_at": "2026-12-06T17:52:47Z",
+      "errors": {},
+      "stars": 45103,
+      "forks": 9027,
+      "open_issues": 821,
+      "archived": false,
+      "pushed_at": "2026-12-05T18:55:34Z",
+      "license": "MIT",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v4.5.96",
+        "published_at": "2026-12-04T08:07:40Z"
+      },
+      "commits_90d": 2449,
+      "contributors": 965,
+      "scorecard": {
+        "score": 5,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 2,
+          "Maintained": 10,
+          "Dangerous-Workflow": 10,
+          "CII-Best-Practices": 0,
+          "Token-Permissions": 0,
+          "Security-Policy": 0,
+          "License": 10,
+          "Binary-Artifacts": 9,
+          "Branch-Protection": 6,
+          "Signed-Releases": -1,
+          "Packaging": 10,
+          "SAST": 0,
+          "Pinned-Dependencies": 2,
+          "Fuzzing": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/ccxt/ccxt",
+        "https://api.securityscorecards.dev/projects/github.com/ccxt/ccxt"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "ranaroussi/yfinance",
+      "retrieved_at": "2026-12-06T17:52:49Z",
+      "errors": {},
+      "stars": 26098,
+      "forks": 3522,
+      "open_issues": 112,
+      "archived": false,
+      "pushed_at": "2026-12-03T19:25:40Z",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "1.8.0",
+        "published_at": "2026-11-03T19:52:39Z"
+      },
+      "commits_90d": 76,
+      "contributors": 202,
+      "scorecard": {
+        "score": 5.5,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 6,
+          "Maintained": 10,
+          "Packaging": -1,
+          "Dangerous-Workflow": 10,
+          "Binary-Artifacts": 10,
+          "Token-Permissions": 7,
+          "Pinned-Dependencies": 5,
+          "CII-Best-Practices": 0,
+          "Security-Policy": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Branch-Protection": 0,
+          "Signed-Releases": -1,
+          "SAST": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/ranaroussi/yfinance",
+        "https://api.securityscorecards.dev/projects/github.com/ranaroussi/yfinance"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "dgunning/edgartools",
+      "retrieved_at": "2026-12-06T17:52:50Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 2919,
+      "forks": 545,
+      "open_issues": 27,
+      "archived": false,
+      "pushed_at": "2026-12-03T02:14:59Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v6.5.0",
+        "published_at": "2026-11-30T01:36:09Z"
+      },
+      "commits_90d": 469,
+      "contributors": 89,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/dgunning/edgartools",
+        "https://api.securityscorecards.dev/projects/github.com/dgunning/edgartools"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "mortada/fredapi",
+      "retrieved_at": "2026-12-06T17:52:53Z",
+      "errors": {},
+      "stars": 1682,
+      "forks": 245,
+      "open_issues": 36,
+      "archived": false,
+      "pushed_at": "2026-01-28T02:23:56Z",
+      "license": "Apache-2.0",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v0.5.2",
+        "published_at": "2024-05-05T11:44:41Z"
+      },
+      "commits_90d": 0,
+      "contributors": 10,
+      "scorecard": {
+        "score": 3.1,
+        "date": "2026-11-09",
+        "checks": {
+          "Code-Review": 3,
+          "Maintained": 0,
+          "Packaging": -1,
+          "Binary-Artifacts": 10,
+          "Dangerous-Workflow": 10,
+          "Pinned-Dependencies": 0,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Security-Policy": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Branch-Protection": 0,
+          "Signed-Releases": -1,
+          "SAST": 0
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/mortada/fredapi",
+        "https://api.securityscorecards.dev/projects/github.com/mortada/fredapi"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "databento/databento-python",
+      "retrieved_at": "2026-12-06T17:52:55Z",
+      "errors": {},
+      "stars": 338,
+      "forks": 62,
+      "open_issues": 0,
+      "archived": false,
+      "pushed_at": "2026-12-02T00:16:49Z",
+      "license": "Apache-2.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v0.92.0",
+        "published_at": "2026-12-02T00:16:49Z"
+      },
+      "commits_90d": 42,
+      "contributors": 21,
+      "scorecard": {
+        "score": 4.1,
+        "date": "2026-11-30",
+        "checks": {
+          "Maintained": 10,
+          "Packaging": -1,
+          "Code-Review": 0,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 0,
+          "Binary-Artifacts": 10,
+          "SAST": 0,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Branch-Protection": -1,
+          "Security-Policy": 0,
+          "Signed-Releases": 0,
+          "Pinned-Dependencies": 5
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/databento/databento-python",
+        "https://api.securityscorecards.dev/projects/github.com/databento/databento-python"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "alpacahq/alpaca-py",
+      "retrieved_at": "2026-12-06T17:52:56Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 1624,
+      "forks": 433,
+      "open_issues": 62,
+      "archived": false,
+      "pushed_at": "2026-12-04T15:52:14Z",
+      "license": "Apache-2.0",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v0.45.0",
+        "published_at": "2026-11-05T09:08:44Z"
+      },
+      "commits_90d": 118,
+      "contributors": 73,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/alpacahq/alpaca-py",
+        "https://api.securityscorecards.dev/projects/github.com/alpacahq/alpaca-py"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "polygon-io/client-python",
+      "retrieved_at": "2026-12-06T17:52:58Z",
+      "errors": {},
+      "stars": 1527,
+      "forks": 365,
+      "open_issues": 19,
+      "archived": false,
+      "pushed_at": "2026-12-04T19:55:22Z",
+      "license": "MIT",
+      "default_branch": "master",
+      "latest_release": {
+        "tag": "v2.13.0",
+        "published_at": "2026-12-04T19:55:23Z"
+      },
+      "commits_90d": 29,
+      "contributors": 37,
+      "scorecard": {
+        "score": 6.7,
+        "date": "2026-11-30",
+        "checks": {
+          "Code-Review": 7,
+          "Maintained": 10,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Token-Permissions": 9,
+          "Binary-Artifacts": 10,
+          "CII-Best-Practices": 0,
+          "Fuzzing": 0,
+          "Security-Policy": 0,
+          "License": 10,
+          "Signed-Releases": -1,
+          "Branch-Protection": 5,
+          "Pinned-Dependencies": 0,
+          "SAST": 10
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/polygon-io/client-python",
+        "https://api.securityscorecards.dev/projects/github.com/polygon-io/client-python"
+      ],
+      "category": "market-data"
+    },
+    {
+      "repo": "dependabot/dependabot-core",
+      "retrieved_at": "2026-12-06T17:53:01Z",
+      "errors": {},
+      "stars": 5894,
+      "forks": 1622,
+      "open_issues": 1741,
+      "archived": false,
+      "pushed_at": "2026-12-06T16:17:36Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v0.407.0",
+        "published_at": "2026-11-30T16:07:00Z"
+      },
+      "commits_90d": 360,
+      "contributors": 536,
+      "scorecard": {
+        "score": 8.4,
+        "date": "2026-12-05T01:38:33Z",
+        "checks": {
+          "Code-Review": 10,
+          "Maintained": 10,
+          "Dependency-Update-Tool": 10,
+          "Packaging": -1,
+          "Dangerous-Workflow": 10,
+          "Token-Permissions": 10,
+          "Binary-Artifacts": 9,
+          "CII-Best-Practices": 0,
+          "License": 10,
+          "Signed-Releases": -1,
+          "SAST": 10,
+          "Fuzzing": 0,
+          "Branch-Protection": 8,
+          "Security-Policy": 10,
+          "CI-Tests": 10,
+          "Pinned-Dependencies": 3,
+          "Contributors": 10,
+          "Vulnerabilities": -1
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/dependabot/dependabot-core",
+        "https://api.securityscorecards.dev/projects/github.com/dependabot/dependabot-core"
+      ],
+      "category": "pin-updates"
+    },
+    {
+      "repo": "renovatebot/renovate",
+      "retrieved_at": "2026-12-06T17:53:02Z",
+      "errors": {},
+      "stars": 23403,
+      "forks": 3515,
+      "open_issues": 1606,
+      "archived": false,
+      "pushed_at": "2026-12-06T13:46:40Z",
+      "license": "AGPL-3.0",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "45.16.2",
+        "published_at": "2026-12-06T13:46:45Z"
+      },
+      "commits_90d": 1762,
+      "contributors": 1858,
+      "scorecard": {
+        "score": 7.5,
+        "date": "2026-12-06T13:32:43Z",
+        "checks": {
+          "Code-Review": 10,
+          "Dependency-Update-Tool": 10,
+          "Maintained": 10,
+          "Pinned-Dependencies": -1,
+          "Dangerous-Workflow": 10,
+          "Packaging": -1,
+          "Security-Policy": 10,
+          "Token-Permissions": 0,
+          "Binary-Artifacts": 10,
+          "CII-Best-Practices": 2,
+          "SAST": 10,
+          "License": 10,
+          "Vulnerabilities": 0,
+          "Signed-Releases": 10,
+          "Fuzzing": 0,
+          "Branch-Protection": 8,
+          "CI-Tests": 10,
+          "Contributors": 10
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/renovatebot/renovate",
+        "https://api.securityscorecards.dev/projects/github.com/renovatebot/renovate"
+      ],
+      "category": "pin-updates"
+    },
+    {
+      "repo": "zizmorcore/zizmor",
+      "retrieved_at": "2026-12-06T17:53:04Z",
+      "errors": {
+        "scorecard": "HTTP 404"
+      },
+      "stars": 7254,
+      "forks": 298,
+      "open_issues": 183,
+      "archived": false,
+      "pushed_at": "2026-12-06T17:14:57Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v1.33.1",
+        "published_at": "2026-11-22T22:36:57Z"
+      },
+      "commits_90d": 139,
+      "contributors": 119,
+      "scorecard": null,
+      "sources": [
+        "https://api.github.com/repos/zizmorcore/zizmor",
+        "https://api.securityscorecards.dev/projects/github.com/zizmorcore/zizmor"
+      ],
+      "category": "workflow-analysis"
+    },
+    {
+      "repo": "rhysd/actionlint",
+      "retrieved_at": "2026-12-06T17:53:06Z",
+      "errors": {},
+      "stars": 4465,
+      "forks": 309,
+      "open_issues": 222,
+      "archived": false,
+      "pushed_at": "2026-07-16T06:05:57Z",
+      "license": "MIT",
+      "default_branch": "main",
+      "latest_release": {
+        "tag": "v1.7.12",
+        "published_at": "2026-03-30T17:49:21Z"
+      },
+      "commits_90d": 0,
+      "contributors": 90,
+      "scorecard": {
+        "score": 3.6,
+        "date": "2026-11-09",
+        "checks": {
+          "Maintained": 0,
+          "Dangerous-Workflow": 10,
+          "Code-Review": 1,
+          "Binary-Artifacts": 10,
+          "Token-Permissions": 0,
+          "CII-Best-Practices": 0,
+          "Security-Policy": 0,
+          "Fuzzing": 0,
+          "License": 10,
+          "Pinned-Dependencies": 0,
+          "Branch-Protection": 0,
+          "SAST": 10,
+          "Signed-Releases": 0,
+          "Packaging": 10
+        }
+      },
+      "sources": [
+        "https://api.github.com/repos/rhysd/actionlint",
+        "https://api.securityscorecards.dev/projects/github.com/rhysd/actionlint"
+      ],
+      "category": "workflow-analysis"
+    }
+  ]
+}
