@@ -276,3 +276,17 @@ Template:
 **Registry:** fredapi A1, U0, S1, F3; not adopted.
 **Doctrine change:** §10: revisions are new rows; read a host's service terms before a source enters; Upkeep 0 libraries are not used.
 **Cost:** tokens not reported; fetch subagents 153k (one follow-up uncounted).
+
+## Day 18 — Crypto (2026-12-06, cycle 1)
+**Exercise:** Scored ccxt 4.5.96 (wheel read, not run) and read what eight exchanges' documents say about their public market data. Scout 2026-12-05 was current (12 of 32 repos with errors).
+**Findings:**
+- ccxt: Adoption 2 (237 PyPI dependents, scout 11-21), Upkeep 3, Security 2 (partial), Fit 1. No hard stop; the one advisory-database hit for `ccxt` is Apache Submarine.
+- Fit: 23 declared dependencies, 17 exact pins; 54 vendored files, only starkware's carry a notice.
+- I expected Bitfinex's 250 ms default to break its documented 10 to 90 requests a minute. ccxt prices those calls at 2.7, about 89 a minute: no breach.
+- Terms: only Gemini's [agreement](https://gemini.com/market-data-agreement) names "personal and/or internal use" and storing. [OKX](https://www.okx.com/en-us/help/okx-api-agreement) allows "personal, non-commercial trading and account management"; Binance's [archive terms](https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf) are CC BY-NC-SA. Coinbase's market-data terms failed to fetch twice; Bybit, Bitfinex and Bitstamp have no read text on public endpoints.
+- Kraken, the feed's default venue: [Global Terms](https://www.kraken.com/fr/legal/global-terms) §9 bars "scripts" on "Our Content", which is not defined to include market data; its [guide](https://docs.kraken.com/exchange/guides/general/historical-data) describes public-endpoint collection for "backtesting and research". No text links the two.
+- Routes: the shell refused deps.dev (CONNECT 403); the advisory came from a sparse git clone after `gh` contents was denied.
+**Feed load:** feed 2026-12-05: 8,085 rows read, 1,923 new (CFTC 1,915, FRED 8), ledger 17,835, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 16 of 16, queue #3). Saved `ledger-2026-12-06.db.gz`, hash verified.
+**Registry:** ccxt A2 U3 S2 F1; Exchange terms table.
+**Doctrine change:** §6 v1.9 (Fit reads the installed artifact); §10 a terms row per venue. Queue #6 annotated.
+**Cost:** tokens not reported; fetch subagents 226k (one follow-up uncounted).

@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -400,6 +400,17 @@ runs from a fixed ref, or its workflow has no branch-pattern push trigger (Day 1
 deadline: a job that must finish before a fixed hour takes a push or dispatch trigger (queue #13); measurements are in the §10 note of
 this date. The live workflows' state against A1 to E2 is in the private gap note (queue #30).
 
+*Note 2026-12-06 (Day 18, LEARNING_LOG).* **Rubric v1.9: Fit reads the artifact that gets installed.** (1) Footprint counts the
+runtime dependencies the published package declares (extras excluded) and records how many are exact `==` pins. ccxt 4.5.96 declares
+23, of which 17 are exact, so installing it into a shared environment fixes those versions for everything else in it; use a venv of
+its own. (2) The license cap is read from the installed artifact, not only the repository root. The ccxt wheel has one license file
+(MIT) and 54 vendored files under `ccxt/static_dependencies`; only the starkware files show a notice, so the cap is 2 under the Day 7
+rule for bundled code whose license is unread. (3) A library's built-in rate limit is read from its source against the host's
+documented limit before the library is trusted to keep it. Bitfinex was the case checked: the default `rateLimit` is 250 ms, which
+alone would be 240 a minute against a documented 10 to 90, but ccxt gives the `conf` calls a cost of 2.7, about 89 a minute, so no
+breach appeared. (4) Entry: ccxt clears the v1.1 entry rule (all four scored, no hard stop, advisories checked; Security partial,
+no Vulnerabilities check in its Scorecard record). Using it at a venue is a separate record, §10 (Day 18 note).
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -546,6 +557,17 @@ read the service terms for the exact route used (storing, archiving, redistribut
 quote them in the run contract. A public-domain originator does not free the host's copy. FRED's
 [terms](https://fred.stlouisfed.org/legal/) are the case that prompted this (queue #31). (5) A "maintained library" below
 means Upkeep 1 or more: at 0 a library is not used for the feed, whatever its other scores.
+
+*Note 2026-12-06 (Day 18, LEARNING_LOG).* **A private-lane venue gets a terms row before its first pull.** This adds a record, not a
+gate: Blake's 2026-11-18 decision already accepts sources that forbid commercial use or redistribution when used inside the boundary
+above, and which venue to use is his. For each exchange, `TOOL_REGISTRY.md` ("Exchange terms") records the document read, the date it
+shows, and what it says about unauthenticated endpoints, storing and internal use, in quotes. A missing sentence is "no sentence", never
+permission. A general terms of service that does not mention the API or market data is "unlinked", neither applied nor dismissed. Quote
+only text read verbatim: a fetch tool's summary of a long page put Kraken's Sections 8 and 9 in the wrong place twice. State of
+2026-12-06 across eight venues: Gemini's agreement names internal use and storing; OKX and Binance's archives limit the data to a
+non-commercial purpose; Kraken, the `feed.py` default, is unlinked (its Section 9 bars scripts on "Our Content", its own guide describes
+scripted collection of the public endpoints); Coinbase, Bybit, Bitfinex and Bitstamp are unread. `src_crypto` writes the license line
+"Exchange API terms; internal use", which holds only where the row exists. Queue #6 carries the Mac-side follow-up.
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
