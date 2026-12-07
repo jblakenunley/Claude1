@@ -186,3 +186,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Pin full model IDs in agent files and any API workflow; change them deliberately after re-running the Day 13 eval set. Export `editions` and registries daily to `mb-data` as JSON. List each prompt's harness tool names in a manifest so a port knows what to replace.
 **Doctrine change:** §8 — see Amendments.
 **Sources:** [Claude Code — Model configuration](https://code.claude.com/docs/en/model-config); [Anthropic — Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+
+## 2026-12-07 — Cycle 1, Day 20: Security and compliance
+**System:** this repo's three workflows and the repo settings a cloud session can read.
+**Finding:** Secret handling is designed in. Access scope and the supply chain are not.
+1. **Pinning is uneven.** Both Chablis workflows pin actions to full commit SHAs. `morning-brief-data`, the only workflow that holds a third-party secret, uses `@v4`/`@v5` tags. GitHub: a full SHA is "the only way to use an action as an immutable release."
+2. **A write token sits beside network-parsing code.** Every workflow declares `contents: write` for the whole job. Each persists the token on the checkout it later pushes from, while scripts parse outside responses. `morning-brief-data` persists it on both checkouts. `chablis-scout` also passes the token to `scout.py`, which only reads public APIs.
+3. **Committed logs are not masked.** Runner masking covers Actions logs, not files pushed to a public branch, and GitHub says redaction "is not guaranteed". `fetch.py` strips `apiKey=` from logged URLs, and a pre-commit grep looks for the raw key. Neither catches an encoded key; `validate` passes if `***` appears anywhere.
+4. **No gate on `main`.** It is unprotected and has no rulesets. Agents wrote 49 of the 53 commits since 11-18.
+5. **Not verifiable from here.** The Actions settings, the secrets list and the secret-scanning state returned 403 or null. Queue #26 holds the private remediation note.
+**Risk:** A moved tag or a compromised dependency runs with a write token and the CDOT key. Nothing reviews what reaches `main`.
+**Fix:** Split each workflow into a fetch job (`contents: read`, `persist-credentials: false`, output handed over as an artifact) and a commit job (write, no network parsing). SHA-pin `morning-brief-data` and add Dependabot for `github-actions`. Make the leak guard key-specific, not `***`-tolerant. Fold this into #26.
+**Doctrine change:** §6 — see Amendments.
+**Sources:** [GitHub Docs — Secure use reference](https://docs.github.com/en/enterprise-server@3.21/actions/reference/security/secure-use); [actions/checkout README](https://github.com/actions/checkout)
