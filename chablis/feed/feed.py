@@ -8,6 +8,8 @@ Commands
   run --lane private --config F --out DIR   Tier 2/3: crypto (ccxt), Yahoo (yfinance), Massive. For
                                             Blake's own use only. Refuses to write inside the public repo.
   load --in DIR --ledger PATH [--project P] Load one run's output into the shared ledger, with lineage.
+  reconcile --in DIR                        Private run's Yahoo and Massive bars side by side: dates one side lacks,
+                                            close and volume differences. Prints JSON; reads only.
   selftest                                  Offline checks against fixtures.
 
 Every record carries its source URL and retrieval time. Every source declares what it is silent on.
@@ -249,11 +251,25 @@ def src_crypto(cfg, since):
     return m, [ex.id], rows, "; ".join(errs) or None
 
 
+YAHOO_STALE_DAYS = 5  # a daily series whose newest bar is older than this is stale (a long weekend leaves at most 4)
+
+
+def check_yahoo_bars(t, bars, today):
+    """bars: [(YYYY-MM-DD, close, volume)] that yfinance returned for ticker t. yfinance logs a missing-price failure and
+    returns an empty frame instead of raising (YfConfig.debug.hide_exceptions defaults to True in 1.8.0), so an empty or
+    stale pull is caught here. Returns an error string or None."""
+    if not bars:
+        return f"{t}: no bars returned"
+    age = (today - date.fromisoformat(max(b[0] for b in bars))).days
+    return f"{t}: newest bar {max(b[0] for b in bars)}, {age} d old" if age > YAHOO_STALE_DAYS else None
+
+
 def src_yahoo(cfg, since):
     m = meta("SRC-YAHOO", "Yahoo Finance via yfinance", "PUBLIC", "reference",
              "Yahoo API terms: personal, non-commercial use only; not for redistribution",
              "Daily bars from Yahoo's unofficial endpoints. Silent on: completeness guarantees, published rate limits; "
-             "corporate-action adjustment is Yahoo's.")
+             "corporate-action adjustment is Yahoo's (auto_adjust=False; whether Close is split-adjusted is unread, "
+             "Yahoo's help page names only Adj Close); an empty or stale pull is an error, not a quiet success.")
     try:
         import yfinance as yf
     except ImportError:
@@ -262,14 +278,55 @@ def src_yahoo(cfg, since):
     for t in cfg.get("tickers", []):
         try:
             h = yf.Ticker(t).history(start=since, auto_adjust=False)
-            for idx, r in h.iterrows():
-                d = idx.strftime("%Y-%m-%d")
-                rows.append(obs(f"YF_{t}_close", d, float(r["Close"]), "USD", f"yfinance:{t}", now()))
-                rows.append(obs(f"YF_{t}_volume", d, float(r["Volume"]), "shares", f"yfinance:{t}", now()))
+            bars = [(idx.strftime("%Y-%m-%d"), float(r["Close"]), float(r["Volume"])) for idx, r in h.iterrows()]
+            for d, close, vol in bars:
+                rows.append(obs(f"YF_{t}_close", d, close, "USD", f"yfinance:{t}", now()))
+                rows.append(obs(f"YF_{t}_volume", d, vol, "shares", f"yfinance:{t}", now()))
+            bad = check_yahoo_bars(t, bars, date.today())
+            if bad:
+                errs.append(bad)
         except Exception as e:
             errs.append(f"{t}: {type(e).__name__}: {e}")
         time.sleep(1)
     return m, [f"yfinance:{t}" for t in cfg.get("tickers", [])], rows, "; ".join(errs) or None
+
+
+def parse_massive_bars(results, t, url, retrieved):
+    """Daily aggregates. `t` is the Unix ms of the window start. Read as UTC it dates a bar correctly under both conventions
+    Massive documents for a daily bar: midnight ET, and from 2026-12-07 9 PM ET on the evening before its date."""
+    out = []
+    for b in results or []:
+        d = datetime.fromtimestamp(b["t"] / 1000, timezone.utc).strftime("%Y-%m-%d")
+        out.append(obs(f"MSV_{t}_close", d, b["c"], "USD", url, retrieved))
+        out.append(obs(f"MSV_{t}_volume", d, b["v"], "shares", url, retrieved))
+    return out
+
+
+def reconcile_bars(yahoo, massive):
+    """yahoo, massive: observation rows from a private run's SRC-YAHOO.jsonl and SRC-MASSIVE.jsonl. Per ticker: the bar
+    dates one side has and the other lacks, and how closes and volumes differ on shared dates. Both lanes ask for
+    unadjusted bars, so a split inside the window would show as a close ratio near the split factor."""
+    import re
+    by = lambda rows, p, t, f: {r["date"]: r["value"] for r in rows if r["series"] == f"{p}_{t}_{f}"}
+    tickers = sorted({m.group(1) for r in yahoo + massive for m in [re.match(r"^(?:YF|MSV)_(.+)_close$", r["series"])] if m})
+    med = lambda xs: sorted(xs)[len(xs) // 2] if xs else None
+    out = {}
+    for t in tickers:
+        yc, mc, yv, mv = by(yahoo, "YF", t, "close"), by(massive, "MSV", t, "close"), by(yahoo, "YF", t, "volume"), by(massive, "MSV", t, "volume")
+        shared = sorted(set(yc) & set(mc))
+        pct = [abs(yc[d] / mc[d] - 1) * 100 for d in shared if mc[d]]
+        out[t] = {"yahoo_bars": len(yc), "massive_bars": len(mc), "shared": len(shared),
+                  "only_yahoo": sorted(set(yc) - set(mc)), "only_massive": sorted(set(mc) - set(yc)),
+                  "close_diff_pct_median": med(pct), "close_diff_pct_max": max(pct, default=None),
+                  "close_over_half_pct": sum(p > 0.5 for p in pct),
+                  "volume_ratio_median": med([yv[d] / mv[d] for d in shared if d in yv and mv.get(d)])}
+    return out
+
+
+def cmd_reconcile(indir):
+    load = lambda n: [json.loads(x) for x in open(os.path.join(indir, n), encoding="utf-8")] if os.path.exists(os.path.join(indir, n)) else []
+    print(json.dumps(reconcile_bars(load("SRC-YAHOO.jsonl"), load("SRC-MASSIVE.jsonl")), indent=1))
+    return 0
 
 
 def src_massive(cfg, since):
@@ -289,10 +346,11 @@ def src_massive(cfg, since):
         if err:
             errs.append(f"{t}: {err}")
             continue
-        for b in json.loads(body).get("results", []) or []:
-            d = datetime.fromtimestamp(b["t"] / 1000, timezone.utc).strftime("%Y-%m-%d")
-            rows.append(obs(f"MSV_{t}_close", d, b["c"], "USD", url, now()))
-            rows.append(obs(f"MSV_{t}_volume", d, b["v"], "shares", url, now()))
+        bars = parse_massive_bars(json.loads(body).get("results"), t, url, now())
+        rows += bars
+        weekend = [r["date"] for r in bars if r["series"].endswith("_close") and date.fromisoformat(r["date"]).weekday() >= 5]
+        if weekend:  # a US equity daily bar dated Saturday or Sunday means the date convention moved (2026-12-07 change)
+            errs.append(f"{t}: {len(weekend)} bars dated on a weekend, first {weekend[0]}")
         time.sleep(13)  # free plan: 5 calls/minute
     return m, urls, rows, "; ".join(errs) or None
 
@@ -439,6 +497,22 @@ def cmd_selftest():
                                                       ("SEC_NVDA_Revenues_9M", "2025-11-19")], s
     assert key_clashes(s) == 0 and key_clashes([s[0], {**s[0], "value": 1}]) == 1
     assert unpack(gzip.compress(b"x"), "gzip") == unpack(zlib.compress(b"x"), "deflate") == unpack(b"x", None) == b"x"
+    # private lane: yfinance returns an empty frame, not an error, when Yahoo sends no prices; a stale tail is an error too
+    today = date(2026, 12, 7)
+    assert check_yahoo_bars("X", [], today) == "X: no bars returned"
+    assert check_yahoo_bars("X", [("2026-12-04", 1.0, 1.0)], today) is None  # Friday's bar on a Monday run
+    assert check_yahoo_bars("X", [("2026-11-27", 1.0, 1.0)], today) == "X: newest bar 2026-11-27, 10 d old"
+    # Massive dates a daily bar by its window start; UTC gives the bar's own date under the midnight-ET and the 9 PM ET rule
+    ms = lambda iso: int(datetime.fromisoformat(iso).timestamp() * 1000)
+    old, new = {"t": ms("2026-12-08T00:00:00-05:00"), "c": 1, "v": 2}, {"t": ms("2026-12-07T21:00:00-05:00"), "c": 1, "v": 2}
+    assert {r["date"] for r in parse_massive_bars([old, new], "X", "u", "r")} == {"2026-12-08"}
+    ya = [obs(f"YF_X_{f}", d, v, "u", "u", "r") for d, c, v2 in (("2026-12-01", 100.0, 10.0), ("2026-12-02", 100.0, 10.0), ("2026-12-03", 100.0, 10.0))
+          for f, v in (("close", c), ("volume", v2))]
+    ma = [obs(f"MSV_X_{f}", d, v, "u", "u", "r") for d, c, v2 in (("2026-12-02", 99.0, 5.0), ("2026-12-03", 100.0, 5.0), ("2026-12-04", 99.0, 5.0))
+          for f, v in (("close", c), ("volume", v2))]
+    rc = reconcile_bars(ya, ma)["X"]
+    assert (rc["shared"], rc["only_yahoo"], rc["only_massive"], rc["close_over_half_pct"], rc["volume_ratio_median"]) == \
+           (2, ["2026-12-01"], ["2026-12-04"], 1, 2.0), rc
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         man = {"generated_at": "2026-11-18T10:00:00Z", "lane": "public", "since": "2026-11-01", "sources": [
@@ -489,6 +563,8 @@ if __name__ == "__main__":
         sys.exit(cmd_run(arg("--lane"), arg("--config"), arg("--out")))
     if a[:1] == ["load"] and arg("--in") and arg("--ledger"):
         sys.exit(cmd_load(arg("--in"), arg("--ledger"), arg("--project", "chablis-feed")))
+    if a[:1] == ["reconcile"] and arg("--in"):
+        sys.exit(cmd_reconcile(arg("--in")))
     if a[:1] == ["selftest"]:
         sys.exit(cmd_selftest())
     print(__doc__)

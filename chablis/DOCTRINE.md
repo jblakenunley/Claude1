@@ -569,6 +569,21 @@ non-commercial purpose; Kraken, the `feed.py` default, is unlinked (its Section 
 scripted collection of the public endpoints); Coinbase, Bybit, Bitfinex and Bitstamp are unread. `src_crypto` writes the license line
 "Exchange API terms; internal use", which holds only where the row exists. Queue #6 carries the Mac-side follow-up.
 
+*Note 2026-12-07 (Day 19, LEARNING_LOG).* (1) **Read how a library fails before an adapter trusts it.** yfinance 1.8.0 logs a
+missing-price failure and returns an empty frame (`raise_errors=False`; `YfConfig.debug.hide_exceptions` defaults to `True`); only a rate
+limit raises. `src_yahoo` caught exceptions only, so an empty pull was written as status `complete`, 0 rows, no error (reproduced with a
+stub `yfinance` module). It now reports an empty pull, or a newest bar more than 5 days old, as an error: `failed` with no rows,
+`partial` with some. The 5 days is a choice (a long weekend leaves at most 4), not a measurement. This is the Day 15 defect again in
+another adapter: a source that can return nothing must not count nothing as success. (2) **Massive dates a daily bar by its window
+start**, and its [Custom Bars page](https://massive.com/docs/rest/stocks/aggregates/custom-bars.md) says that from 2026-12-07 a daily bar's
+`t` is 9:00 PM ET on the evening before its date. Reading `t` as UTC gives the bar's own date under both conventions (tested with both
+timestamps), but a Monday bar stamped Friday evening would land on Saturday; `src_massive` now reports bars dated on a weekend as an
+error. (3) **The two equity lanes are both "unadjusted" and are not the same.** Massive's `adjusted=false` is raw; Yahoo's `auto_adjust=False`
+Close is documented nowhere we read (Yahoo's help page names only Adj Close). `feed.py reconcile --in DIR` puts a private run's two files side
+by side: dates one side lacks, close differences, volume ratio. (4) **No week was measured.** The private lane has not run (queue #5,
+#6) and the lesson runner cannot reach Yahoo or Massive. Reliability stays unmeasured, not good and not bad, until a daily run exists; the
+measurement plan is on queue #6. The two sides' documented terms are in `TOOL_REGISTRY.md` ("Equities, free tier").
+
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
 and use it if it clears the rubric; write stdlib code only where none does.

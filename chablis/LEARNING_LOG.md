@@ -290,3 +290,18 @@ Template:
 **Registry:** ccxt A2 U3 S2 F1; Exchange terms table.
 **Doctrine change:** §6 v1.9 (Fit reads the installed artifact); §10 a terms row per venue. Queue #6 annotated.
 **Cost:** tokens not reported; fetch subagents 226k (one follow-up uncounted).
+
+## Day 19 — Equities, free tier (2026-12-07, cycle 1)
+**Exercise:** Scored yfinance 1.8.0 (wheel read, not run) and read both sides' documents. Scout 2026-12-06 was current (12 of 32 repos with errors).
+**Findings:**
+- No week was measured. The private lane has not run (queue #5, #6), Drive `pulls/` was empty, and the shell cannot reach Yahoo or Massive (HTTP status 000).
+- yfinance: Adoption 2 (894 dependents, scout 11-21), Upkeep 2, Security 2 (partial), Fit 2 (11 dependencies, no exact pins). The tracker had 6 issues in 30 days, none on rate limits: too few to count failures.
+- Defect: yfinance returns an empty frame, not an error, when Yahoo sends no prices (source: `hide_exceptions` True), and `src_yahoo` caught only exceptions. A stub reproduced status `complete`, 0 rows, no error. Fixed: empty or stale (over 5 days) is an error. Selftest passes; no live run.
+- Massive Basic: [5 requests a minute](https://massive.com/knowledge-base/article/what-is-the-request-limit-for-massives-restful-apis), "End-of-day", "2 years" ([Custom Bars](https://massive.com/docs/rest/stocks/aggregates/custom-bars.md)). The [pricing page](https://massive.com/pricing) shows no Basic card.
+- Adjustment: Massive `adjusted=false` is raw, and "Nothing is dividend-adjusted". Yahoo's [help](https://help.yahoo.com/kb/SLN28256.html) names only Adj Close, so what its Close adjusts for is unread. Added `feed.py reconcile`.
+- Massive says that from 2026-12-07 a daily bar's `t` is 9 PM ET the evening before. UTC dating holds under both conventions (tested); a weekend-dated bar is now an error.
+- Massive's client moved: `repo:polygon-io/client-python` is 422, PyPI `massive` 2.13.0 points to `massive-com/client-python`.
+**Feed load:** feed 2026-12-06: 8,061 rows read, 0 new, ledger 17,835, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 17 of 17, queue #3). Saved `ledger-2026-12-07.db.gz`, hash verified (`update_file` changes metadata only).
+**Registry:** yfinance A2 U2 S2 F2; Equities section; Massive client noted, unscored.
+**Doctrine change:** §10 Day 19 note: read how a library fails; Massive dates; reconcile. Queue #6 annotated.
+**Cost:** tokens not reported; fetch subagent 27.3k.
