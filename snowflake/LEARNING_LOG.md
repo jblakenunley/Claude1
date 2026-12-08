@@ -199,3 +199,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Split each workflow into a fetch job (`contents: read`, `persist-credentials: false`, output handed over as an artifact) and a commit job (write, no network parsing). SHA-pin `morning-brief-data` and add Dependabot for `github-actions`. Make the leak guard key-specific, not `***`-tolerant. Fold this into #26.
 **Doctrine change:** §6 — see Amendments.
 **Sources:** [GitHub Docs — Secure use reference](https://docs.github.com/en/enterprise-server@3.21/actions/reference/security/secure-use); [actions/checkout README](https://github.com/actions/checkout)
+
+## 2026-12-08 — Cycle 1, Day 21: Rollout readiness
+**System:** ERM as an AgentExchange offering. No ERM design doc, schema or code in repo or Drive; worked from its briefs and Days 6, 10 and 17.
+**Finding:** No rollout item passes yet, and the marketplace's own review is the first gate.
+1. **Foundation.** Listing a managed package requires passing security review. ERM has an external service, so the review needs a Managed–Released package, Lightning Ready, a Checkmarx report, DAST scans of the Heroku endpoints with credentials, and information-security policies. None exist. Est. 1–2 + 3–4 weeks. The Day 6 and Day 10 fixes (access policy, user mode, scoped queries) are still open.
+2. **Goal.** The positioning is written. A use case with a success measure is not.
+3. **Leadership purpose.** For a vendor: the listing and buyer docs. Not drafted.
+4. **Change management.** Review requires user docs; ERM has none, and no feedback channel.
+5. **Governance.** The Agentforce rules constrain design: "Integrations with third-party LLM services… aren't allowed"; "Don't log Agentforce prompts or responses"; actions enforce CRUD, FLS and sharing; record IDs are never user input; confirmation comes before data changes. Service-agent actions run as the agent (Day 6). Re-reviews are risk-based, carry a fee and give about 60 days to fix. Nothing watches rule changes.
+**Risk:** If the Heroku service calls an outside model, or if the observability plan logs prompts (Day 14), the review fails after the build. Rework then costs at least one 2–3-week retest cycle.
+**Fix:** Run the review checklist at design time. Keep model calls inside the Salesforce trust layer. Observe outcomes and counts, not prompt text. Add DAST to the Heroku CI. Pin a monthly diff of the ISV security pages into the queue.
+**Doctrine change:** §8 — see Amendments.
+**Sources:** [How the security review works](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html); [Required materials](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-required-materials.html); [Periodic re-reviews](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-periodic-reviews.html); [Secure Agentforce actions](https://developer.salesforce.com/docs/platform/isvforce/guide/secure-agentforce-actions.html)
