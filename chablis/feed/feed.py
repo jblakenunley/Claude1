@@ -157,14 +157,29 @@ def meta(sid, name, access, fclass, license_, scope):
             "license": license_, "scope": scope}
 
 
+def treasury_url(year):
+    return ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+            f"{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}")
+
+
+def treasury_years(since, today):
+    """One file per calendar year, so a lookback that starts last year needs last year's file too."""
+    return list(range(int(since[:4]), today.year + 1))
+
+
 def src_treasury(cfg, since):
-    year = date.today().year
-    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-           f"{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}")
     m = meta("SRC-UST-CURVE", "US Treasury daily par yield curve", "PUBLIC", "reference", "US Government work, public domain",
              "Daily par yield curve rates published by Treasury. Silent on: intraday moves, off-the-run issues, non-business days.")
-    body, err = fetch(url)
-    return m, [url], (parse_treasury_curve(body.decode(), url, now(), since) if body else []), err
+    rows, urls, errs = [], [], []
+    for year in treasury_years(since, date.today()):
+        url = treasury_url(year)
+        urls.append(url)
+        body, err = fetch(url)
+        if err:
+            errs.append(f"{year}: {err}")
+        else:
+            rows += parse_treasury_curve(body.decode(), url, now(), since)
+    return m, urls, rows, "; ".join(errs) or None
 
 
 def src_fred(cfg, since):
@@ -251,17 +266,17 @@ def src_crypto(cfg, since):
     return m, [ex.id], rows, "; ".join(errs) or None
 
 
-YAHOO_STALE_DAYS = 5  # a daily series whose newest bar is older than this is stale (a long weekend leaves at most 4)
+BAR_STALE_DAYS = 5  # a daily series whose newest bar is older than this is stale (a long weekend leaves at most 4)
 
 
-def check_yahoo_bars(t, bars, today):
-    """bars: [(YYYY-MM-DD, close, volume)] that yfinance returned for ticker t. yfinance logs a missing-price failure and
-    returns an empty frame instead of raising (YfConfig.debug.hide_exceptions defaults to True in 1.8.0), so an empty or
-    stale pull is caught here. Returns an error string or None."""
+def check_daily_bars(t, bars, today):
+    """bars: [(YYYY-MM-DD, ...)] that a daily-bar source returned for ticker t. A source can answer with nothing and no
+    error (yfinance 1.8.0 returns an empty frame; an HTTP 200 can carry no results), so an empty or stale pull is caught
+    here. Returns an error string or None."""
     if not bars:
         return f"{t}: no bars returned"
     age = (today - date.fromisoformat(max(b[0] for b in bars))).days
-    return f"{t}: newest bar {max(b[0] for b in bars)}, {age} d old" if age > YAHOO_STALE_DAYS else None
+    return f"{t}: newest bar {max(b[0] for b in bars)}, {age} d old" if age > BAR_STALE_DAYS else None
 
 
 def src_yahoo(cfg, since):
@@ -282,7 +297,7 @@ def src_yahoo(cfg, since):
             for d, close, vol in bars:
                 rows.append(obs(f"YF_{t}_close", d, close, "USD", f"yfinance:{t}", now()))
                 rows.append(obs(f"YF_{t}_volume", d, vol, "shares", f"yfinance:{t}", now()))
-            bad = check_yahoo_bars(t, bars, date.today())
+            bad = check_daily_bars(t, bars, date.today())
             if bad:
                 errs.append(bad)
         except Exception as e:
@@ -300,6 +315,24 @@ def parse_massive_bars(results, t, url, retrieved):
         out.append(obs(f"MSV_{t}_close", d, b["c"], "USD", url, retrieved))
         out.append(obs(f"MSV_{t}_volume", d, b["v"], "shares", url, retrieved))
     return out
+
+
+def read_massive(body, t, url, retrieved, today):
+    """One aggregates response -> (rows, error). A 200 with no usable bars is an error, not a quiet success."""
+    try:
+        reply = json.loads(body)
+        rows = parse_massive_bars(reply.get("results"), t, url, retrieved)
+    except (ValueError, AttributeError, KeyError, TypeError):
+        return [], f"{t}: response is not an aggregates reply"
+    dates = [(r["date"],) for r in rows if r["series"].endswith("_close")]
+    errs = []
+    bad = check_daily_bars(t, dates, today)
+    if bad:
+        errs.append(bad if dates else f"{bad} (reply status {str(reply.get('status'))[:20]})")
+    weekend = [d for (d,) in dates if date.fromisoformat(d).weekday() >= 5]
+    if weekend:  # a US equity daily bar dated Saturday or Sunday means the date convention moved (2026-12-07 change)
+        errs.append(f"{t}: {len(weekend)} bars dated on a weekend, first {weekend[0]}")
+    return rows, "; ".join(errs) or None
 
 
 def reconcile_bars(yahoo, massive):
@@ -331,8 +364,10 @@ def cmd_reconcile(indir):
 
 def src_massive(cfg, since):
     m = meta("SRC-MASSIVE", "Massive (formerly Polygon.io) daily aggregates", "CREDENTIALED", "reference",
-             "Massive plan terms for the key in use",
-             "Daily aggregates within the plan's entitlements. Silent on: data beyond the plan (the free plan is end-of-day, 2 years).")
+             "Massive terms for the key's plan; individual plans: personal, non-business use, not for redistribution "
+             "(Market Data Terms of Service, last updated 2026-11-03)",
+             "Daily aggregates within the plan's entitlements. Silent on: data beyond the plan (the free plan is end-of-day, "
+             "2 years); an empty or stale pull is an error, not a quiet success.")
     key = os.environ.get("MASSIVE_API_KEY")
     if not key:
         return m, [], [], "MASSIVE_API_KEY not set; skipped"
@@ -346,11 +381,10 @@ def src_massive(cfg, since):
         if err:
             errs.append(f"{t}: {err}")
             continue
-        bars = parse_massive_bars(json.loads(body).get("results"), t, url, now())
+        bars, bad = read_massive(body, t, url, now(), date.today())
         rows += bars
-        weekend = [r["date"] for r in bars if r["series"].endswith("_close") and date.fromisoformat(r["date"]).weekday() >= 5]
-        if weekend:  # a US equity daily bar dated Saturday or Sunday means the date convention moved (2026-12-07 change)
-            errs.append(f"{t}: {len(weekend)} bars dated on a weekend, first {weekend[0]}")
+        if bad:
+            errs.append(bad)
         time.sleep(13)  # free plan: 5 calls/minute
     return m, urls, rows, "; ".join(errs) or None
 
@@ -372,6 +406,13 @@ def inside_public_repo(path):
         return False
 
 
+def source_status(rows, err):
+    """(status, error) for the manifest. A source that returned nothing did not succeed, whatever its adapter said."""
+    if not rows and not err:
+        err = "no rows returned"
+    return ("failed" if not rows else "partial" if err else "complete"), err
+
+
 def cmd_run(lane, config, out):
     with open(config, encoding="utf-8") as fh:
         cfg = json.load(fh)
@@ -389,8 +430,8 @@ def cmd_run(lane, config, out):
         with open(os.path.join(out, f"{m['source_id']}.jsonl"), "w", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r) + "\n")
-        manifest["sources"].append({**m, "urls": urls, "count": len(rows), "error": err,
-                                    "status": "failed" if err and not rows else "partial" if err else "complete"})
+        status, err = source_status(rows, err)
+        manifest["sources"].append({**m, "urls": urls, "count": len(rows), "error": err, "status": status})
         print(f"{m['source_id']}: {len(rows)} rows{'  ERROR ' + err if err else ''}")
     with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
@@ -497,15 +538,26 @@ def cmd_selftest():
                                                       ("SEC_NVDA_Revenues_9M", "2025-11-19")], s
     assert key_clashes(s) == 0 and key_clashes([s[0], {**s[0], "value": 1}]) == 1
     assert unpack(gzip.compress(b"x"), "gzip") == unpack(zlib.compress(b"x"), "deflate") == unpack(b"x", None) == b"x"
+    assert source_status([], None) == ("failed", "no rows returned") and source_status([], "x") == ("failed", "x")
+    assert source_status([1], "x") == ("partial", "x") and source_status([1], None) == ("complete", None)
+    assert treasury_years("2026-12-05", date(2027, 1, 4)) == [2026, 2027]
+    assert treasury_years("2026-11-08", date(2026, 12, 8)) == [2026]
     # private lane: yfinance returns an empty frame, not an error, when Yahoo sends no prices; a stale tail is an error too
     today = date(2026, 12, 7)
-    assert check_yahoo_bars("X", [], today) == "X: no bars returned"
-    assert check_yahoo_bars("X", [("2026-12-04", 1.0, 1.0)], today) is None  # Friday's bar on a Monday run
-    assert check_yahoo_bars("X", [("2026-11-27", 1.0, 1.0)], today) == "X: newest bar 2026-11-27, 10 d old"
+    assert check_daily_bars("X", [], today) == "X: no bars returned"
+    assert check_daily_bars("X", [("2026-12-04", 1.0, 1.0)], today) is None  # Friday's bar on a Monday run
+    assert check_daily_bars("X", [("2026-11-27", 1.0, 1.0)], today) == "X: newest bar 2026-11-27, 10 d old"
     # Massive dates a daily bar by its window start; UTC gives the bar's own date under the midnight-ET and the 9 PM ET rule
     ms = lambda iso: int(datetime.fromisoformat(iso).timestamp() * 1000)
     old, new = {"t": ms("2026-12-08T00:00:00-05:00"), "c": 1, "v": 2}, {"t": ms("2026-12-07T21:00:00-05:00"), "c": 1, "v": 2}
     assert {r["date"] for r in parse_massive_bars([old, new], "X", "u", "r")} == {"2026-12-08"}
+    # a Massive 200 reply with no bars, or one that is not JSON, is an error; a current bar is not
+    got = lambda body: read_massive(body, "X", "u", "r", date(2026, 12, 9))
+    for body in (b'{"status":"OK","resultsCount":0}', b'{"status":"OK","results":[]}'):
+        assert got(body) == ([], "X: no bars returned (reply status OK)"), got(body)
+    for body in (b"<html></html>", b"[]", b'{"results":[{}]}'):
+        assert got(body) == ([], "X: response is not an aggregates reply"), got(body)
+    assert len(got(json.dumps({"results": [new]}))[0]) == 2 and got(json.dumps({"results": [new]}))[1] is None
     ya = [obs(f"YF_X_{f}", d, v, "u", "u", "r") for d, c, v2 in (("2026-12-01", 100.0, 10.0), ("2026-12-02", 100.0, 10.0), ("2026-12-03", 100.0, 10.0))
           for f, v in (("close", c), ("volume", v2))]
     ma = [obs(f"MSV_X_{f}", d, v, "u", "u", "r") for d, c, v2 in (("2026-12-02", 99.0, 5.0), ("2026-12-03", 100.0, 5.0), ("2026-12-04", 99.0, 5.0))

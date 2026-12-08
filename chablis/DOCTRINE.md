@@ -584,6 +584,23 @@ by side: dates one side lacks, close differences, volume ratio. (4) **No week wa
 #6) and the lesson runner cannot reach Yahoo or Massive. Reliability stays unmeasured, not good and not bad, until a daily run exists; the
 measurement plan is on queue #6. The two sides' documented terms are in `TOOL_REGISTRY.md` ("Equities, free tier").
 
+*Note 2026-12-08 (Day 20, LEARNING_LOG).* (1) **A licensed vendor gets a terms row before its first pull**, as a venue does (Day 18),
+and the row answers four things. *Storing:* may this plan's data be kept? Tiingo Starter may not
+([terms](https://www.tiingo.com/tos) §1.6(a), updated 2026-12-03), so it never lands in a ledger. *Whose use:* personal or business.
+Massive's individual license is "personal, non-business and non-commercial"
+([terms](https://massive.com/legal/market-data-terms-of-service) §1, updated 2026-11-03); the answer sets the plan and is Blake's to
+give. *Ending:* what must be deleted. Massive allows 30 days (§8); paid Tiingo says "promptly" (§1.6(b)). *AI tools:* quote the clause
+before any row is read in a model session. Both bar training; Tiingo allows query use only while the provider has zero data retention
+or does not train on your inputs (§1.7(b)). (2) **A vendor's rows go in a ledger file of their own.** The shared ledger is cumulative
+and saved as a new dated copy each day, so rows under a deletion duty could not be removed cleanly. Run the private lane with a config
+that enables that vendor only, load into that vendor's file, and keep no dated copy that outlives the license. The schema (contract C2)
+is unchanged. No vendor row has been loaded, so nothing needs repair. (3) `src_massive` carried the Day 19 defect: an HTTP 200 with no
+bars was written as `complete`, 0 rows, and a non-JSON body stopped the run (both reproduced with a stub). Empty, stale or unreadable
+replies are now errors. (4) The Day 19 rule is now enforced once, in `cmd_run`: a source that returns no rows and no error is `failed`
+(stubbed empty replies had left Treasury, FRED and CFTC `complete`). It acts on a whole source; one empty series among many still
+passes. (5) `src_treasury` asked only for the current year's file, so a lookback reaching into the year before left those rows out; it now
+asks for each year in the window. Neither (4) nor (5) has run live. Vendor comparison: `TOOL_REGISTRY.md` ("Vendors").
+
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
 and use it if it clears the rubric; write stdlib code only where none does.

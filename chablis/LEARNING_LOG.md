@@ -305,3 +305,18 @@ Template:
 **Registry:** yfinance A2 U2 S2 F2; Equities section; Massive client noted, unscored.
 **Doctrine change:** §10 Day 19 note: read how a library fails; Massive dates; reconcile. Queue #6 annotated.
 **Cost:** tokens not reported; fetch subagent 27.3k.
+
+## Day 20 — Vendors (2026-12-08, cycle 1)
+**Exercise:** Read Massive, Databento, Alpaca and Tiingo price, coverage, history and terms; scored their Python clients (wheels read, not run). Scout 2026-12-07 was current (13 of 32 repos with errors).
+**Findings:**
+- Storing on a free tier: Massive's [terms](https://massive.com/legal/market-data-terms-of-service) grant it for personal, non-business use only; [Tiingo Starter](https://www.tiingo.com/tos) bars it; [Alpaca](https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf) bars copying without written consent; Databento's User Agreement was not read.
+- Business use, monthly: [Tiingo](https://www.tiingo.com/about/pricing) $50, [Massive](https://massive.com/stocks) $2,499. Individual: Tiingo $0 or $30; Massive $0 to $199; Alpaca $0 or [$99](https://docs.alpaca.markets/us/docs/about-market-data-api).
+- Databento's current price is unverified: [$199 Standard](https://databento.com/blog/introducing-databento-us-equities) (2025-01), then a [2026-05 post](https://databento.com/blog/updates-to-subscription-pricing) lists "$4,000" for US Equities, no tier named.
+- History: free Massive 2 years; Alpaca since 2016; Tiingo 30+ years; Databento since 2018.
+- Massive and paid Tiingo require deletion when the license ends.
+- Defect: `src_massive` marked a 200 reply with no bars `complete`; so did Treasury, FRED and CFTC on empty replies. Treasury also asked only for the current year, omitting late December from January feeds. All fixed; selftest and stubs pass; no live run.
+- Gaps: Scorecard, deps.dev and tiingo-python page fetches were refused. No vendor data was pulled.
+**Feed load:** feed 2026-12-07: 8,074 rows read, 38 new (Treasury 28, FRED 10), ledger 17,873, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 18 of 18, queue #3). Saved `ledger-2026-12-08.db.gz`, hash verified (`update_file` changes metadata only).
+**Registry:** databento A0 U2 S1 F2; alpaca-py A1 U2 F2; massive U2 F3; tiingo-python U0 F3 (not used). Vendors section; watchlist renames Massive's client.
+**Doctrine change:** §10: a vendor terms row (storing, whose use, deletion, AI clause), a separate ledger file per vendor, and no zero-row source counts as success. Queue #6 annotated.
+**Cost:** tokens not reported; fetch subagents 430k (three follow-ups uncounted).
