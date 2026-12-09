@@ -212,3 +212,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Run the review checklist at design time. Keep model calls inside the Salesforce trust layer. Observe outcomes and counts, not prompt text. Add DAST to the Heroku CI. Pin a monthly diff of the ISV security pages into the queue.
 **Doctrine change:** §8 — see Amendments.
 **Sources:** [How the security review works](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html); [Required materials](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-required-materials.html); [Periodic re-reviews](https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-periodic-reviews.html); [Secure Agentforce actions](https://developer.salesforce.com/docs/platform/isvforce/guide/secure-agentforce-actions.html)
+
+## 2026-12-09 — Cycle 1, Day 22: Token and compute cost
+**System:** morning-brief (`morning-brief-data.yml`, `TASK.md`, the scheduled task's settings and run history, Actions run history).
+**Finding:** The compute side costs nothing. The model side has never been measured.
+1. **Actions: $0.** Runs last 28–98 s and bill as 1 min each, but standard runners are free in public repos.
+2. **Model: no record.** The writer runs Opus 5.5 as a scheduled session on plan usage. No step logs tokens, turns, searches or fetch subagents. Wall time: 17–22 min a run.
+3. **Shadow line at API list price** (an estimate, not a measurement): cost = turns × context × cache-read rate + new context × cache-write rate + output × output rate + searches × $0.01. Inputs from repo sizes (headlines 7k tokens, data 6k, TASK and STYLE 2k, harness prompt about 40k); 25–50 turns at 55–90k context; 12–30k output. Opus 5.5 ($4 in, $5/$8 cache writes, $0.20 hits, $20 out): **$1.00–3.10 a run, $29–93 a month.** Sonnet 5.5: $0.48–1.60. Cache reads and writes are 60–70% of the line; the documents read are a small share.
+4. **No consumer since 11-17.** Both cloud Brief tasks are disabled, and no `mb-trigger-*` push has come since 11-17. The data job has run 22 times since then with no fresh-fetch request; its scheduled start lagged 5.5–21.7 h. A desktop-local task, if one exists, is not visible from here.
+**Risk:** An API move (queue #9) or a model change gets priced from a guess. A system with no consumer looks healthy.
+**Fix:** End each model run by writing `usage {model, turns, input, cache_write, cache_read, output, searches, subagents, minutes}` to the edition record, priced from a dated price table in config. Reconcile `mb-data` commits against edition records every day (Day 14).
+**Doctrine change:** §4. See Amendments.
+**Sources:** [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing); [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions); [Actions runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)
