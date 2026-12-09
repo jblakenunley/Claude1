@@ -320,3 +320,16 @@ Template:
 **Registry:** databento A0 U2 S1 F2; alpaca-py A1 U2 F2; massive U2 F3; tiingo-python U0 F3 (not used). Vendors section; watchlist renames Massive's client.
 **Doctrine change:** §10: a vendor terms row (storing, whose use, deletion, AI clause), a separate ledger file per vendor, and no zero-row source counts as success. Queue #6 annotated.
 **Cost:** tokens not reported; fetch subagents 430k (three follow-ups uncounted).
+
+## Day 21 — Identifiers (2026-12-09, cycle 1)
+**Exercise:** Built the security master (`chablis/master.py`, stdlib), tested offline; read terms for CIK, FIGI, LEI, ISIN and CUSIP; scored four libraries (wheels read, not run). Scout 2026-12-08 was current (14 of 32 repos with Scorecard errors).
+**Findings:**
+- Defect: SEC series were named by ticker. A later company's fact on the same period end and filing date replaced the earlier one's, with 0 revised and 0 quarantined (reproduced). Series are now `SEC_CIK<10 digits>_...`; the ledger holds no SEC row. The master refuses a partial snapshot: the fetch read about 40,000 of 791,425 characters of `company_tickers.json`.
+- Check digits against python-stdnum 2.2, 80,000 random values: 0 differences on valid ones; one-character errors still passed ISIN 1,296, CUSIP 1,335, FIGI 1,135, LEI 79 of 20,000. My first FIGI missed five reserved prefixes (218 of 20,000).
+- The CUSIP agreement bars publishing the database or subsets outside clearing and settlement: CUSIP and ISIN rows are private only. The SEC's 13F data-sets page was refused twice. OpenFIGI's terms say public domain, its FAQ says MIT. LEI's CC0 is verbatim on AWS's registry, by summary on GLEIF's terms; no LEI-to-CIK file is named.
+- Libraries: python-stdnum U0 F0 (LGPL; test oracle only), sec-cik-mapper U0 F3 (sends the SEC an invented contact), cymbology U0, openfigi-client repository not located. None adopted; Adoption and Security blank, as deps.dev and Scorecard were unreachable.
+- Nothing ran live (no route to the identifier hosts).
+**Feed load:** feed 2026-12-08: 8,099 rows read, 25 new, ledger 17,898, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 19 of 19, queue #3). Saved `ledger-2026-12-09.db.gz`, hash verified.
+**Registry:** four rows; Identifiers section; watchlist +3.
+**Doctrine change:** §6 v1.10; §10 Day 21 note. Queue #33; review R1.
+**Cost:** tokens not reported; fetch subagents 324k.

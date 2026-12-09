@@ -25,6 +25,12 @@ Item format (C3):
 
 ## Open
 
-_None._
+### R1 — Register the security master as a contract
+- Filed: 2026-12-09 by chablis
+- Contract / area: new; sits beside C2 (`chablis/ledger/schema.sql`), which is unchanged
+- Needed because: Day 21 of the Chablis learning path built the identifier join the feed rests on (`chablis/master.py`, `chablis/ledger/master_schema.sql`). The feed's SEC series were named by ticker, and a ticker can change hands; they are now named by CIK (`SEC_CIK0001045810_Revenues_3M`). `master.db` resolves a ticker, FIGI, LEI, ISIN or CUSIP to that CIK for a stated date. `CONTRACTS.md` rule 1 says a pipeline that hands data to another registers its contract before its first run; no run has happened and no live data has been loaded.
+- Proposed change: add a row C4 to `CONTRACTS.md`: producer `chablis/master.py` → consumers (any reader that joins feed series to an issuer), defined by `chablis/ledger/master_schema.sql`, human owner Blake. Also decide two points the agent will not: (a) the SEC series name is now `SEC_<CIK key>_<concept>`, a change to the series naming that C2's readers see (the ledger holds 0 SEC rows, so nothing needs migrating); (b) where `master.db` lives (a second file in the private Drive folder, or tables added to `schema.sql`, which would be a C2 version bump).
+- Snowflake review: _open_
+- Decision: _open_
 
 ## Closed

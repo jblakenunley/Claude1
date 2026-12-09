@@ -15,6 +15,8 @@ tool quality and selection. "Chablis exists to connect you to data."
 | `upkeep.py` | Upkeep scorer from git history (§6 bands; stdlib plus git) |
 | `issues.py` | Issue-health evidence from GitHub issue search: counts and a creation cohort (§6 Day 4 note; stdlib plus `gh`) |
 | `ledger/schema.sql` | Shared ledger schema, including the market data tables |
+| `ledger/master_schema.sql` | Security master schema (`master.db`, a separate private file; not contract C2) |
+| `master.py` | Security master: identifier check digits, SEC ticker snapshots as dated xrefs, resolve by date (stdlib; `selftest` offline) |
 | `feed/feed.py` | Market data feed: public lane (US-government sources), private lane (crypto, Yahoo, Massive), ledger loader |
 | `feed/feed_config.json` | Which series, contracts and companies the feed pulls |
 | `progress.json` | Where the path stands |

@@ -122,8 +122,19 @@ def key_clashes(rows):
     return n
 
 
-def parse_sec_facts(facts, ticker, concepts, url, retrieved, since):
-    """Point-in-time: one row per (period end, filing). as_of = the date it was filed."""
+def cik_key(cik):
+    """The entity a SEC series belongs to, 'CIK0001045810'. A ticker is a name that changes hands (a redomiciled company's
+    ticker moves to a new CIK, per edgartools' finding-companies guide); a CIK is "not recycled" (SEC, accessing-edgar-data).
+    Series are keyed by CIK so a reassigned ticker can never read as a revision of another company's facts."""
+    n = int(cik)
+    if n <= 0:
+        raise ValueError("CIK must be positive")
+    return "CIK" + str(n).zfill(10)
+
+
+def parse_sec_facts(facts, ent, ticker, concepts, url, retrieved, since):
+    """Point-in-time: one row per (period end, filing). as_of = the date it was filed. `ent` is cik_key(); the ticker
+    in extra is the one the config had when pulled, for reading only."""
     out = []
     gaap = facts.get("facts", {}).get("us-gaap", {})
     for c in concepts:
@@ -131,19 +142,19 @@ def parse_sec_facts(facts, ticker, concepts, url, retrieved, since):
             for it in items:
                 if it.get("filed", "") < since:
                     continue
-                out.append(obs(f"SEC_{ticker}_{c}{period_suffix(it)}", it["end"], it["val"], unit, url, retrieved,
+                out.append(obs(f"SEC_{ent}_{c}{period_suffix(it)}", it["end"], it["val"], unit, url, retrieved,
                                as_of=it.get("filed"),
-                               extra={k: it.get(k) for k in ("fy", "fp", "form", "accn", "start")}))
+                               extra={**{k: it.get(k) for k in ("fy", "fp", "form", "accn", "start")}, "ticker": ticker}))
     return out
 
 
-def parse_sec_filings(sub, ticker, url, retrieved, since):
+def parse_sec_filings(sub, ent, url, retrieved, since):
     rec = sub.get("filings", {}).get("recent", {})
     out = []
     for i, d in enumerate(rec.get("filingDate", [])):
         if d < since:
             continue
-        out.append({"kind": "filing", "series": f"SEC_{ticker}_filing", "date": d, "value": None, "unit": None,
+        out.append({"kind": "filing", "series": f"SEC_{ent}_filing", "date": d, "value": None, "unit": None,
                     "as_of": d, "label": rec["form"][i], "url": url, "retrieved_at": retrieved,
                     "extra": {"accession": rec["accessionNumber"][i], "document": rec.get("primaryDocument", [None] * (i + 1))[i]}})
     return out
@@ -223,17 +234,17 @@ def src_sec(cfg, since):
         return m, [], [], "SEC_USER_AGENT not set (SEC requires a declared contact); skipped"
     rows, urls, errs = [], [], []
     for co in cfg.get("companies", []):
-        cik, t = co["cik"].zfill(10), co["ticker"]
-        for kind, url in (("sub", f"https://data.sec.gov/submissions/CIK{cik}.json"),
-                          ("facts", f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json")):
+        ent, t = cik_key(co["cik"]), co["ticker"]
+        for kind, url in (("sub", f"https://data.sec.gov/submissions/{ent}.json"),
+                          ("facts", f"https://data.sec.gov/api/xbrl/companyfacts/{ent}.json")):
             urls.append(url)
             body, err = fetch(url, ua=ua, headers={"Accept-Encoding": "gzip, deflate"})  # SEC's sample header
             if err:
                 errs.append(f"{t} {kind}: {err}")
             elif kind == "sub":
-                rows += parse_sec_filings(json.loads(body), t, url, now(), since)
+                rows += parse_sec_filings(json.loads(body), ent, url, now(), since)
             else:
-                facts = parse_sec_facts(json.loads(body), t, cfg.get("concepts", []), url, now(), since)
+                facts = parse_sec_facts(json.loads(body), ent, t, cfg.get("concepts", []), url, now(), since)
                 clashes = key_clashes(facts)
                 if clashes:
                     errs.append(f"{t} facts: {clashes} rows share a ledger key with a different value")
@@ -532,11 +543,15 @@ def cmd_selftest():
     assert mo("2026-01-01") == ["2026-06-01", "2026-07-01", "2026-09-01", "2026-10-01"], mo("2026-01-01")
     c = parse_cftc(json.loads(fx("cftc.json")), "u", "2026-11-18T00:00:00Z")
     assert len(c) == 5 and c[0]["date"] == "2026-11-10", c[:1]
-    s = parse_sec_facts(json.loads(fx("sec_facts.json")), "NVDA", ["Revenues"], "u", "2026-11-18T00:00:00Z", "2025-01-01")
+    s = parse_sec_facts(json.loads(fx("sec_facts.json")), cik_key("1045810"), "NVDA", ["Revenues"], "u", "2026-11-18T00:00:00Z", "2025-01-01")
     # quarter and year to date: same end and filing date, so they must land in different series
-    assert [(r["series"], r["as_of"]) for r in s] == [("SEC_NVDA_Revenues_3M", "2025-11-19"),
-                                                      ("SEC_NVDA_Revenues_9M", "2025-11-19")], s
+    assert [(r["series"], r["as_of"]) for r in s] == [("SEC_CIK0001045810_Revenues_3M", "2025-11-19"),
+                                                      ("SEC_CIK0001045810_Revenues_9M", "2025-11-19")], s
     assert key_clashes(s) == 0 and key_clashes([s[0], {**s[0], "value": 1}]) == 1
+    # a ticker handed to another company yields another series, not a revision of the first company's rows
+    other = parse_sec_facts(json.loads(fx("sec_facts.json")), cik_key(999999), "NVDA", ["Revenues"], "u", "2026-11-18T00:00:00Z", "2025-01-01")
+    assert {r["series"] for r in other}.isdisjoint({r["series"] for r in s}) and all(r["extra"]["ticker"] == "NVDA" for r in s + other)
+    assert cik_key(" 320193 ") == "CIK0000320193"
     assert unpack(gzip.compress(b"x"), "gzip") == unpack(zlib.compress(b"x"), "deflate") == unpack(b"x", None) == b"x"
     assert source_status([], None) == ("failed", "no rows returned") and source_status([], "x") == ("failed", "x")
     assert source_status([1], "x") == ("partial", "x") and source_status([1], None) == ("complete", None)

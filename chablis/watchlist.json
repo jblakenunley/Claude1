@@ -128,6 +128,18 @@
     {
       "repo": "rhysd/actionlint",
       "category": "workflow-analysis"
+    },
+    {
+      "repo": "arthurdejong/python-stdnum",
+      "category": "identifiers"
+    },
+    {
+      "repo": "jadchaar/sec-cik-mapper",
+      "category": "identifiers"
+    },
+    {
+      "repo": "pmart123/cymbology",
+      "category": "identifiers"
     }
   ]
 }

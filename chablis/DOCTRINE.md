@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -411,6 +411,17 @@ alone would be 240 a minute against a documented 10 to 90, but ccxt gives the `c
 breach appeared. (4) Entry: ccxt clears the v1.1 entry rule (all four scored, no hard stop, advisories checked; Security partial,
 no Vulnerabilities check in its Scorecard record). Using it at a venue is a separate record, §10 (Day 18 note).
 
+*Note 2026-12-09 (Day 21, LEARNING_LOG).* **Rubric v1.10: read the identity a library sends; an LGPL library is a test oracle, not a
+dependency; Upkeep 0 covers two cases.** (1) A library for a host that asks callers to declare an identity is read for the identity it
+sends, as its rate limit is (Day 18). sec-cik-mapper 2.1.0 sets its User-Agent to `f"{int(time.time())} {int(time.time())}@gmail.com"`
+(`BaseMapper.py`, read from the wheel); the [SEC](https://www.sec.gov/os/accessing-edgar-data) says "Please declare your **user agent** in
+request headers" and shows a company name with a contact address. A library that invents the contact is not used for that host, whatever
+its scores; Fit records it. (2) LGPL stops V and S (Day 6) and is clear at U. python-stdnum 2.2 (LGPL 2.1 or later, per its `COPYING` and
+module headers) is therefore not a dependency: Chablis writes the four check-digit functions in stdlib (`chablis/master.py`) and runs the
+library once, at U, as an oracle. (3) Upkeep 0 now covers a dead repository (cymbology, fredapi) and a live one with a single main author
+and one release a year (python-stdnum: L3, R1, bus deduction 1, so 0); §10's "at 0 a library is not used" treats them alike. One library
+is no outcome data: left for Day 30 (rubric v2).
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -600,6 +611,30 @@ replies are now errors. (4) The Day 19 rule is now enforced once, in `cmd_run`: 
 (stubbed empty replies had left Treasury, FRED and CFTC `complete`). It acts on a whole source; one empty series among many still
 passes. (5) `src_treasury` asked only for the current year's file, so a lookback reaching into the year before left those rows out; it now
 asks for each year in the window. Neither (4) nor (5) has run live. Vendor comparison: `TOOL_REGISTRY.md` ("Vendors").
+
+*Note 2026-12-09 (Day 21, LEARNING_LOG).* (1) **Key a series by what is not recycled.** SEC series were named by ticker. The SEC says
+"CIK numbers remain unique to the filer; they are not recycled" ([accessing EDGAR data](https://www.sec.gov/os/accessing-edgar-data),
+reviewed 2026-11-20); edgartools' [guide](https://edgartools.readthedocs.io/en/stable/guides/finding-companies/) says a redomiciled
+company's ticker goes to a new CIK. With a ticker in the name, a later company's fact on the same period end and filing date replaced
+the earlier one's under the ledger key (`INSERT OR REPLACE`): reproduced through `cmd_load` with synthetic rows, 1000.0 became 55.0 with 0
+revised and 0 quarantined. Series are now `SEC_CIK<10 digits>_<concept>`, the ticker rides in `extra`; the ledger holds no SEC row, so no
+migration (queue R1 for the naming). (2) **The security master.** `chablis/master.py` with `chablis/ledger/master_schema.sql`, a separate
+`master.db`, not contract C2 (R1). The entity is a CIK; a ticker, FIGI, LEI, ISIN or CUSIP is an xref valid from the snapshot that first listed
+it, closed (`gone_on`) when a snapshot stops listing it, never deleted. Resolution takes a date, returns every match, and answers "not
+covered" before the first snapshot, never "no match". A snapshot not newer than the last is refused; one with under 90% of the previous rows is
+refused as partial: the fetch agent read about 40,000 of 791,425 characters of `company_tickers.json`, and a truncated file would read as a mass
+delisting. Name alone never merges (§3): an identifier must agree. Tested offline against recorded excerpts of both SEC files; nothing is
+loaded live (queue #33): the shell reaches none of sec.gov, gleif.org, openfigi.com (HTTP 000), and SEC answers 403 until #3. (3) **A check digit
+is a typo screen, not identity.** One-character substitutions still passed ISIN 1,296, CUSIP 1,335, FIGI 1,135 and LEI 79 of 20,000
+(sweep against python-stdnum 2.2, seed 21). A value from one source with no second identifier is held. (4) **Lane by terms.** In the master,
+`lane` is `public` where the originator's terms as read permit publishing the identifier, else `private`; what the nightly branch carries is
+still this section's rule (US-government data only). CUSIP and ISIN rows are private only, enforced by the table: CUSIP Global Services' terms bar
+publishing the database "or any information contained therein or summaries or subsets thereof ... except in connection with the normal
+clearing and settlement of security transactions" ([FactSet-hosted CUSIP agreement](https://go.factset.com/hubfs/Website_Downloads/Third-party%20Terms/cusip_agreement.pdf),
+undated trial form). The SEC's [13(f) list page](https://www.sec.gov/rules-regulations/staff-guidance/official-list-section-13f-securities)
+states no CUSIP limit; its 13F data-sets page and readme were refused twice, so the Day 16 item (republishing CUSIPs) is half read. Whether
+Blake's internal use falls outside the clearing-and-settlement carve-out is his call (queue #33 notes it); until then no CUSIP or ISIN is
+loaded. Per-system terms and the route each identifier takes are in `TOOL_REGISTRY.md` ("Identifiers").
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
