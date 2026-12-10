@@ -229,8 +229,8 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **System:** the four enabled scheduled tasks and three paused ones (settings read via the task list), morning-brief `TASK.md`, Chablis doctrine §9, `docs/COLLEAGUE_AGENTS_DESIGN.md`.
 **Finding:** Tiers are set per task, never per step. The design doc's Haiku tier is unused.
 1. **Six of seven tasks pin Opus 5.5 for the whole run.** Only the Chablis lesson runs Sonnet. No task uses Haiku, though the design doc assigns it "scheduled, settled jobs".
-2. **Frontier steps are few.** Ones with no deterministic check: the brief's news choice and wording; the recruiter's requirement-to-bullet mapping and trace check; the registry builder's bullet extraction; lesson synthesis.
-3. **Most turns are mechanical.** Git polling, feed paging, ledger load, artifact writes, link date checks, remote/date gate filters. Each output can be checked by code or by the step after it. All run at Opus prices.
+2. **Frontier steps are few.** Ones with no deterministic check: the brief's news choice and wording; two private drafting tasks' claim-to-source mapping, trace check and evidence extraction; lesson synthesis.
+3. **Most turns are mechanical.** Git polling, feed paging, ledger load, artifact writes, link date checks, date and eligibility filters. Each output can be checked by code or by the step after it. All run at Opus prices.
 4. **"Named escalations" are unnamed.** Chablis §9 says "opus only on named escalations". No list exists.
 5. **Price gap.** Per MTok, input/output: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 (prompts up to 100k). Anthropic: "Haiku 5.5 suits high-volume and latency-sensitive work with checkable outputs". It says to compare models "on cost per completed task, not per token".
 **Risk:** Mechanical turns dominate turn counts, and the Day 22 shadow line puts cache reads and writes per turn at 60–70% of cost. A per-task tier therefore pays frontier rates on the bulk of the run. Opus left as the default hides which steps actually need it.
