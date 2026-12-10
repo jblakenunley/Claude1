@@ -224,3 +224,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** End each model run by writing `usage {model, turns, input, cache_write, cache_read, output, searches, subagents, minutes}` to the edition record, priced from a dated price table in config. Reconcile `mb-data` commits against edition records every day (Day 14).
 **Doctrine change:** §4. See Amendments.
 **Sources:** [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing); [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions); [Actions runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)
+
+## 2026-12-10 — Cycle 1, Day 23: Model-tier routing
+**System:** the four enabled scheduled tasks and three paused ones (settings read via the task list), morning-brief `TASK.md`, Chablis doctrine §9, `docs/COLLEAGUE_AGENTS_DESIGN.md`.
+**Finding:** Tiers are set per task, never per step. The design doc's Haiku tier is unused.
+1. **Six of seven tasks pin Opus 5.5 for the whole run.** Only the Chablis lesson runs Sonnet. No task uses Haiku, though the design doc assigns it "scheduled, settled jobs".
+2. **Frontier steps are few.** Ones with no deterministic check: the brief's news choice and wording; the recruiter's requirement-to-bullet mapping and trace check; the registry builder's bullet extraction; lesson synthesis.
+3. **Most turns are mechanical.** Git polling, feed paging, ledger load, artifact writes, link date checks, remote/date gate filters. Each output can be checked by code or by the step after it. All run at Opus prices.
+4. **"Named escalations" are unnamed.** Chablis §9 says "opus only on named escalations". No list exists.
+5. **Price gap.** Per MTok, input/output: Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 (prompts up to 100k). Anthropic: "Haiku 5.5 suits high-volume and latency-sensitive work with checkable outputs". It says to compare models "on cost per completed task, not per token".
+**Risk:** Mechanical turns dominate turn counts, and the Day 22 shadow line puts cache reads and writes per turn at 60–70% of cost. A per-task tier therefore pays frontier rates on the bulk of the run. Opus left as the default hides which steps actually need it.
+**Fix:** Tag every step in each task prompt `frontier` or `checkable`. Move checkable steps to code, or to a Sonnet or Haiku subagent. Write the Chablis escalation list. Before any tier change, run the system's eval set and compare cost per completed run (Day 19, §8).
+**Doctrine change:** §5. See Amendments.
+**Sources:** [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing); [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence); [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
