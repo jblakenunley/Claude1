@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -421,6 +421,15 @@ module headers) is therefore not a dependency: Chablis writes the four check-dig
 library once, at U, as an oracle. (3) Upkeep 0 now covers a dead repository (cymbology, fredapi) and a live one with a single main author
 and one release a year (python-stdnum: L3, R1, bus deduction 1, so 0); §10's "at 0 a library is not used" treats them alike. One library
 is no outcome data: left for Day 30 (rubric v2).
+
+*Note 2026-12-10 (Day 22, LEARNING_LOG). **Rubric v1.11: a mode's name is not evidence.** (1) Before a recon tool is run as passive, read
+in its current source what the default run sends, and record it with the registry row. amass v5 marks `-passive` "Deprecated since passive
+is the default setting" (`internal/enum/cli.go`) while its DNS plugins query and sweep with no flag set (`engine/plugins/dns/`); subfinder
+resolves only under `-active`. (2) §8 counts public DNS as passive, but a sweep of neighbouring addresses is not the named target: a tool
+that sweeps by default runs only where the authorization covers those addresses. (3) A lapsed domain is not an owned asset. Ownership is
+confirmed current before a run, from the registrar account or Blake's word, not from an old receipt. (4) Where a lesson cannot clone a
+repository (session scope), Upkeep may be scored from GitHub commit search (default branch, bots excluded, authors by email) with release
+days from a package manager's version bumps; the row says so.*
 
 ## 7. Run contract — state back before any run of size
 

@@ -333,3 +333,16 @@ Template:
 **Registry:** four rows; Identifiers section; watchlist +3.
 **Doctrine change:** §6 v1.10; §10 Day 21 note. Queue #33; review R1.
 **Cost:** tokens not reported; fetch subagents 324k.
+
+## Day 22 — Passive subdomain discovery (2026-12-10, cycle 1)
+**Exercise:** Scored subfinder and amass; read what each "passive" mode sends. Scout 2026-12-09 was current (16 of 35 repos with errors).
+**Findings:**
+- Not run: no domain with current ownership evidence was established, and the shell reaches no passive source. Queue #34; details in Drive `recon/`.
+- subfinder 2.17.0 asks third-party sources and resolves names only with `-active` (code search). `-duc` stops its version check.
+- amass v5 marks `-passive` "Deprecated since passive is the default setting", yet its default queries DNS and sweeps reverse DNS around addresses it finds (up to 100; 250 with `-active`). The user guide still describes a data-sources-only mode.
+- subfinder: Upkeep 3, Security 2. amass: Upkeep 1, Security 1; one author made 253 of 254 commits in a year.
+- Upkeep came from GitHub commit search and Homebrew version bumps; `upkeep.py` clones repositories, which this session's scope does not allow.
+**Feed load:** feed 2026-12-09: 8,099 rows read, 25 new (Treasury 14, FRED 11), ledger 17,923, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 20 of 20, queue #3). Saved `ledger-2026-12-10.db.gz`, hash verified.
+**Registry:** subfinder A n/a U3 S2 F3; amass A n/a U1 S1 F3; Passive recon section.
+**Doctrine change:** §6 v1.11: read what "passive" sends; lapsed domains are not owned. Queue #34, #35.
+**Cost:** tokens not reported; fetch subagents 127k.
