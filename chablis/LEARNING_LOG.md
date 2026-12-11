@@ -346,3 +346,17 @@ Template:
 **Registry:** subfinder A n/a U3 S2 F3; amass A n/a U1 S1 F3; Passive recon section.
 **Doctrine change:** §6 v1.11: read what "passive" sends; lapsed domains are not owned. Queue #34, #35.
 **Cost:** tokens not reported; fetch subagents 127k.
+
+## Day 23 — Certificate transparency (2026-12-11, cycle 1)
+**Exercise:** Compared crt.sh with SSLMate's search API and its monitor, certspotter, from source and documents. Scout 2026-12-10 was current (13 of 35 repos with errors).
+**Findings:**
+- No domain queried: none is confirmed as Blake's (queue #34).
+- Different questions: certspotter watches logs, scanning each whole unless `-start_at_end` ([README](https://github.com/SSLMate/certspotter)). SSLMate's [API](https://sslmate.com/help/reference/ct_search_api_v1) lists unexpired certificates only; crt.sh includes expired ones by default.
+- Let's Encrypt [no longer runs](https://letsencrypt.org/docs/ct-logs/) RFC 6962 logs ([shutdown set](https://letsencrypt.org/2025/08/14/rfc-6962-logs-eol) for 2026-02-28). certspotter and [crt.sh's ingester](https://github.com/crtsh/ct_monitor) read the newer static logs.
+- crt.sh's operator last stated [5 web requests a minute and 5 database connections per IP](https://groups.google.com/g/crtsh/c/QXQFoy331pE) (2023-06). Its source caps results at 10,000 and calls a truncated web result "a random subset"; JSON behaviour unread.
+- crt.sh silence can be lag: [operator-reported backlog](https://groups.google.com/g/crtsh/c/sgYa8RBaY1k) October 2024 to about April 2025; [users reported one](https://community.letsencrypt.org/t/crt-sh-not-updating/247485) in May 2026. Today's lag unmeasured (page refused).
+- SSLMate free: [10 domain-wide searches an hour](https://sslmate.com/pricing/ct_search_api).
+**Feed load:** feed 2026-12-10: 6,210 rows read (the 11-10 CFTC report left the window), 26 new (Treasury 14, FRED 12), ledger 17,949, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 21 of 21, queue #3). Saved `ledger-2026-12-11.db.gz`, hash verified.
+**Registry:** certspotter A n/a, U1, F3, Security blank; not entered. Certificate transparency section.
+**Doctrine change:** §6 v1.12: pick by the question, check the protocol, scope the negative. Watchlist +certspotter; queue #36.
+**Cost:** tokens not reported; fetch subagents 186k.

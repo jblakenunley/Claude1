@@ -66,6 +66,10 @@
       "category": "recon-passive"
     },
     {
+      "repo": "SSLMate/certspotter",
+      "category": "recon-passive"
+    },
+    {
       "repo": "gitleaks/gitleaks",
       "category": "secret-scanning"
     },

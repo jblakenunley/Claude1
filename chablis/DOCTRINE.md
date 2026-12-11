@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -430,6 +430,15 @@ that sweeps by default runs only where the authorization covers those addresses.
 confirmed current before a run, from the registrar account or Blake's word, not from an old receipt. (4) Where a lesson cannot clone a
 repository (session scope), Upkeep may be scored from GitHub commit search (default branch, bots excluded, authors by email) with release
 days from a package manager's version bumps; the row says so.*
+
+*Note 2026-12-11 (Day 23, LEARNING_LOG).* **Rubric v1.12: pick by the question, check the protocol, scope the negative.** (1) A history
+search and a forward monitor are not substitutes: crt.sh and SSLMate's API search what is already logged (SSLMate: unexpired only),
+certspotter reports what is logged from when it starts unless it first scans every log whole. (2) A tool or service that reads an outside protocol is checked for the current version
+before it is scored or trusted. For certificate transparency that is static-ct-api: Let's Encrypt set its RFC 6962 logs to
+[shut down on 2026-02-28](https://letsencrypt.org/2025/08/14/rfc-6962-logs-eol) and its [log page](https://letsencrypt.org/docs/ct-logs/)
+(updated 2026-09-04) says it "formerly ran" them. (3) A CT negative is a §5 scoped statement: record
+the source's ingestion lag and any row cap with the result, or say they were unread. A result at or near crt.sh's 10,000 rows is treated
+as partial. (4) Read the changelog for retracted releases before pinning (certspotter v0.19.0).
 
 ## 7. Run contract — state back before any run of size
 
