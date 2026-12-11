@@ -1,5 +1,12 @@
 [
 {
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "US lawmakers blast Nvidia CEO after classified hearing",
+"url": "https://www.aljazeera.com/video/newsfeed/2026/12/11/us-lawmakers-blast-nvidia-ceo-after-classified-hearing?traffic_source=rss",
+"published": "2026-12-10T18:50-07:00"
+},
+{
 "outlet": "CNBC",
 "hint": "markets",
 "title": "Stock futures dip after Thursday’s broad sell-off rocks major indexes: Live updates",
@@ -19,6 +26,13 @@
 "title": "House passes war powers act directing Trump to withdraw US forces from Iran conflict – US politics live",
 "url": "https://www.theguardian.com/us-news/live/2026/dec/10/nvidia-jensen-huang-intelligence-committee-hearing-senate-mega-bill-trump-fbi-latest-news-updates",
 "published": "2026-12-10T18:44-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+"url": "https://www.aljazeera.com/news/2026/12/11/uzbekistans-javokhir-sindarov-wins-world-chess-championship-at-21?traffic_source=rss",
+"published": "2026-12-10T18:42-07:00"
 },
 {
 "outlet": "CNBC",
@@ -210,6 +224,20 @@
 "published": "2026-12-10T17:00-07:00"
 },
 {
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Australian attorney general’s department hit by cyber-attack as Woolworths remains offline",
+"url": "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-attorney-general-department-hack-woolworths-offline",
+"published": "2026-12-10T16:56-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Acorn Computers co-founder Chris Curry ushered in the Arm processor",
+"url": "https://www.theregister.com/systems/2026/12/10/acorn-computers-co-founder-chris-curry-ushered-in-the-arm-processor/5315952",
+"published": "2026-12-10T16:56-07:00"
+},
+{
 "outlet": "PBS NewsHour",
 "hint": "us",
 "title": "Eisenkot takes power in Israel, ending Netanyahu's long rule as prime minister",
@@ -319,6 +347,13 @@
 "hint": "economy",
 "title": "ERCOT disqualifies 18 Texas data center projects worth 11 GW in Abbott-ordered audit",
 "url": "https://investinglive.com/stocks/ercot-disqualifies-18-texas-data-center-projects-worth-11-gw-in-abbott-ordered-audit/",
+"published": "2026-12-10T16:26-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Pour one out for TensorFlow as Google stops working on its groundbreaking ML library",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937",
 "published": "2026-12-10T16:26-07:00"
 },
 {
@@ -462,20 +497,6 @@
 "published": "2026-12-10T14:58-07:00"
 },
 {
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Gadi Eisenkot sworn in as Israel’s next prime minister",
-"url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-sworn-in-as-israels-next-prime-minister?traffic_source=rss",
-"published": "2026-12-10T14:44-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "US Muslim group demands federal probe after emailed threats sent to mosques",
-"url": "https://www.aljazeera.com/news/2026/12/10/us-muslim-group-demands-federal-probe-after-emailed-threats-sent-to-mosques?traffic_source=rss",
-"published": "2026-12-10T14:36-07:00"
-},
-{
 "outlet": "CNBC",
 "hint": "world",
 "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
@@ -501,6 +522,13 @@
 "hint": "tech",
 "title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion",
 "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/",
+"published": "2026-12-10T14:20-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Cloudflare to ditch Belgian DNS service rather than play copyright cop",
+"url": "https://www.theregister.com/networks/2026/12/10/cloudflare-to-ditch-belgian-dns-service-rather-than-play-copyright-cop/5315913",
 "published": "2026-12-10T14:20-07:00"
 },
 {
@@ -537,6 +565,13 @@
 "title": "Michigan auto industry under pressure from China, Southern states",
 "url": "https://www.cnbc.com/2026/12/10/michigan-auto-industry-competition.html",
 "published": "2026-12-10T14:00-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "iFixit serves up scads of manuals so you can repair everything from coffee machines to vacuums",
+"url": "https://www.theregister.com/offbeat/2026/12/10/ifixit-serves-up-scads-of-manuals-so-you-can-repair-everything-from-coffee-machines-to-vacuums/5315907",
+"published": "2026-12-10T13:51-07:00"
 },
 {
 "outlet": "CNBC",
@@ -819,6 +854,13 @@
 "published": "2026-12-10T10:19-07:00"
 },
 {
+"outlet": "The Register",
+"hint": "tech",
+"title": "Cisco Secure Email Gateway remote code execution vuln under active exploit, says CISA",
+"url": "https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861",
+"published": "2026-12-10T10:10-07:00"
+},
+{
 "outlet": "Euronews",
 "hint": "europe",
 "title": "Europe Tonight: EU budget talks delayed, transatlantic war of words over Ukraine, and a pivotal vote in Israel",
@@ -866,6 +908,13 @@
 "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
 "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
 "published": "2026-12-10T09:45-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Frontier AI agents keep mum about past indiscretions",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839",
+"published": "2026-12-10T09:35-07:00"
 },
 {
 "outlet": "ProPublica",
@@ -1022,6 +1071,13 @@
 "published": "2026-12-10T06:40-07:00"
 },
 {
+"outlet": "The Register",
+"hint": "tech",
+"title": "Panmnesia taps One Stop Systems to offer relief from RAMpocalypse with network-attached memory",
+"url": "https://www.theregister.com/systems/2026/12/10/panmnesia-taps-one-stop-systems-to-offer-relief-from-rampocalypse-with-network-attached-memory/5315726",
+"published": "2026-12-10T06:37-07:00"
+},
+{
 "outlet": "The Guardian",
 "hint": "science",
 "title": "Trump administration suspends funding to California coastal commission amid SpaceX dispute",
@@ -1085,6 +1141,13 @@
 "published": "2026-12-10T05:39-07:00"
 },
 {
+"outlet": "The Register",
+"hint": "tech",
+"title": "Next stop – the famous Dutch town of Aptio Setup Utility",
+"url": "https://www.theregister.com/offbeat/2026/12/10/next-stop-the-famous-dutch-town-of-aptio-setup-utility/5315280",
+"published": "2026-12-10T05:35-07:00"
+},
+{
 "outlet": "NPR",
 "hint": "us",
 "title": "GOP leaders at odds on how to fund government. And, Israel to swear in a new government",
@@ -1132,6 +1195,13 @@
 "title": "What AI Surveillance Sees in the Borderlands",
 "url": "https://longreads.com/2026/12/10/surveillance-towers-border-photography/",
 "published": "2026-12-10T05:00-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Developer gives vintage Sun workstation a reason to boot again",
+"url": "https://www.theregister.com/os-platforms/2026/12/10/developer-gives-vintage-sun-workstation-a-reason-to-boot-again/5315597",
+"published": "2026-12-10T04:28-07:00"
 },
 {
 "outlet": "BBC",
@@ -1232,11 +1302,25 @@
 "published": "2026-12-10T03:50-07:00"
 },
 {
+"outlet": "The Register",
+"hint": "tech",
+"title": "MPs press datacenter lobby on water, sovereignty, and local community say",
+"url": "https://www.theregister.com/off-prem/2026/12/10/mps-press-datacenter-lobby-on-water-sovereignty-and-local-community-say/5315553",
+"published": "2026-12-10T03:34-07:00"
+},
+{
 "outlet": "BBC",
 "hint": "economy",
 "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
 "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
 "published": "2026-12-10T03:10-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit",
+"url": "https://www.theregister.com/security/2026/12/10/e-tailer-tied-2fa-to-an-employees-phone-then-lost-access-to-accounts-after-they-quit/5315752",
+"published": "2026-12-10T03:01-07:00"
 },
 {
 "outlet": "ProPublica",
@@ -1258,6 +1342,13 @@
 "title": "The new BAAJA law gets its first test — in the fight over Trump's D.C. golf course",
 "url": "https://www.npr.org/2026/12/10/nx-s1-6069629/baaja-east-potomac-golf-course-doj",
 "published": "2026-12-10T02:46-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "UK public sector's annual Microsoft bill tops £2B",
+"url": "https://www.theregister.com/public-sector/2026/12/10/uk-public-sectors-annual-microsoft-bill-tops-2b/5315526",
+"published": "2026-12-10T02:30-07:00"
 },
 {
 "outlet": "Markets Media",
@@ -1412,13 +1503,6 @@
 "title": "Why this super El Niño is raising new questions about our changing climate",
 "url": "https://www.bbc.co.uk/news/articles/cv36g2y2pl0po?at_medium=RSS&at_campaign=rss",
 "published": "2026-12-09T17:27-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Fiji and Papua New Guinea droughts caused by El Niño, say scientists",
-"url": "https://www.theguardian.com/environment/2026/dec/10/fiji-papua-new-guinea-droughts-el-nino-climate-change",
-"published": "2026-12-09T17:01-07:00"
 },
 {
 "outlet": "ProPublica",
