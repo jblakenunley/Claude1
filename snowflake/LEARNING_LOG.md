@@ -237,3 +237,14 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Tag every step in each task prompt `frontier` or `checkable`. Move checkable steps to code, or to a Sonnet or Haiku subagent. Write the Chablis escalation list. Before any tier change, run the system's eval set and compare cost per completed run (Day 19, §8).
 **Doctrine change:** §5. See Amendments.
 **Sources:** [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing); [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence); [Anthropic — Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+## 2026-12-11 — Cycle 1, Day 24: Prompt injection
+**System:** Chablis (agent definition, `scout.py`, `issues.py`, `upkeep.py`, `feed.py`), the handoff queue and `/handoff`.
+**Finding:** Outside text reaches Chablis by two lanes. Only the coded lane has a boundary.
+1. **Coded lane.** Scripts reduce outside repos to counts, dates and scores before a model reads them. Five free-text fields survive verbatim: release tags, Scorecard check names, git author names, CFTC/SEC labels, error strings.
+2. **Model lane.** Sourcing, vetting and recon read pages and READMEs into a Sonnet session that also holds Bash, Write and a direct push to public `main`. Add ledger or recon data and that is the full lethal trifecta. WebFetch's separate summarizing call lowers the risk; Anthropic: "no system is completely immune".
+3. **Escalation path.** Any cloud session can append to `QUEUE.md`. `/handoff` runs each row on the Mac with `gh` (workflow scope), Chrome signed in as Blake, the keychain and open network, and checks no row's origin. A page read in lane 2 can write a task for the Mac.
+**Risk:** One injected page could push to public `main` or queue a Mac task that edits a workflow or secret. OWASP: no fool-proof prevention is known.
+**Fix:** (a) Validate the five fields against patterns in code. (b) A run that read outside text writes proposals to a file; it does not push or queue in that run. (c) `/handoff` traces each new row to its commit, and puts rows touching workflows, secrets or sign-ins into its one opening question.
+**Doctrine change:** §6. See Amendments.
+**Sources:** [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/); [Willison — The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/); [Claude Code — Security](https://code.claude.com/docs/en/security)
