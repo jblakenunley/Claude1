@@ -1,0 +1,15 @@
+run 2026-12-12T03:44:48Z
+loaded 18 rows from 1 sources into /tmp/tmpv__g4f34/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 18 rows from 1 sources into /tmp/tmpv__g4f34/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (1 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (1 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp9aj0c2pz/ledger.db (0 revised values kept as new rows, 1 held in quarantine)
+selftest ok (treasury 18, fred 2, cftc 5, sec 2; load idempotent; revisions kept)
+SRC-UST-CURVE: 294 rows
+SRC-FRED-GOV: 228 rows
+SRC-CFTC-COT: 7575 rows
+SRC-SEC-EDGAR: 0 rows  ERROR NVDA sub: HTTP 403; NVDA facts: HTTP 403
