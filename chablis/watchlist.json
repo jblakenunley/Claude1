@@ -78,6 +78,10 @@
       "category": "secret-scanning"
     },
     {
+      "repo": "betterleaks/betterleaks",
+      "category": "secret-scanning"
+    },
+    {
       "repo": "ossf/scorecard",
       "category": "supply-chain"
     },

@@ -360,3 +360,17 @@ Template:
 **Registry:** certspotter A n/a, U1, F3, Security blank; not entered. Certificate transparency section.
 **Doctrine change:** §6 v1.12: pick by the question, check the protocol, scope the negative. Watchlist +certspotter; queue #36.
 **Cost:** tokens not reported; fetch subagents 186k.
+
+## Day 24 — Secret scanning (2026-12-12, cycle 1)
+**Exercise:** Scored gitleaks and TruffleHog; tested gitleaks 8.16.0 (Ubuntu) on planted keys; scanned this repo's history with it plus a stdlib sweep. Scout 2026-12-11 was current (15 of 36 repos with errors).
+**Findings:**
+- gitleaks is "feature complete", security patches only ([README](https://github.com/gitleaks/gitleaks)); its author moved to Betterleaks.
+- 200 planted keys a shape: AWS and GitHub 200; 32-hex named key 165; `?apiKey=` followed by `&` 0; Anthropic and OpenAI 0. A key added only in a merge commit needs `-m`.
+- The default branch's generic rule also misses the `&` case (regex run in Python, 0 of 200).
+- TruffleHog was not run: Go proxy and Docker Hub refused, no apt package. By default it verifies found keys and self-updates.
+- Scan results: Drive `recon/`.
+- WebFetch refused github.com, Scorecard and Homebrew (permission prompt unanswered); used code and commit search.
+**Feed load:** feed 2026-12-11: 8,097 rows read, 1,889 new (CFTC 1,865, Treasury 14, FRED 10), ledger 19,838, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 22 of 22, queue #3). Saved `ledger-2026-12-12.db.gz`, hash verified.
+**Registry:** gitleaks A n/a, U0, F3, Security blank; TruffleHog A n/a, U3, S2, F2; watchlist +betterleaks.
+**Doctrine change:** §6 v1.13: verification and self-update off; plant test keys; `-m`; add a URL-key rule; search advisories by URL too. Queue #37.
+**Cost:** tokens not reported; fetch subagents 71k.

@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -439,6 +439,21 @@ before it is scored or trusted. For certificate transparency that is static-ct-a
 (updated 2026-09-04) says it "formerly ran" them. (3) A CT negative is a §5 scoped statement: record
 the source's ingestion lag and any row cap with the result, or say they were unread. A result at or near crt.sh's 10,000 rows is treated
 as partial. (4) Read the changelog for retracted releases before pinning (certspotter v0.19.0).
+
+*Note 2026-12-12 (Day 24, LEARNING_LOG). Rubric v1.13: running a secret scanner.* (1) **Verification off** unless Blake authorizes it for
+that repository: verifying a found credential uses it. TruffleHog verifies by default (`--no-verification`). (2) **Self-update off**
+(`--no-update`): an updater defeats a pin, and TruffleHog's `main.go` leaves its signature check as a TODO. (3) Scan a clone made for
+the scan, not a copied working directory ([CVE-2025-41390](https://talosintelligence.com/vulnerability_reports/TALOS-2025-2243) runs
+code from a crafted repository's `.git/config`). Always `--redact`; write the report outside the repository. (4) A clean run is a §5
+scoped negative: record tool, version, rules, refs and options, and first plant test credentials of the shapes that matter and see them
+caught. gitleaks needs `--log-opts "--all --full-history -m"` to read changes made only in merge commits. (5) **A default gitleaks run
+does not meet Day 10 rule (5):** a credential URL parameter followed by `&` is missed. A gitleaks gate adds, under `[extend] useDefault =
+true`, a rule with `secretGroup = 1` and regex
+`(?i)[?&](?:api_?key|key|token|access_token|client_secret|secret|sig|password)=([A-Za-z0-9_.\-]{16,})`, or keeps the code's own check.
+(6) **Advisory route, amends Day 9 (4):** search the repository URL, the module path and any CVE id. Unreviewed entries carry no
+package name: the module-path search for gitleaks returned 0, the URL search 2. (7) Report the version that ran, not upstream's: Ubuntu
+24.04 ships gitleaks 8.16.0, upstream is 8.30.1. (8) Read the README for a maintenance notice before scoring: gitleaks says it takes
+security patches only.
 
 ## 7. Run contract — state back before any run of size
 
