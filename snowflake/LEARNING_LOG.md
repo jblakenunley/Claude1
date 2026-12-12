@@ -248,3 +248,17 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** (a) Validate the five fields against patterns in code. (b) A run that read outside text writes proposals to a file; it does not push or queue in that run. (c) `/handoff` traces each new row to its commit, and puts rows touching workflows, secrets or sign-ins into its one opening question.
 **Doctrine change:** §6. See Amendments.
 **Sources:** [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/); [Willison — The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/); [Claude Code — Security](https://code.claude.com/docs/en/security)
+
+## 2026-12-12 — Cycle 1, Day 25: Evidence freshness
+**System:** morning-brief (`fetch.py`, `TASK.md`, `config.json`) 26 `mb-data` files (11-15 to 12-11), against the Chablis TTL classes.
+**Finding:** Sources carry times. Only one is aged, and nothing gates on age.
+1. **Classes.** realtime: roads, alerts, markets, forecast. signal: news, avalanche. structural: resort status, registries.
+2. **Stamps.** NWS keeps issue times; SNOTEL must match the paper date; markets keep `as_of`; news is windowed (26 h, 72 h Mondays, `window_days`). CAIC keeps no time. Roads carry fetch time, not the record's.
+3. **Only NWS is aged.** Past `STALE_H = 12` it refetches once, then uses a still-stale forecast anyway. `nws_age_h` (0.3–6.1 h observed) goes to the archive only. `validate` checks no age.
+4. **Horizons drift.** 24 of 26 files were generated after 11:00 MT on their paper date, latest 21:32. Evening runs mix next-day `as_of` quotes (Asia, crypto) with the US session; no rule names the expected session.
+5. **Absence reads as current.** `TASK.md` carries `resort_status` forward with no expiry. A route with no matched record prints "GO, Open, no incidents reported". `roadConditions` is parsed but never requested.
+6. **Refetch is a cache-bust** (`?units=us`). NWS asks clients not to cache-bust; it serves Cache-Control and Last-Modified.
+**Risk:** A stale or missing value prints as current. The writer cannot tell a 2-hour forecast from a 20-hour one.
+**Fix:** Give each block in `config.json` a class and a max age at print time: roads 2 h, alerts by `expires`, forecast 12 h, markets the last expected session, avalanche the product's validity, resort status 7 d. Stamp blocks with the source's time. `validate` drops expired blocks; the paper prints "no report", not GO. Revalidate NWS by Last-Modified.
+**Doctrine change:** §9, freshness now covered. See Amendments.
+**Sources:** [NWS API — General FAQs](https://weather-gov.github.io/api/general-faqs); Chablis `DOCTRINE.md` §4
