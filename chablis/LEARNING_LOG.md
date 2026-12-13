@@ -374,3 +374,16 @@ Template:
 **Registry:** gitleaks A n/a, U0, F3, Security blank; TruffleHog A n/a, U3, S2, F2; watchlist +betterleaks.
 **Doctrine change:** §6 v1.13: verification and self-update off; plant test keys; `-m`; add a URL-key rule; search advisories by URL too. Queue #37.
 **Cost:** tokens not reported; fetch subagents 71k.
+
+## Day 25 — SBOM and dependency graph (2026-12-13, cycle 1)
+**Exercise:** Ran Syft, cdxgen and cyclonedx-py on a clean copy of this repo and a planted one; swept imports; audited the resolved libraries. Scout 2026-12-12 was current (16 of 37 repos with errors).
+**Findings:**
+- No Python manifest, so no Python in the SBOM: Syft listed 6 Action entries, cdxgen 4. The code imports ccxt, jinja2, playwright and yfinance.
+- Syft took a SHA pin's version from its comment (planted `v99.0.0` accepted) and dropped unpinned and `>=` requirements. cdxgen installs dependencies by default.
+- GitHub's one-call SBOM export was [slated for removal 2026-11-13](https://github.blog/changelog/2026-05-12-synchronous-sbom-api-deprecated); it and its replacement answered 404, likely because the dependency graph is off (queue #38).
+- ccxt pulls orjson 3.13.0: four advisories, no fixed release ([oss-sec](https://seclists.org/oss-sec/2026/q4/1088), 2026-12-10). Without it ccxt imports and parses a fixture. The other 40 packages had none (positive control passed). No private-lane run is recorded.
+- ccxt 4.5.96 and yfinance 1.8.0 cannot share a venv; 4.5.97 can. Added `chablis/feed/requirements-private.txt`.
+**Feed load:** feed 2026-12-12: 8,073 rows read, 0 new, ledger 19,838, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 23 of 23, queue #3). Saved `ledger-2026-12-13.db.gz`, hash verified.
+**Registry:** ccxt gains a condition; syft, cdxgen, cyclonedx-python: Upkeep 3, 2, 3, Fit 3 each, Security blank, none entered; watchlist +3.
+**Doctrine change:** §6 v1.14: advisories cover the resolved set; never verify a pin from an SBOM. §10: requirements file. Queue #6, #23, #38.
+**Cost:** tokens not reported; fetch subagents 218k.

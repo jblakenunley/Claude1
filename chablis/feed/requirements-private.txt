@@ -1,0 +1,10 @@
+# Private lane only (feed.py run --lane private). The public GitHub workflow installs nothing from here.
+# Set up in a venv of its own (tested on Linux, Python 3.13, 2026-12-13; not yet on macOS):
+#   pip install --only-binary=:all: -r chablis/feed/requirements-private.txt
+#   pip uninstall -y orjson
+# orjson: ccxt declares it, four advisories have no fixed release (published 2026-12-10), and ccxt
+# falls back to the standard json module without it. `pip check` then reports it missing: expected.
+# Re-check on every bump: DOCTRINE.md section 6, v1.14.
+# ccxt 4.5.96 cannot share this venv: it pins cffi==2.0.0 and yfinance's curl_cffi needs cffi>=2.1.1.
+ccxt==4.5.97
+yfinance==1.8.0

@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -455,6 +455,21 @@ package name: the module-path search for gitleaks returned 0, the URL search 2. 
 24.04 ships gitleaks 8.16.0, upstream is 8.30.1. (8) Read the README for a maintenance notice before scoring: gitleaks says it takes
 security patches only.
 
+*Note 2026-12-13 (Day 25, LEARNING_LOG). **Rubric v1.14: an SBOM lists what a generator read; advisories cover the resolved set.**
+(1) An SBOM is not a dependency inventory until it matches an import sweep (stdlib `ast`) and the workflow `uses:` lines. Record
+generator, version, input and mode. No manifest means no Python components: a §5 scoped negative about manifests, never "no
+dependencies". (2) Never verify a pin from an SBOM: Syft 1.57.2 takes an Action's version from its trailing comment (a planted
+`v99.0.0` was accepted), and for a commented pin its CycloneDX and SPDX outputs carry no SHA. Read the `uses:` line (`scout.py pins`). (3) Advisories are
+checked on the resolved set, not only on the tool named: install into a throwaway venv with `--only-binary=:all:`, then read
+`vulnerabilities` at `pypi.org/pypi/<name>/<version>/json` for each package ([API](https://docs.pypi.org/api/json/)); for npm, `npm
+audit`. Run a known-vulnerable version as a positive control. Both hosts answer from a lesson, so this part of queue #23 no longer
+waits for the scout. (4) The "unpatched critical advisory" stop reaches dependencies: an unfixed advisory that its scorer or finder
+calls critical or severe stops that environment until the package is removed or replaced and the tool is tested without it; the
+registry row carries the condition. (5) A third-party scanner runs with a scrubbed environment (`env -i`), installs and update checks
+off: cdxgen installs dependencies by default (`--no-install-deps`), Syft checks for updates by default
+(`SYFT_CHECK_FOR_APP_UPDATE=false`). (6) A package name is not the project: check the repository behind a registry name before
+installing (PyPI `syft` is OpenMined's PySyft, not Anchore's Syft).*
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -668,6 +683,12 @@ undated trial form). The SEC's [13(f) list page](https://www.sec.gov/rules-regul
 states no CUSIP limit; its 13F data-sets page and readme were refused twice, so the Day 16 item (republishing CUSIPs) is half read. Whether
 Blake's internal use falls outside the clearing-and-settlement carve-out is his call (queue #33 notes it); until then no CUSIP or ISIN is
 loaded. Per-system terms and the route each identifier takes are in `TOOL_REGISTRY.md` ("Identifiers").
+
+*Note 2026-12-13 (Day 25, LEARNING_LOG).* **The private lane has a requirements file.** `chablis/feed/requirements-private.txt`
+pins ccxt 4.5.97 and yfinance 1.8.0. ccxt 4.5.96 and yfinance 1.8.0 cannot share a venv (`cffi==2.0.0` against curl_cffi's
+`cffi>=2.1.1`), and `feed.py run --lane private` runs every enabled source in one process, so with a venv each (Day 18, Day 19) one
+run would have found only one of the two installed. Remove `orjson` after install (§6 v1.14). Unpinned `pip install ccxt yfinance`
+resolved to 4.5.97 today, which promises nothing about tomorrow. Tested on Linux by import and `feed.py selftest`; no live call.
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,
