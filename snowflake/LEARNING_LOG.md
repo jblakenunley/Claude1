@@ -262,3 +262,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Give each block in `config.json` a class and a max age at print time: roads 2 h, alerts by `expires`, forecast 12 h, markets the last expected session, avalanche the product's validity, resort status 7 d. Stamp blocks with the source's time. `validate` drops expired blocks; the paper prints "no report", not GO. Revalidate NWS by Last-Modified.
 **Doctrine change:** §9, freshness now covered. See Amendments.
 **Sources:** [NWS API — General FAQs](https://weather-gov.github.io/api/general-faqs); Chablis `DOCTRINE.md` §4
+
+## 2026-12-13 — Cycle 1, Day 26: LLM failure classes
+**System:** Snowflake's Day 22 entry (cost) and the entries after it, re-checked against `morning-brief-data.yml` push runs and `mb-data` commits.
+**Finding:** Four of the seven classes appear. Each line cited its route; the faults are in the headings and in later reuse.
+1. **Class 2, scope blindness.** Item 4 is headed "No consumer since 11-17". The evidence covered two channels: the cloud Brief tasks and `mb-trigger-*` pushes. The body names a blind spot (desktop tasks); the heading and Risk line drop it.
+2. **Class 5, stale derived finding.** Two `mb-trigger-*` pushes from the owner's account (12-11, 01:58 and 02:01 UTC) ran fresh fetches for 12-10. As worded, item 4 is now false. Day 25, written after them, did not re-derive it. No forward edge links a finding to the entries that use it.
+3. **Class 4, replacement.** Day 23's Risk line reasons from Day 22's "60–70%" cache share. It keeps "shadow line" but drops "an estimate, not a measurement".
+4. **Class 7, inward-looking.** The shadow line is built from the agent's own guesses at turns and context. Nothing measured checks it.
+5. **Classes 1, 3, 6: none found.** No entry carries a review date, so nothing is locked, and nothing is scheduled for re-check.
+**Risk:** A dated negative becomes a standing fact, and an estimate becomes an input. Both then drive amendments.
+**Fix:** Every negative states its route, a review date and the record that would overturn it. Every figure carries a basis (measured, estimate, recall) that travels with any quote. Correct Day 22 item 4 in the Day 29 revision.
+**Doctrine change:** §9, LLM failure classes now covered. See Amendments.
+**Sources:** register doctrine (seven failure classes; private); Actions run history, `morning-brief-data.yml`; `mb-data` commits of 2026-12-11.
