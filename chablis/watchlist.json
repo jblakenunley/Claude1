@@ -138,6 +138,14 @@
       "category": "workflow-analysis"
     },
     {
+      "repo": "jdx/jactionlint",
+      "category": "workflow-analysis"
+    },
+    {
+      "repo": "kjanat/actionlint",
+      "category": "workflow-analysis"
+    },
+    {
       "repo": "arthurdejong/python-stdnum",
       "category": "identifiers"
     },

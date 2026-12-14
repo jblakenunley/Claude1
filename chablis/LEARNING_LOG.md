@@ -387,3 +387,18 @@ Template:
 **Registry:** ccxt gains a condition; syft, cdxgen, cyclonedx-python: Upkeep 3, 2, 3, Fit 3 each, Security blank, none entered; watchlist +3.
 **Doctrine change:** §6 v1.14: advisories cover the resolved set; never verify a pin from an SBOM. §10: requirements file. Queue #6, #23, #38.
 **Cost:** tokens not reported; fetch subagents 218k.
+
+## Day 26 — Abandonment and forks (2026-12-14, cycle 1)
+**Exercise:** Read abandonment flags for 26 PyPI names and the scout; traced actionlint and its forks. Scout 2026-12-13 was current (17 of 40 repos with errors).
+**Findings:**
+- 8 names had no release in 365 d; PyPI marked none `archived` (control: four known projects did).
+- `sec-cik-mapper` is archived on GitHub, `active` on PyPI. It was in five scout runs unnoticed.
+- actionlint: last commit 2026-04-19, release 2026-03-30, not archived, [maintenance issue](https://github.com/rhysd/actionlint/issues/719) without an author comment.
+- Three candidates, no successor: jactionlint, kjanat's and Astral's forks. Original named in 20,960 workflow files; candidates 355, 153, 4.
+- Both leading replacements are one person for at least 97% of their work.
+- A name-matched fork search missed jactionlint; `polygon-api-client` points to no successor.
+- Routes: GitHub pages and two docs pages refused (permission prompt unanswered); used search APIs, docs source and PyPI.
+**Feed load:** feed 2026-12-13: 8,049 rows read, 0 new, ledger 19,838, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 24 of 24, queue #3). Saved `ledger-2026-12-14.db.gz`, hash verified.
+**Registry:** actionlint n/a, U0, S1; jactionlint U2; dedupe and recordlinkage U0, S1; sec-cik-mapper hard stop; kjanat evidence only. Watchlist +jdx/jactionlint, +kjanat/actionlint.
+**Doctrine change:** §6 v1.15: no flag is not life; a fork is a new tool; successor only by handover or displacement; count authors first.
+**Cost:** tokens not reported; fetch subagents 91k.

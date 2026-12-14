@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -469,6 +469,23 @@ registry row carries the condition. (5) A third-party scanner runs with a scrubb
 off: cdxgen installs dependencies by default (`--no-install-deps`), Syft checks for updates by default
 (`SYFT_CHECK_FOR_APP_UPDATE=false`). (6) A package name is not the project: check the repository behind a registry name before
 installing (PyPI `syft` is OpenMined's PySyft, not Anchore's Syft).*
+
+*Note 2026-12-14 (Day 26, LEARNING_LOG). **Rubric v1.15: abandonment, forks and successors.**
+(1) **No flag is not a sign of life.** GitHub `archived` and PyPI `project-status` have to be set, and "If no status is explicitly noted,
+then the project is considered to be in the `active` state" ([spec](https://packaging.python.org/en/latest/specifications/project-status-markers/)).
+Of 26 registry and watchlist PyPI names, 8 had no release in 365 d and none carried a marker (control: `wator`, `heroku`, `nats`, `rsa`
+read `archived`). Upkeep comes from commits and releases; a flag only settles it early. Each lesson reads `archived` for every scout row:
+`sec-cik-mapper` showed it in five runs unnoticed. (2) **A fork or successor is a new tool.** It inherits no score, Scorecard record,
+advisory history or trust, and meets the entry rule on its own. (3) **It is recorded as the original's successor on either of two tests.**
+*Handover:* the original's owner says so (README, archive notice, reply), renames or transfers the repository, or passes on the registry
+name. *Displacement:* the original is at Upkeep 0 and the candidate has more downstream use by the same measure (dependents, or workflow
+files naming it). Until one passes, forks are candidates and the original's row stands. These thresholds are choices with no outcome data
+behind them (Day 30, rubric v2). (4) **A fork search is not a successor search.** A name-matched `fork:only` search finds GitHub forks
+that keep the name; `jdx/jactionlint` is neither. Also read the original's "is this maintained?" issues and downstream "switch" issues,
+and expect a renamed package to leave no pointer (`polygon-api-client` names no successor on PyPI). (5) **Count the successor's authors
+before switching**: each of actionlint's two leading replacements is one person for at least 97% of its work. (6) **A pin comes from the named
+repository's own tag**: forks share Git data, and GitHub says to verify a SHA "is from the action's repository and not a repository fork"
+([secure use](https://docs.github.com/en/actions/reference/security/secure-use)).*
 
 ## 7. Run contract — state back before any run of size
 
