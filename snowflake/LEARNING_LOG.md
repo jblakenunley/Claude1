@@ -277,7 +277,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Sources:** register doctrine (seven failure classes; private); Actions run history, `morning-brief-data.yml`; `mb-data` commits of 2026-12-11.
 
 ## 2026-12-14 — Cycle 1, Day 27: Orchestration patterns
-**System:** opc, using this repo as its reference instance (`CLAUDE.md` routing, seven skill descriptions, `ORG.md`, `reviewer.md`, the design doc).
+**System:** opc via this repo (`CLAUDE.md`, seven skill descriptions, `ORG.md`, `reviewer.md`).
 **Finding:** opc already runs three patterns. Only one carries a label.
 1. **Routing is the backbone.** The main session picks a skill by matching its description. Nothing settles a tie. A platform recommendation for a named client matches `exec-memo` ("recommend", "platform or stack choice") and `client-advisory` ("named client"). Neither file says which one wins.
 2. **The panel is parallelization, not orchestrator-worker.** Its subtasks are fixed in advance (two vendor lenses, then the main session adds the no-new-platform option). Anthropic defines orchestrator-worker as subtasks "determined by the orchestrator based on the specific input".
@@ -285,6 +285,6 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 4. **Orchestrator-worker fits opc poorly.** Client work is sequential and shares one context. Anthropic reports that multi-agent runs use about 15× a chat's tokens (reported, not measured here) and fit poorly where agents must share context or depend on each other.
 **Pick:** routing with fixed workflows. Add one bounded evaluator pass. Use orchestrator-worker only as a named escalation for broad parallel research (ecosystem scans).
 **Risk:** A misroute applies the wrong deliverable rules without any sign. A fix the reviewer asked for can ship unchecked.
-**Fix:** Write a precedence rule into `CLAUDE.md`: a named client goes to `client-advisory`, which calls `exec-memo` for the memo. The reviewer re-checks only the items it flagged, at most once more, then passes them to Blake. Record the pattern name in `ORG.md` beside each agent and skill.
+**Fix:** Write a precedence rule into `CLAUDE.md`: a named client goes to `client-advisory`, which calls `exec-memo` for the memo. The reviewer re-checks only the items it flagged, at most once more, then passes them to Blake. Name each lane's pattern in `ORG.md`.
 **Doctrine change:** §5. Orchestration patterns are now covered. See Amendments.
 **Sources:** [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents); [Anthropic — How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
