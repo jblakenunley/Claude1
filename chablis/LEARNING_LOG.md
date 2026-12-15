@@ -402,3 +402,18 @@ Template:
 **Registry:** actionlint n/a, U0, S1; jactionlint U2; dedupe and recordlinkage U0, S1; sec-cik-mapper hard stop; kjanat evidence only. Watchlist +jdx/jactionlint, +kjanat/actionlint.
 **Doctrine change:** §6 v1.15: no flag is not life; a fork is a new tool; successor only by handover or displacement; count authors first.
 **Cost:** tokens not reported; fetch subagents 91k.
+
+## Day 27 — Model-powered tools (2026-12-15, cycle 1)
+**Exercise:** Scored claude-code-action from its source and docs; read Anthropic and Copilot pricing and permissions. Scout 2026-12-14 was current (18 of 42 repos with errors; Scorecard 404 for this one).
+**Findings:**
+- `upkeep.py` counted `GitHub Actions` as a person (278 of 520 commits), costing claude-code-action a point. Corrected: Upkeep 3. Of 30 scored repos only cyclonedx-python changed (3 to 2).
+- Default auth swaps the job's OIDC token at `api.anthropic.com` for an app token. The app takes [15 permissions, no subset](https://code.claude.com/docs/en/github-actions), among them write on Workflows and Actions: a stop on that path.
+- GHSA-8q5r-mmjf-575q: a PR's `.mcp.json` gave code execution; fixed 1.0.74 (latest v1.0.298). Floating `v1` got it unasked, a pin needs a bump. `release.yml` force-pushes `v1`.
+- It runs `bun install --production` at job time: 10 dependencies.
+- [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing.md): Sonnet 5.5 $2 in, $10 out per million tokens; Opus 5.5 $4 and $20.
+- [Copilot](https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses): Pro $10, Pro+ $39, Max $100, Business $19; usage in AI credits. Cloud-agent limits came from summaries only; 3 of 8 pages returned other pages' metadata. Unverified.
+- Scorecard: scout 404, shell proxy 403, fetch unanswered. Security blank (queue #39).
+**Feed load:** feed 2026-12-15: 8,072 rows read, 24 new (Treasury 14, FRED 10), ledger 19,862, 0 revised. No `feed/2026-12-14` on the branch. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, 25 of 25, queue #3). Saved `ledger-2026-12-15.db.gz`, hash verified.
+**Registry:** claude-code-action A n/a, U3, F2, Security blank, not entered; cyclonedx-python U 3 to 2; "Model-powered services" section.
+**Doctrine change:** §6 v1.16: pipelines are not people; count a run-time install; B2 for writing Actions; default app path stop; floating tag moves. Queue #39.
+**Cost:** tokens not reported; fetch subagents 286k.

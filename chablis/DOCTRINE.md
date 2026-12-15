@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -486,6 +486,30 @@ and expect a renamed package to leave no pointer (`polygon-api-client` names no 
 before switching**: each of actionlint's two leading replacements is one person for at least 97% of its work. (6) **A pin comes from the named
 repository's own tag**: forks share Git data, and GitHub says to verify a SHA "is from the action's repository and not a repository fork"
 ([secure use](https://docs.github.com/en/actions/reference/security/secure-use)).*
+
+*Note 2026-12-15 (Day 27, LEARNING_LOG). **Rubric v1.16: model-powered Actions: the scorer's bot list, the run-time install, the default permissions.**
+(1) **Upkeep counts people.** `upkeep.py` took `GitHub Actions <actions@github.com>` for a person: claude-code-action's version bumps were 278 of
+520 commits in 365 d, which made one "author" 53.5% and cost it a point (Upkeep 2; without them 242 human commits, 90 authors, factor 4, Upkeep 3).
+The pattern now also drops `service account`, `-bot` names and `semantic-release`. Re-run on the 30 scored repositories: one score changes,
+cyclonedx-python 3 to 2 (11 of its 34 commits were `semantic-release`, hiding a factor of 1 on 23 human commits). Read the top three authors behind
+any score; a pipeline is not a person. An AI-named author (`Claude` in sqlite-utils) stays in: a judgment call, the maintainer directs it.
+(2) **An Action that installs at run time has a footprint.** v1.1 item 3's "none for an Action" now excludes a composite Action that installs
+packages at job time: count its declared runtime dependencies. claude-code-action runs `bun install --production` (10 declared, `bun.lock`
+present, no `--frozen-lockfile` flag; whether the lockfile is honored was not tested), so a pin freezes its files and not what the registry
+returns. Footprint 2, Fit 2. (3) **B2, for an Action whose job is to write.** A review or triage Action cannot run with no write at all; its job
+holds the writes its function names and nothing more. Anthropic's own review workflow holds `contents: read`, `pull-requests: write`,
+`id-token: write`. `id-token: write` is a grant: the OIDC token goes to `api.anthropic.com` (`src/github/token.ts`) in exchange for an app token.
+(4) **The default install path trips the v1.2 stop.** The Claude GitHub App takes 15 permissions with no subset, among them write on Actions,
+Workflows, Repository hooks and Repository creation; the [docs](https://code.claude.com/docs/en/github-actions) name Contents, Issues and
+Pull requests as what the Action uses and offer a custom app. It enters by that path, or on the job's own `github_token`, or not at all. Whether
+the exchange narrows the token to the job's `permissions:` was not read. (5) **A floating major tag moves by script.** `release.yml`
+force-pushes `v1`; the scout's `latest_release` reads `v1` published 2025-08-26, not the newest version. Score R from tags; pin the `^{}` commit
+of the named repository's version tag (v1.15 item 6). (6) **An advisory on a pinned Action is hand work.** GHSA-8q5r-mmjf-575q (fixed 1.0.74)
+reached floating tags unasked and reaches a SHA pin only by a bump (Day 9, 11, 14 A3). Read advisory JSON from a sparse clone of
+`github/advisory-database`; `gh api` contents is refused outside session scope. (7) **Prices and plan pages.** Pricing is `signal` class (§4):
+record page and date, re-read in 7 days. A GitHub docs page over about 40,000 characters comes back with its body summarized, and three of
+eight pages fetched returned another page's metadata: quote only verbatim text, compare `og:url` to the request, mark the rest unverified.
+Copilot is a service with no repository: evidence only, not scored.*
 
 ## 7. Run contract — state back before any run of size
 

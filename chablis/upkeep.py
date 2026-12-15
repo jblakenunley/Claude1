@@ -21,7 +21,8 @@ Bands (all windows end at --asof; humans only, bots excluded, authors merged by 
 import collections, json, re, subprocess, sys, tempfile
 from datetime import date, datetime, timedelta, timezone
 
-BOT = re.compile(r"\[bot\]|dependabot|github-actions|renovate|pre-commit-ci|^copilot$|copilot-swe-agent", re.I)
+BOT = re.compile(r"\[bot\]|dependabot|github-actions|renovate|pre-commit-ci|^copilot$|copilot-swe-agent"
+                 r"|^actions@github\.com$|^github actions$|service account|-bot$|^semantic-release$", re.I)  # from "^actions@" on: Day 27, automation identities without [bot]
 REL = re.compile(r"^(?:.+-)?[vV]?\d+\.\d+(?:\.\d+)*$")  # 4.7.0, v2.0.1, openbb-core-v2.0.1; not v7, not rc/beta
 
 
