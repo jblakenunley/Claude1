@@ -1,5 +1,1370 @@
 [
 {
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Stock futures fall as S&P 500 teeters on brink of losing gains for 2026: Live updates",
+"url": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html",
+"published": "2026-12-15T22:03-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Trump says 'Putin wants to make a deal,' but Zelenskyy likely does not, as EU urges Moscow to end war",
+"url": "https://www.cnbc.com/2026/12/16/trump-zelenskyy-putin-russia-war.html",
+"published": "2026-12-15T22:00-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Christmas exposes Spain's problem of unwanted loneliness, affecting one in five adults",
+"url": "https://www.euronews.com/2026/12/16/christmas-exposes-spains-problem-of-unwanted-loneliness-affecting-one-in-five-adults",
+"published": "2026-12-15T21:55-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Colombian navy finds 3.4 tonnes of cocaine hidden in semi-submarine",
+"url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/colombian-navy-finds-3-4-tonnes-of-cocaine-hidden-in-semi-submarine?traffic_source=rss",
+"published": "2026-12-15T21:54-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "US confirms it has renewed $20 billion currency swap lifeline for Argentina as debt default fears mount",
+"url": "https://www.euronews.com/2026/12/16/us-confirms-it-has-renewed-20-billion-currency-swap-lifeline-for-argentina-as-debt-default",
+"published": "2026-12-15T21:54-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+"url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T21:49-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Three Salvadoran soldiers killed in Haiti amid anti-gang offensive",
+"url": "https://www.aljazeera.com/news/2026/12/16/three-salvadoran-soldiers-killed-in-haiti-amid-anti-gang-offensive?traffic_source=rss",
+"published": "2026-12-15T21:49-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Man faces 29 manslaughter charges over 2010 New Zealand mine disaster",
+"url": "https://www.aljazeera.com/news/2026/12/16/man-faces-29-manslaughter-charges-over-2010-new-zealand-mine-disaster?traffic_source=rss",
+"published": "2026-12-15T21:44-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "investingLive Asia-Pacific market news: Beijing says US open to more chip sales",
+"url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-beijing-says-us-open-to-more-chip-sales/",
+"published": "2026-12-15T21:33-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Trump expresses openness to holding AI guardrail talks but denies urgency for overregulation",
+"url": "https://www.euronews.com/2026/12/16/trump-expresses-openness-to-holding-ai-guardrail-talks-but-denies-urgency-for-overregulati",
+"published": "2026-12-15T21:29-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "China says Trump and Xi agreed to cooperate on chips, but the details are missing",
+"url": "https://investinglive.com/stock-market-update/china-says-trump-and-xi-agreed-to-cooperate-on-chips-but-the-details-are-missing/",
+"published": "2026-12-15T21:22-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Tech firms say they busted recruitment campaign for Russia’s war in Ukraine",
+"url": "https://www.aljazeera.com/economy/2026/12/16/tech-firms-say-they-busted-recruitment-campaign-for-russias-war-in-ukraine?traffic_source=rss",
+"published": "2026-12-15T21:21-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "Two LaGuardia airport controllers fired for leaving work early on night of deadly plane smash",
+"url": "https://www.theguardian.com/us-news/2026/dec/16/laguardia-airport-controllers-fired-leaving-work-early-deadly-air-canada-crash",
+"published": "2026-12-15T21:16-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Nvidia’s Huang admitted to affairs with more foreign nationals, sources say",
+"url": "https://www.cnbc.com/2026/12/15/nvidia-jensen-huang-affairs-foreign-nationals-congress.html",
+"published": "2026-12-15T21:13-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "‘Another tone-deaf decision’: Temper Trap says Albanese used hit song without permission to promote AI agenda",
+"url": "https://www.theguardian.com/music/2026/dec/16/url-temper-trap-albanese-sweet-dispositon-song-ai-video-sam-altman",
+"published": "2026-12-15T20:54-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Security vendor Trend Micro’s Japanese operation succumbs to NemesIIS attack",
+"url": "https://www.theregister.com/security/2026/12/16/security-vendor-trend-micros-japanese-operation-succumbs-to-nemesiis-attack/5316920",
+"published": "2026-12-15T20:50-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "US soldier charged over Polymarket bets on Maduro raid denies wrongdoing",
+"url": "https://www.aljazeera.com/news/2026/12/16/us-soldier-charged-over-polymarket-bets-on-maduro-raid-denies-wrongdoing?traffic_source=rss",
+"published": "2026-12-15T20:48-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Asia lunchtime: Nikkei and KOSPI erase steep losses, ASX 200 slides as banks fall",
+"url": "https://investinglive.com/stock-market-update/asia-lunchtime-nikkei-and-kospi-erase-steep-losses-asx-200-slides-as-banks-fall/",
+"published": "2026-12-15T20:48-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "IPL vs PSL live: Player auctions, withdrawals, signings, salaries, teams",
+"url": "https://www.aljazeera.com/sports/liveblog/2026/12/16/ipl-vs-psl-live-player-auctions-withdrawals-signings-salaries-teams?traffic_source=rss",
+"published": "2026-12-15T20:45-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+"url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+"published": "2026-12-15T20:42-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "SEC gives WisdomTree 'no-action' blessing for tokenization of core U.S. stock market index ETF",
+"url": "https://www.cnbc.com/2026/12/15/wisdomtree-tokenized-etf-sec-no-action-letter.html",
+"published": "2026-12-15T20:40-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Algeria’s Olympic champion Imane Khelif wins first professional boxing bout",
+"url": "https://www.aljazeera.com/sports/2026/12/16/algerias-olympic-champion-imane-khelif-wins-first-professional-boxing-bout?traffic_source=rss",
+"published": "2026-12-15T20:24-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Australia jobs preview: employment seen rebounding, unemployment tipped at 4.9%",
+"url": "https://investinglive.com/news/australia-jobs-preview-employment-seen-rebounding-unemployment-tipped-at-4-9/",
+"published": "2026-12-15T20:07-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "After mosque attack, US lawmakers blast colleagues’ Islamophobic remarks",
+"url": "https://www.aljazeera.com/news/2026/12/16/after-mosque-attack-us-lawmakers-blast-colleagues-islamophobic-remarks?traffic_source=rss",
+"published": "2026-12-15T20:06-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
+"url": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T20:00-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "US Border Patrol agent charged with murder of Alex Pretti",
+"url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/us-border-patrol-agent-charged-with-murder-of-alex-pretti?traffic_source=rss",
+"published": "2026-12-15T19:56-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
+"url": "https://www.cnbc.com/2026/12/16/trump-xi-nvidia-huang.html",
+"published": "2026-12-15T19:54-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Barcelona team bus attacked by Zaragoza fans",
+"url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/barcelona-team-bus-attacked-by-zaragoza-fans?traffic_source=rss",
+"published": "2026-12-15T19:37-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Fund managers flip on gold: record share now say it is undervalued, BofA survey shows",
+"url": "https://investinglive.com/commodities/fund-managers-flip-on-gold-record-share-now-say-it-is-undervalued-bofa-survey-shows/",
+"published": "2026-12-15T19:25-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "WSJ: Chinese military demand puts Nvidia's robot chips at centre of US export debate",
+"url": "https://investinglive.com/stocks/wsj-chinese-military-demand-puts-nvidia-s-robot-chips-at-centre-of-us-export-debate/",
+"published": "2026-12-15T19:18-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "US House passes college sports bill capping international athletes at 20%",
+"url": "https://www.theguardian.com/sport/2026/dec/15/us-house-passes-sweeping-overhaul-college-sports",
+"published": "2026-12-15T19:16-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Deadly Russian air strikes hit Kyiv amid prisoner exchange",
+"url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/deadly-russian-air-strikes-hit-kyiv-amid-prisoner-exchange?traffic_source=rss",
+"published": "2026-12-15T19:09-07:00"
+},
+{
+"outlet": "Al Jazeera",
+"hint": "world",
+"title": "Iraqi PM al-Zaidi orders three Kataib Hezbollah-linked brigades to disband",
+"url": "https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband?traffic_source=rss",
+"published": "2026-12-15T19:07-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
+"published": "2026-12-15T19:03-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "State Street sees central banks buying 876 tonnes of gold in 2027 as dollar share slips",
+"url": "https://investinglive.com/commodities/state-street-sees-central-banks-buying-876-tonnes-of-gold-in-2027-as-dollar-share-slips/",
+"published": "2026-12-15T18:52-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
+"url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
+"published": "2026-12-15T18:50-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "G20 exposes rifts between Trump and allies on Russia",
+"url": "https://www.bbc.co.uk/news/videos/c6pv9gd1gg8ko?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T18:44-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "AMP forecasts mild Australian recession in 2027, with house prices falling 18% from peak",
+"url": "https://investinglive.com/news/amp-forecasts-mild-australian-recession-in-2027-with-house-prices-falling-18-from-peak/",
+"published": "2026-12-15T18:37-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Kunmanara (Betty) Muffler, renowned Indigenous artist, healer and activist, dies aged 82",
+"url": "https://www.theguardian.com/artanddesign/2026/dec/16/kunmanara-betty-muffler-renowned-indigenous-artist-healer-and-activist-dies-aged-82",
+"published": "2026-12-15T18:36-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Japan exports growth in November sharply misses estimates, imports overshoot expectations",
+"url": "https://www.cnbc.com/2026/12/16/japan-exports-april-trade.html",
+"published": "2026-12-15T18:30-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Australia set for slower growth into 2027 as Westpac Leading Index stays below trend",
+"url": "https://investinglive.com/news/australia-set-for-slower-growth-into-2027-as-westpac-leading-index-stays-below-trend/",
+"published": "2026-12-15T18:18-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "PBOC sets USD/ CNY mid-point today at 6.7061 (vs. estimate at 6.6960)",
+"url": "https://investinglive.com/central-banks/pboc-sets-usd-cny-mid-point-today-at-6-7061-vs-estimate-at-6-6960/",
+"published": "2026-12-15T18:17-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Border Patrol agent charged with murder of Alex Pretti in Minneapolis",
+"url": "https://www.cnbc.com/2026/12/15/alex-pretti-murder-dhs-jesus-ochoa-minneapolis.html",
+"published": "2026-12-15T18:16-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "WATCH: Rubio says his chat with Russian Foreign Minister Lavrov was 'mostly casual and social'",
+"url": "https://www.pbs.org/newshour/politics/watch-rubio-says-his-chat-with-russian-foreign-minister-lavrov-was-mostly-casual-and-social",
+"published": "2026-12-15T18:08-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Prop trading challenges continued at investingLive.com",
+"url": "https://investinglive.com/education/prop-trading-challenges-continued-at-investinglive-com/",
+"published": "2026-12-15T18:06-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "Supreme Court won't intervene in lawsuit over Washington state's trans athlete rules",
+"url": "https://www.pbs.org/newshour/politics/supreme-court-wont-intervene-in-lawsuit-over-washington-states-trans-athlete-rules",
+"published": "2026-12-15T17:58-07:00"
+},
+{
+"outlet": "investingLive",
+"hint": "economy",
+"title": "Fund managers fear an AI bubble but buy more stocks anyway, BofA survey shows",
+"url": "https://investinglive.com/stocks/fund-managers-fear-an-ai-bubble-but-buy-more-stocks-anyway-bofa-survey-shows/",
+"published": "2026-12-15T17:54-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "Grand jury refused to indict Comey in classified leak case, prosecutor says",
+"url": "https://www.pbs.org/newshour/politics/grand-jury-refused-to-indict-comey-in-classified-leak-case-prosecutor-says",
+"published": "2026-12-15T17:38-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Three former Sequoia investors raise $335M to make 20 bets on Indian founders",
+"url": "https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/",
+"published": "2026-12-15T17:30-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Cash cow? Halter’s smart collars now have it valued at $5.3B",
+"url": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/",
+"published": "2026-12-15T17:28-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "OpenAI floats a technique that makes exploits become more effective as they run",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880",
+"published": "2026-12-15T17:27-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Tesco plans grocery deliveries by drone",
+"url": "https://www.bbc.co.uk/news/articles/cw143dyg47m4o?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T17:16-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "‘Officer Grinch’: California drivers warned against decorating cars with Christmas lights",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/california-drivers-christmas-lights-car-warning",
+"published": "2026-12-15T17:15-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Wednesday's big stock stories: What’s likely to move the market in the next trading session",
+"url": "https://www.cnbc.com/2026/12/15/wednesdays-big-stock-stories-whats-likely-to-move-the-market.html",
+"published": "2026-12-15T17:14-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "WATCH: 'I'm not a corrupt person,' Trump says after not letting a reporter finish her question",
+"url": "https://www.pbs.org/newshour/politics/watch-im-not-a-corrupt-person-trump-says-after-not-letting-a-reporter-finish-her-question",
+"published": "2026-12-15T17:07-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "G20 ends with divisions over Russia and Ukraine war on full display",
+"url": "https://www.pbs.org/newshour/show/g20-ends-with-divisions-over-russia-and-ukraine-war-on-full-display",
+"published": "2026-12-15T16:55-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "What Trump's treatment of Russia at G20 signals to the world",
+"url": "https://www.pbs.org/newshour/show/what-trumps-treatment-of-russia-at-g20-signals-to-the-world",
+"published": "2026-12-15T16:50-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+"url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+"published": "2026-12-15T16:48-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "News Wrap: Immigration officer charged in death of Alex Pretti",
+"url": "https://www.pbs.org/newshour/show/news-wrap-immigration-officer-charged-in-death-of-alex-pretti",
+"published": "2026-12-15T16:45-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "Federal grand jury declined to indict James Comey over alleged leak",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/james-comey-federal-grand-jury",
+"published": "2026-12-15T16:40-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "Gina Raimondo says Lutnick 'unwound' safeguards against AI chip exports to China",
+"url": "https://www.pbs.org/newshour/show/gina-raimondo-says-lutnick-unwound-safeguards-against-ai-chip-exports-to-china",
+"published": "2026-12-15T16:40-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "Afghanistan's youth bear physical and emotional scars from decades of war",
+"url": "https://www.pbs.org/newshour/show/afghanistans-youth-bear-physical-and-emotional-scars-from-decades-of-war",
+"published": "2026-12-15T16:35-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+"url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+"published": "2026-12-15T16:35-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "WATCH: Trump says he'll discuss AI 'guardrails' with Xi after G20",
+"url": "https://www.pbs.org/newshour/politics/watch-trump-says-hell-discuss-ai-guardrails-with-xi-after-g20",
+"published": "2026-12-15T16:33-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "On 'Settle In,' Ashley Parker and Amna Nawaz discuss why everyone 'needs a wife'",
+"url": "https://www.pbs.org/newshour/show/on-settle-in-ashley-parker-and-amna-nawaz-discuss-why-everyone-needs-a-wife",
+"published": "2026-12-15T16:30-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Jim Cramer shares three rules for navigating this brutal stock market",
+"url": "https://www.cnbc.com/2026/12/15/jim-cramer-shares-three-rules-for-navigating-this-brutal-stock-market.html",
+"published": "2026-12-15T16:28-07:00"
+},
+{
+"outlet": "PBS NewsHour",
+"hint": "us",
+"title": "Diane Rehm on choosing how and when to die: 'Dying is part of living'",
+"url": "https://www.pbs.org/newshour/show/diane-rehm-on-choosing-how-and-when-to-die-dying-is-part-of-living",
+"published": "2026-12-15T16:25-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "$1.14tn defense bill fails to pass House after group of Republicans refuses to sign on",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/house-defense-bill-iran",
+"published": "2026-12-15T16:23-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "UnitedHealth issues mixed 2027 outlook as it works on turnaround",
+"url": "https://www.cnbc.com/2026/12/15/unitedhealth-2027-financial-outlook.html",
+"published": "2026-12-15T16:16-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Andy Burnham prepares to cut licence fee in plan to secure BBC’s future",
+"url": "https://www.theguardian.com/media/2026/dec/15/bbc-further-cuts-under-andy-burnham-funding-plans-chair-warns",
+"published": "2026-12-15T16:09-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "tech",
+"title": "Watch: Trying out South Korea's free official AI chatbot",
+"url": "https://www.bbc.co.uk/news/videos/cwe9klvvydxyo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T16:08-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "Food and Drug Administration approves first blood-draw cancer-screening test",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/blood-cancer-screening-fda",
+"published": "2026-12-15T16:03-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "New York becomes second U.S. city to ban personalized pricing",
+"url": "https://www.cnbc.com/2026/12/15/new-york-bans-personalized-pricing.html",
+"published": "2026-12-15T15:58-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "San Francisco police release video of educator shot dead by off-duty CBP officer",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/san-francisco-cbp-shooting-educator-killed",
+"published": "2026-12-15T15:52-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "BBC lawyers to question Trump under oath next month in defamation case",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6080124/trump-bbc-deposition-defamation-lawsuit",
+"published": "2026-12-15T15:37-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "London tube drivers’ strike called off after last-minute talks",
+"url": "https://www.theguardian.com/uk-news/2026/dec/15/tube-drivers-strike-called-off-last-minute-talks-tfl-london-uk",
+"published": "2026-12-15T15:26-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Kalshi asks Supreme Court to send rulings on sports contracts back to appeals courts",
+"url": "https://www.cnbc.com/2026/12/15/kalshi-asks-supreme-court-to-send-rulings-on-sports-contracts-back-to-appeals-courts.html",
+"published": "2026-12-15T15:25-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Critical VMware vCenter auth-bypass bug exploited to hijack SSO directory and steal secrets",
+"url": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858",
+"published": "2026-12-15T15:21-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "Minnesota prosecutors charge federal agent with murder of Alex Pretti",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder",
+"published": "2026-12-15T15:18-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Lisa’s children played in the dirt near a proposed NSW mine. She’s ‘blown away’ with relief the project has been rejected",
+"url": "https://www.theguardian.com/australia-news/2026/dec/15/comminity-relief-nsw-mine-bowdens-silver-project-near-mudgee-rejected-health-effects",
+"published": "2026-12-15T15:06-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Tired of bailouts and tariff losses, farmers want a Farm Bill that delivers long term stability",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6068123/tired-of-bailouts-and-tariff-losses-farmers-want-a-farm-bill-that-delivers-long-term-stability",
+"published": "2026-12-15T15:06-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "New York governor pledges $350m for subway gates after Jacky Jie Cai Liang killing",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/new-york-subway-gates-jacky-jie-cai-liang",
+"published": "2026-12-15T14:58-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Researcher forfeits bug bounty, publishes iOS sandbox escape zero day",
+"url": "https://www.theregister.com/security/2026/12/15/researcher-forfeits-bug-bounty-publishes-ios-sandbox-escape-zero-day/5316850",
+"published": "2026-12-15T14:58-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "People from all walks of life are using AI more than ever before, CNBC survey finds",
+"url": "https://www.cnbc.com/2026/12/15/ai-usage-survey.html",
+"published": "2026-12-15T14:48-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "H&R Block to pay $5 million in refunds in free tax filing settlement",
+"url": "https://www.cnbc.com/2026/12/15/hr-block-free-tax-filing-settlement.html",
+"published": "2026-12-15T14:46-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Spain: Giant handcrafted nativity scene celebrates 35 years of work",
+"url": "https://www.euronews.com/video/2026/12/15/spain-giant-handcrafted-nativity-scene-celebrates-35-years-of-work",
+"published": "2026-12-15T14:45-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Australia’s most complained about commercials revealed",
+"url": "https://www.theguardian.com/australia-news/2026/dec/16/australias-most-complained-about-commercials-revealed",
+"published": "2026-12-15T14:44-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "US citizen sentenced to 7.5 years in prison in Russia drug smuggling case",
+"url": "https://www.euronews.com/2026/12/15/us-citizen-sentenced-to-75-years-in-prison-in-russia-in-drug-smuggling-case",
+"published": "2026-12-15T14:38-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+"url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+"published": "2026-12-15T14:34-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Russia and Ukraine begin largest prisoner exchange of the war",
+"url": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T14:32-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Mother of Henry Nowak’s killer faces deportation from UK",
+"url": "https://www.theguardian.com/uk-news/2026/dec/15/mother-of-henry-nowaks-killer-faces-deportation-from-uk",
+"published": "2026-12-15T14:31-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "More than two dozen human remains found in rental truck in California",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/bodies-remains-truck-california",
+"published": "2026-12-15T14:11-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "I spy with my little AI",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838",
+"published": "2026-12-15T14:08-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "US immigration officer charged over fatal shooting of nurse Alex Pretti",
+"url": "https://www.euronews.com/2026/12/15/us-immigration-officer-charged-over-fatal-shooting-of-nurse-alex-pretti",
+"published": "2026-12-15T14:05-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Ukraine: Emotional scenes as 500 soldiers return from Russian captivity",
+"url": "https://www.euronews.com/video/2026/12/15/ukraine-emotional-scenes-as-500-soldiers-return-from-russian-captivity",
+"published": "2026-12-15T14:05-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Doubts around Oracle reflect uncertainty across the entire AI trade",
+"url": "https://www.cnbc.com/2026/12/15/doubts-around-oracle-reflect-uncertainty-across-the-entire-ai-trade.html",
+"published": "2026-12-15T14:05-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "tech",
+"title": "Tech Life",
+"url": "https://www.bbc.co.uk/sounds/play/w3ct8jz0?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T14:00-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "G20 declaration makes no mention of Ukraine war after Lavrov controversy",
+"url": "https://www.theguardian.com/world/2026/dec/15/trump-g20-speeches",
+"published": "2026-12-15T14:00-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "A new kind of cyberattack is targeting coding agents",
+"url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+"published": "2026-12-15T13:49-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "'La bola negra' shortlisted in five categories for the 2027 Oscars",
+"url": "https://www.euronews.com/2026/12/15/la-bola-negra-shortlisted-in-five-categories-for-the-2027-oscars",
+"published": "2026-12-15T13:32-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "New Israeli foreign minister promises to crack down on settler violence",
+"url": "https://www.theguardian.com/world/2026/dec/15/new-israeli-foreign-minister-settler-violence-west-bank-shame",
+"published": "2026-12-15T13:31-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Will a cuter robot get physical AI into homes faster?",
+"url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+"published": "2026-12-15T13:28-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "‘If somebody hits us, we’re prepared’: EU trade chief Šefčovič sharpens elbows in new episode of On The Record",
+"url": "https://www.euronews.com/2026/12/15/if-somebody-hits-us-were-prepared-eu-trade-chief-sefcovic-sharpens-elbows-in-new-episode-o",
+"published": "2026-12-15T13:10-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "AI agents are running into a busywork problem",
+"url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+"published": "2026-12-15T12:48-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "NemesIIS worm comes alive, hunts and infects unpatched Microsoft IIS servers",
+"url": "https://www.theregister.com/security/2026/12/15/nemesiis-worm-comes-alive-hunts-and-infects-unpatched-microsoft-iis-servers/5316807",
+"published": "2026-12-15T12:44-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Putin decree prompts state to seize funds from deceased Russians' bank accounts",
+"url": "https://www.euronews.com/2026/12/15/putin-decree-prompts-state-to-seize-funds-from-deceased-russians-bank-accounts",
+"published": "2026-12-15T12:38-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+"url": "https://www.bbc.co.uk/news/articles/cjkgke6146yyo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T12:32-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Privately prescribed cannabis may be riskier than illicit drug, UK advisers warn",
+"url": "https://www.theguardian.com/society/2026/dec/15/privately-prescribed-cannabis-risk-illicit-drug-advisers-warn",
+"published": "2026-12-15T12:24-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "‘Severe human rights abuses’: Jon Ossoff’s 10-month investigation at Alligator Alcatraz jail",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/alligator-alcatraz-jail-ossoff-investigation",
+"published": "2026-12-15T12:15-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
+"published": "2026-12-15T12:10-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "companies",
+"title": "BP predicts fossil fuel demand will not start to fall until 2035 as it refocuses on production",
+"url": "https://www.theguardian.com/business/2026/dec/15/bp-refocus-fossil-fuel-production-predicts-demand-will-rise",
+"published": "2026-12-15T12:02-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Trump says Zelenskyy and Putin should meet for talks on ending Ukraine war",
+"url": "https://www.euronews.com/2026/12/15/trump-says-zelenskyy-and-putin-should-meet-for-talks-on-ending-ukraine-war",
+"published": "2026-12-15T11:57-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Spotify expands audiobook offerings with 30-hour add-on and unlimited listening catalog",
+"url": "https://techcrunch.com/2026/12/15/spotify-expands-audiobook-offerings-with-30-hour-add-on-and-unlimited-listening-catalog/",
+"published": "2026-12-15T11:55-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "As Stripe shows no signs of an IPO, Sequoia raises massive new Stripe-only fund",
+"url": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/",
+"published": "2026-12-15T11:44-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "SNP stands in way of Burnham’s plan to water down UK electric vehicle target",
+"url": "https://www.theguardian.com/environment/2026/dec/15/scotland-oppose-burnham-plans-cut-uk-electric-vehicle-targets",
+"published": "2026-12-15T11:40-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Oracle AI cloud backlog takes a hit from US chip restrictions",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/15/oracle-ai-cloud-backlog-takes-a-hit-from-us-chip-restrictions/5316690",
+"published": "2026-12-15T11:38-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Trump's cyber chief pick invested in Anthropic after helping Pentagon blacklist AI giant",
+"url": "https://www.cnbc.com/2026/12/15/trump-kirsten-davies-anthropic-stock-pentagon-ban.html",
+"published": "2026-12-15T11:28-07:00"
+},
+{
+"outlet": "Euronews",
+"hint": "europe",
+"title": "Uzbekistan proposes G20 partnership with emerging middle powers and new trade links to Europe",
+"url": "https://www.euronews.com/2026/12/15/uzbekistan-proposes-g20-partnership-with-emerging-middle-powers-and-new-trade-links-to-eur",
+"published": "2026-12-15T11:27-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Europe takes €260m step towards becoming independent space power",
+"url": "https://www.theguardian.com/science/2026/dec/15/europe-space-flight-independent-power-esa",
+"published": "2026-12-15T11:24-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+"url": "https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T11:22-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "No 10 rejects Trump’s ‘two to tango’ comments on Ukraine as UK’s military chief says Russia policy is unchanged – as it happened",
+"url": "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
+"published": "2026-12-15T11:10-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Gas prices fall to the lowest since early March but are stubbornly high for mid-December",
+"url": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+"published": "2026-12-15T11:04-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+"url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T11:02-07:00"
+},
+{
+"outlet": "SEC",
+"hint": "financials",
+"title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+"url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+"published": "2026-12-15T11:00-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "MacBook jiggles caught on sensors let researchers log keystrokes",
+"url": "https://www.theregister.com/security/2026/12/15/macbook-jiggles-caught-on-sensors-let-researchers-log-keystrokes/5316780",
+"published": "2026-12-15T10:59-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "us",
+"title": "Trump official who revoked visas charged with stealing passport database information",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/state-department-joe-rittenhouse-charges-stealing",
+"published": "2026-12-15T10:45-07:00"
+},
+{
+"outlet": "Colorado Sun",
+"hint": "us",
+"title": "Colorado judicial branch extends pause on court livestreaming through the spring",
+"url": "https://coloradosun.com/2026/12/15/judicial-branch-extends-pause-on-court-livestreaming/",
+"published": "2026-12-15T10:43-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "companies",
+"title": "Trump agrees to give deposition in $10bn BBC lawsuit starting 19 January",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/donald-trump-bbc-lawsuit-deposition",
+"published": "2026-12-15T10:36-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Mailbird tells Windows users to reinstall OS after malware found in official downloads",
+"url": "https://www.theregister.com/security/2026/12/15/mailbird-tells-windows-users-to-reinstall-os-after-malware-found-in-official-downloads/5316702",
+"published": "2026-12-15T10:33-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Eskimo curlew becomes first Canadian bird to be declared extinct in 100 years",
+"url": "https://www.theguardian.com/world/2026/dec/15/eskimo-curlew-extinct-bird",
+"published": "2026-12-15T10:31-07:00"
+},
+{
+"outlet": "TechCrunch",
+"hint": "tech",
+"title": "Tesla gets green light to sell its assisted-driving software across the EU",
+"url": "https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/",
+"published": "2026-12-15T10:25-07:00"
+},
+{
+"outlet": "Longreads",
+"hint": "longread",
+"title": "Forrest MacGregor’s Problem",
+"url": "https://longreads.com/2026/12/15/historical-society-archives-dump-collections/",
+"published": "2026-12-15T10:18-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "companies",
+"title": "Trump’s side hustles turn G20 into deal-making bazaar focused on US interests",
+"url": "https://www.theguardian.com/world/2026/dec/15/trump-side-hustles-turn-g20-deal-making-bazaar-us-interests",
+"published": "2026-12-15T10:03-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "AfD premier plans office to organise 'remigration' from eastern German state",
+"url": "https://www.bbc.co.uk/news/articles/c64gn10x8v3go?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T10:02-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Deaths of mother and four children in Manchester arson attack probably preventable, coroner rules",
+"url": "https://www.theguardian.com/uk-news/2026/dec/15/michelle-pearson-children-deaths-arson-manchester-probably-preventable-coroner",
+"published": "2026-12-15T10:01-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Takeaways from the Trump-hosted G20 summit",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6078237/trump-g20-miami-takeaways",
+"published": "2026-12-15T10:01-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Trump’s ‘friendship’ with Putin blocking Ukraine progress, UK ambassador told Burnham",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/trump-friendship-putin-ukraine-uk-ambassador",
+"published": "2026-12-15T10:00-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Wall Street strategists see an AI bull market revival in 2027. Here's what they're predicting",
+"url": "https://www.cnbc.com/2026/12/15/sp-500-2027-wall-street-strategist-survey-ai-outlook.html",
+"published": "2026-12-15T10:00-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "A politician said Jesus' family would be arrested by ICE. A fierce debate ensued",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6079848/a-politician-said-jesus-family-would-be-arrested-by-ice-a-fierce-debate-ensued",
+"published": "2026-12-15T09:53-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "Lakers accuse Charter of possible ‘theft’ after company threatens to shut down TV deal: Read the letter",
+"url": "https://www.cnbc.com/2026/12/15/read-the-lakers-response-to-the-threat-to-cancel-their-tv-contract.html",
+"published": "2026-12-15T09:53-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Europe votes for programme to send astronauts to space without Nasa or SpaceX",
+"url": "https://www.bbc.co.uk/news/articles/cv0l3dzx1y0go?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T09:49-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Belgium confirms raids on houses linked to DR Congo president",
+"url": "https://www.bbc.co.uk/news/articles/cqg7lx2dyvjko?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T09:49-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Millions of drivers face possible payment delays after car finance compensation scheme axed",
+"url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T09:46-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "24X National Exchange Aims to Extend Trading to 24/7",
+"url": "https://www.marketsmedia.com/24x-national-exchange-aims-to-extend-trading-to-24-7/",
+"published": "2026-12-15T09:45-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Windows 11 throws a TPM tantrum after November update",
+"url": "https://www.theregister.com/os-platforms/2026/12/15/windows-11-throws-a-tpm-tantrum-after-november-update/5316678",
+"published": "2026-12-15T09:28-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "science",
+"title": "Ursid meteor shower to light up the night sky this week",
+"url": "https://www.bbc.co.uk/weather/articles/cq99ed887zpro?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T09:26-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "WisdomTree Gets 1st No-Action Letter for Tokenized ETF Shares",
+"url": "https://www.marketsmedia.com/sec-grants-wisdomtree-first-no-action-letter-for-tokenized-etf-shares/",
+"published": "2026-12-15T09:16-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "science",
+"title": "US environment agency shutting down key tool to fight climate crisis and pollution",
+"url": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/15/epa-shutting-down-web-archive",
+"published": "2026-12-15T09:00-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "AI agents: be prepared to fail",
+"url": "https://www.theregister.com/ai-and-ml/2026/12/15/sponsored-ai-agents-be-prepared-to-fail/5315802",
+"published": "2026-12-15T09:00-07:00"
+},
+{
+"outlet": "The Register",
+"hint": "tech",
+"title": "Apple delays Watch features that overheard more than wearers bargained for",
+"url": "https://www.theregister.com/security/2026/12/15/apple-delays-watch-features-that-overheard-more-than-wearers-bargained-for/5316696",
+"published": "2026-12-15T08:46-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Meet the supermarket bargain hunters doing Christmas dinner for under £20",
+"url": "https://www.bbc.co.uk/news/articles/cm174zrx7dweo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T08:14-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Billionaire Warren Buffett leaves millions for longtime employees",
+"url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T08:06-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "science",
+"title": "Guardian telethon helps push charity appeal donations beyond £250,000",
+"url": "https://www.theguardian.com/society/2026/dec/15/guardian-telethon-charity-appeal-donations",
+"published": "2026-12-15T08:01-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Israel and EU's top diplomats promise to repair strained relations",
+"url": "https://www.bbc.co.uk/news/articles/c3x29wgd4rewo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T07:46-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Car finance compensation scheme axed - how does it affect you?",
+"url": "https://www.bbc.co.uk/news/articles/c2l9vvj097lo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T07:30-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "science",
+"title": "Net zero plan shows 'scale of the challenge' for Wales, says first minister",
+"url": "https://www.bbc.co.uk/news/articles/cx62pm6d8ppgo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T07:10-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Tesla's self-driving system approved for whole of EU",
+"url": "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T07:06-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Sydney father buried with baby and five other strangers, in mistake cemetery says will be difficult to fix",
+"url": "https://www.theguardian.com/australia-news/2026/dec/16/sydney-father-buried-in-unmarked-communal-grave-with-six-strangers",
+"published": "2026-12-15T07:00-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "science",
+"title": "Salmon takes a battering as Australia’s top chefs release sustainable seafood cookbook",
+"url": "https://www.theguardian.com/environment/2026/dec/16/australias-top-chefs-release-anti-salmon-seafood-cookbook-goodfish",
+"published": "2026-12-15T07:00-07:00"
+},
+{
+"outlet": "Longreads",
+"hint": "longread",
+"title": "Navigating a New Body, She Found That a Rave Could Be a Refuge",
+"url": "https://longreads.com/2026/12/15/disability-rave/",
+"published": "2026-12-15T07:00-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Nearly 300 killed in security operation against Haitian gangs in Carrefour",
+"url": "https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour",
+"published": "2026-12-15T06:59-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Rescuers in India race to reach dozens trapped underground after mine blast",
+"url": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+"published": "2026-12-15T06:58-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "companies",
+"title": "Three people injured in plane collision on the ground at New York’s JFK airport",
+"url": "https://www.theguardian.com/us-news/2026/dec/15/plane-collision-jfk-airport",
+"published": "2026-12-15T06:55-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "world",
+"title": "Venezuela announces presidential pardon for more than 1,000 political prisoners",
+"url": "https://www.theguardian.com/world/2026/dec/15/venezuela-political-prisoners-presidential-pardon",
+"published": "2026-12-15T06:52-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
+"url": "https://www.bbc.co.uk/news/articles/c5y4j3v7eydeo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T06:46-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "UK electric vehicle sales target to be cut by government",
+"url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T06:31-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "AI testing startup linked to OpenAI, Anthropic rogue agent breaches raises $200 million",
+"url": "https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html",
+"published": "2026-12-15T06:30-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "tech",
+"title": "Dangerous AI incident could be weeks away, warns PM",
+"url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T06:21-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "economy",
+"title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
+"url": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T06:07-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "science",
+"title": "Jumbo squid may invade California waters warmed by El Niño",
+"url": "https://www.theguardian.com/environment/2026/dec/15/jumbo-squid-california-el-nino",
+"published": "2026-12-15T06:00-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "markets",
+"title": "Australian central bank sells almost half its gold reserves as U.S. dollar strength weighs",
+"url": "https://www.cnbc.com/2026/12/15/australia-central-bank-gold-sale.html",
+"published": "2026-12-15T05:45-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "G20 begins with notable absences. And, teen to be charged as adult in Liang killing",
+"url": "https://www.npr.org/2026/12/15/g-s1-159259/up-first-newsletter-g20-james-comey-ten-commandments-liang-jiecai",
+"published": "2026-12-15T05:31-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "NHS doctor ‘failed’ by UK visa rules as wife remains stuck in Gaza",
+"url": "https://www.theguardian.com/uk-news/2026/dec/15/nhs-doctor-failed-by-uk-visa-rules-wife-stuck-gaza",
+"published": "2026-12-15T05:00-07:00"
+},
+{
+"outlet": "Longreads",
+"hint": "longread",
+"title": "Looking for the Formula to Stop an Apocalypse",
+"url": "https://longreads.com/2026/12/15/ai-mathematics-equation-apocalypse/",
+"published": "2026-12-15T05:00-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "South Africa's top court strikes down rape law in landmark ruling on consent",
+"url": "https://www.bbc.co.uk/news/articles/ck792p1rv0xyo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T04:32-07:00"
+},
+{
+"outlet": "Colorado Sun",
+"hint": "us",
+"title": "One Denver nonprofit was accused of Medicaid fraud at a hotel shelter. Another was kicked out.",
+"url": "https://coloradosun.com/2026/12/15/medicaid-spending-fraud-allegations-denver-hotel-shelter/",
+"published": "2026-12-15T04:16-07:00"
+},
+{
+"outlet": "Colorado Sun",
+"hint": "us",
+"title": "Sideswipe motorcycle crashes spiked after Colorado’s lane-filtering law went into effect",
+"url": "https://coloradosun.com/2026/12/15/colorado-lane-filtering-law-crash-increase/",
+"published": "2026-12-15T04:15-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "europe",
+"title": "Google DeepMind chief urges No 10 to expand use of AI in UK defence",
+"url": "https://www.theguardian.com/politics/2026/dec/15/google-deepmind-chief-no-10-expand-use-ai-uk-defence",
+"published": "2026-12-15T04:11-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+"published": "2026-12-15T04:11-07:00"
+},
+{
+"outlet": "Colorado Sun",
+"hint": "us",
+"title": "Vetoed bill letting Coloradans sue immigration agents over alleged rights violations will return",
+"url": "https://coloradosun.com/2026/12/15/vetoed-bill-coloradans-sue-ice-weissman-jose-gutierrez/",
+"published": "2026-12-15T04:05-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "world",
+"title": "Oklahoma town reels after police force quits following violent traffic stop",
+"url": "https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T04:00-07:00"
+},
+{
+"outlet": "Colorado Sun",
+"hint": "us",
+"title": "$31M in lottery proceeds went to Colorado conservation, recreation projects in 2026",
+"url": "https://coloradosun.com/2026/12/15/goco-projects-in-2026/",
+"published": "2026-12-15T04:00-07:00"
+},
+{
+"outlet": "Aeon",
+"hint": "longread",
+"title": "Structural limits",
+"url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+"published": "2026-12-15T04:00-07:00"
+},
+{
+"outlet": "Longreads",
+"hint": "longread",
+"title": "Best of 2026: The Most Popular Editors’ Picks of the Year",
+"url": "https://longreads.com/2026/12/15/most-popular-picks-audience-awards/",
+"published": "2026-12-15T04:00-07:00"
+},
+{
+"outlet": "ProPublica",
+"hint": "longread",
+"title": "Dr. Joseph Mercola Retracts His Articles Criticizing Vitamin K Shots Following ProPublica’s New Questions",
+"url": "https://www.propublica.org/article/joseph-mercola-vitamin-k-shot-retractions",
+"published": "2026-12-15T03:30-07:00"
+},
+{
+"outlet": "NPR",
+"hint": "us",
+"title": "Putin tells the G20 in a video address that Russia is open to peace with Ukraine",
+"url": "https://www.npr.org/2026/12/15/nx-s1-6079629/putin-g20-ukraine",
+"published": "2026-12-15T03:16-07:00"
+},
+{
+"outlet": "BBC",
+"hint": "tech",
+"title": "Karan Johar on ending 'Koffee', single parenting and AI",
+"url": "https://www.bbc.co.uk/news/videos/ckx27ze80x2zo?at_medium=RSS&at_campaign=rss",
+"published": "2026-12-15T03:00-07:00"
+},
+{
+"outlet": "The Guardian",
+"hint": "science",
+"title": "In this time of financial crisis, there is a simple way for Britain to save millions. We must focus on it | Minouche Shafik",
+"url": "https://www.theguardian.com/commentisfree/2026/dec/15/britain-financial-crisis-save-cuts-climate-employment-defence-health",
+"published": "2026-12-15T03:00-07:00"
+},
+{
+"outlet": "ProPublica",
+"hint": "longread",
+"title": "This Telecom Giant Charges Some Alaska Schools $80,000 or More Per Student for Internet",
+"url": "https://www.propublica.org/article/alaska-schools-internet-gci",
+"published": "2026-12-15T03:00-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "FCM Accepts Tokenized Margin on Lynq to Support 24/7 Trading",
+"url": "https://www.marketsmedia.com/fcm-accepts-tokenized-treasury-fund-shares-on-lynq-to-support-24-7-trading/",
+"published": "2026-12-15T02:28-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "ICI, MFA Support SEC Restoring Fixed-Income Cross Trading",
+"url": "https://www.marketsmedia.com/mfa-supports-sec-proposal-to-restore-cross-trading-of-fixed-income-securities/",
+"published": "2026-12-15T02:19-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "ICE Launches Micro NYSE Index Futures",
+"url": "https://www.marketsmedia.com/ice-launches-micro-nyse-index-futures/",
+"published": "2026-12-15T02:11-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "F/m Investments Moves Eight ETFs to Texas Stock Exchange",
+"url": "https://www.marketsmedia.com/f-m-investments-moves-eight-etfs-to-texas-stock-exchange/",
+"published": "2026-12-15T02:04-07:00"
+},
+{
+"outlet": "CNBC",
+"hint": "world",
+"title": "G20 meeting tests a U.S.-China relationship that looks likely to deteriorate further",
+"url": "https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",
+"published": "2026-12-15T01:58-07:00"
+},
+{
+"outlet": "Markets Media",
+"hint": "financials",
+"title": "HKEX to Introduce HKD/CNH Futures in March 2027",
+"url": "https://www.marketsmedia.com/hkex-to-introduce-hkd-cnh-futures-in-march-2027/",
+"published": "2026-12-15T01:56-07:00"
+},
+{
 "outlet": "BBC",
 "hint": "economy",
 "title": "Pay growth fails to outstrip price rises for first time in more than three years",
@@ -14,15 +1379,8 @@
 "published": "2026-12-15T01:38-07:00"
 },
 {
-"outlet": "BBC",
-"hint": "tech",
-"title": "Dangerous AI incident could be weeks away, warns PM",
-"url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-15T01:33-07:00"
-},
-{
 "outlet": "CNBC",
-"hint": "markets",
+"hint": "world",
 "title": "Trump touts $500 billion India trade deal as 'one of the biggest ever.' Here are 3 big takeaways",
 "url": "https://www.cnbc.com/2026/12/15/india-us-trade-g20-trump-modi.html",
 "published": "2026-12-15T01:33-07:00"
@@ -35,284 +1393,11 @@
 "published": "2026-12-15T01:30-07:00"
 },
 {
-"outlet": "BBC",
-"hint": "economy",
-"title": "Car finance compensation scheme abandoned after watchdog errors",
-"url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-15T01:29-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Stock futures are higher as investors await wholesale inflation report: Live updates",
-"url": "https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html",
-"published": "2026-12-15T01:27-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Which jobs are most at risk from AI and which are safer?",
-"url": "https://www.euronews.com/2026/12/15/which-jobs-are-most-at-risk-from-ai-and-which-are-safer",
-"published": "2026-12-15T01:25-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "AstraZeneca to buy US obesity drugmaker Rhythm in $11.2bn deal",
-"url": "https://www.theguardian.com/business/2026/dec/15/astrazeneca-buy-us-obesity-drugmaker-rhythm-pharmaceuticals",
-"published": "2026-12-15T01:24-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "UK wage growth grinds to halt and unemployment rises",
-"url": "https://www.theguardian.com/business/2026/dec/15/uk-wage-growth-unemployment-interest-rates",
-"published": "2026-12-15T01:24-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Large Russia-Ukraine prisoner swap set for Tuesday and Wednesday, Belarus says",
-"url": "https://www.euronews.com/2026/12/15/large-russia-ukraine-prisoner-swap-set-for-tuesday-and-wednesday-belarus-says",
-"published": "2026-12-15T01:24-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "A fake job offer led a couple into the world of Southeast Asia's scam compounds",
-"url": "https://www.npr.org/2026/12/15/nx-s1-6079597/a-fake-job-offer-asia-scam-compounds",
-"published": "2026-12-15T01:21-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Sudan’s army bombs RSF military headquarters in Nyala",
-"url": "https://www.aljazeera.com/news/2026/12/15/sudans-army-bombs-rsf-military-headquarters-in-nyala?traffic_source=rss",
-"published": "2026-12-15T01:20-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Cyber-attacks affect Nib travel, NSW police website, Tafe and Legal Aid as hacking crisis continues",
-"url": "https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs",
-"published": "2026-12-15T01:12-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "US: Trump hosts G20 leaders for formal banquet in Palm Beach",
-"url": "https://www.euronews.com/video/2026/12/15/us-trump-hosts-g20-leaders-for-formal-banquet-in-palm-beach",
-"published": "2026-12-15T01:12-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
-"url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-15T01:08-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Inquiry hears Big Build was like ‘pot of honey to a flock of bees’ to bikies, as Mick Gatto returns",
-"url": "https://www.theguardian.com/australia-news/2026/dec/15/cfmeu-big-build-royal-commission-victoria-police-mick-gatto-tshirt-ntwnfb",
-"published": "2026-12-15T01:08-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "How is embattled Hezbollah’s regional role evolving as protests hit Beirut?",
-"url": "https://www.aljazeera.com/features/2026/12/15/how-is-embattled-hezbollahs-regional-role-evolving-as-protests-hit-beirut?traffic_source=rss",
-"published": "2026-12-15T01:00-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "Spain November final CPI +4.0% vs +4.1% y/y prelim",
-"url": "https://investinglive.com/news/spain-november-final-cpi-4-0-vs-4-1-y-y-prelim/",
-"published": "2026-12-15T01:00-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "US and India sign trade deal worth 'at least $500 billion' on sidelines of G20 summit",
-"url": "https://www.euronews.com/2026/12/15/us-and-india-sign-trade-deal-worth-at-least-500-billion-on-sidelines-of-g20-summit",
-"published": "2026-12-15T00:59-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "African Union says South Africa’s absence hurts G20 bloc",
-"url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/african-union-says-south-africas-absence-hurts-g20-bloc?traffic_source=rss",
-"published": "2026-12-15T00:58-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Hope and anguish as Indian miners remain trapped since Sunday",
-"url": "https://www.bbc.co.uk/news/articles/cm2klej1zw49o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-15T00:53-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Ghana's controversial anti-LGBT bill heads to president for approval",
-"url": "https://www.bbc.co.uk/news/articles/c623jdlzrx2mo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-15T00:53-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Why the French left is being demonised",
-"url": "https://www.aljazeera.com/opinions/2026/12/15/why-the-french-left-is-being-demonised?traffic_source=rss",
-"published": "2026-12-15T00:49-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "Gold chart of the day: A slight bounce today but not much to shout about",
-"url": "https://investinglive.com/commodities/gold-chart-of-the-day-a-slight-bounce-today-but-not-much-to-shout-about/",
-"published": "2026-12-15T00:48-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "Free Trading Webinar Tomorrow on Barriers: Final Call for Registration",
-"url": "https://investinglive.com/education/free-trading-webinar-tomorrow-on-barriers-final-call-for-registration/",
-"published": "2026-12-15T00:45-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Carcavelos wine: Oeiras revives a historic Portuguese nectar once near extinction",
-"url": "https://www.euronews.com/2026/12/15/carcavelos-wine-oeiras-revives-a-historic-portuguese-nectar-once-near-extinction",
-"published": "2026-12-15T00:44-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Ukraine: Russian airstrikes damage homes and school in Zaporizhzhia",
-"url": "https://www.euronews.com/video/2026/12/15/ukraine-russian-airstrikes-damage-homes-and-school-in-zaporizhzhia",
-"published": "2026-12-15T00:39-07:00"
-},
-{
 "outlet": "The Guardian",
 "hint": "europe",
 "title": "Burnham plans to embed AI across UK public services and economy",
 "url": "https://www.theguardian.com/society/2026/dec/15/burnham-ai-uk-public-services-economy-nhs-councils-schools-technology",
 "published": "2026-12-15T00:33-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Venezuelan political prisoners freed after mass pardon",
-"url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/venezuelan-political-prisoners-freed-after-mass-pardon?traffic_source=rss",
-"published": "2026-12-15T00:29-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Treasury yields steady as traders brace for wholesale inflation data",
-"url": "https://www.cnbc.com/2026/12/15/treasury-yields-wholesale-inflation-data.html",
-"published": "2026-12-15T00:26-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "What are the main events for today?",
-"url": "https://investinglive.com/news/what-are-the-main-events-for-today-107/",
-"published": "2026-12-15T00:24-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Miami vice: Europe calls out Putin on Trump’s turf",
-"url": "https://www.euronews.com/2026/12/15/miami-vice-europe-calls-out-putin-on-trumps-turf",
-"published": "2026-12-15T00:22-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Qatar Financial Centre to build on key pillars of business strategy despite regional uncertainty",
-"url": "https://www.euronews.com/2026/12/15/qatar-financial-centre-to-build-on-key-pillars-of-business-strategy-despite-regional-uncer",
-"published": "2026-12-15T00:20-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Europe's new strategy to grow industrial AI \"the European way\"",
-"url": "https://www.euronews.com/2026/12/15/industrial-ai-how-the-eu-can-keep-pace-with-the-us-and-china",
-"published": "2026-12-15T00:15-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Full speech: Putin tells G20 Ukraine war was not an ‘invasion’",
-"url": "https://www.aljazeera.com/news/2026/12/15/full-speech-putin-tells-g20-ukraine-war-was-not-an-invasion?traffic_source=rss",
-"published": "2026-12-15T00:03-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Europe Today: European leaders confront Putin at G20 summit",
-"url": "https://www.euronews.com/2026/12/15/europe-today-european-leaders-confront-putin-at-g20-summit",
-"published": "2026-12-15T00:02-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "University’s first ‘micro-qualification’ graduates: ‘This sort of thing isn’t usually for us’",
-"url": "https://www.theguardian.com/education/2026/dec/15/bristol-university-micro-qualification-graduates",
-"published": "2026-12-15T00:00-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "UK labour market continues to cool but data concerns linger",
-"url": "https://investinglive.com/news/uk-labour-market-continues-to-cool-but-data-concerns-linger/",
-"published": "2026-12-15T00:00-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "Stock earnings pick of the week: Micron faces a big test as tech stocks wobble",
-"url": "https://investinglive.com/stocks/stock-earnings-pick-of-the-week-micron-faces-a-big-test-as-tech-stocks-wobble/",
-"published": "2026-12-14T23:58-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Moise Kouame and Lleyton Hewitt’s son Cruz handed Australian Open wildcards",
-"url": "https://www.aljazeera.com/sports/2026/12/15/moise-kouame-and-lleyton-hewitts-son-cruz-handed-australian-open-wildcards?traffic_source=rss",
-"published": "2026-12-14T23:36-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Food tours are the ‘new sightseeing’: Why culinary tourism is set to boom in 2027",
-"url": "https://www.euronews.com/2026/12/15/food-tours-are-the-new-sightseeing-why-culinary-tourism-is-set-to-boom-in-2027",
-"published": "2026-12-14T23:30-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "FX option expiries for 15 December 10am New York cut",
-"url": "https://investinglive.com/orders/fx-option-expiries-for-15-december-10am-new-york-cut/",
-"published": "2026-12-14T23:27-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Mamdani vows justice after not guilty plea in subway killing",
-"url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/mamdani-vows-justice-after-not-guilty-plea-in-subway-killing?traffic_source=rss",
-"published": "2026-12-14T23:25-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Colombia severs diplomatic ties with Cuba and Nicaragua",
-"url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/colombia-severs-diplomatic-ties-with-cuba-and-nicaragua?traffic_source=rss",
-"published": "2026-12-14T23:15-07:00"
 },
 {
 "outlet": "BBC",
@@ -324,135 +1409,9 @@
 {
 "outlet": "The Guardian",
 "hint": "world",
-"title": "Experts say sniffer dogs encourage harmful drug taking at festivals. NSW police is keeping them anyway",
-"url": "https://www.theguardian.com/australia-news/2026/dec/15/sydney-epik-festival-deaths-nsw-police-drug-sniffer-dogs-pill-testing-ntwnfb",
-"published": "2026-12-14T23:08-07:00"
-},
-{
-"outlet": "Euronews",
-"hint": "europe",
-"title": "Top 10 countries ranked as havens from climate change: Nine of them are in Europe",
-"url": "https://www.euronews.com/2026/12/15/only-10-countries-in-the-world-are-havens-from-climate-change-nine-of-them-are-in-europe",
-"published": "2026-12-14T23:02-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Bruised at home, a Trump-branded G20 keeps the president front and centre on the world stage",
-"url": "https://www.theguardian.com/us-news/2026/dec/15/trump-branded-g20-summit-miami-resorts",
-"published": "2026-12-14T23:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Staff at aviation body Iata seek inquiry into alleged bullying and poor working conditions",
-"url": "https://www.theguardian.com/business/2026/dec/15/iata-staff-inquiry-alleged-poor-working-conditions",
-"published": "2026-12-14T23:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Is it OK to let children try a sip of alcohol over Christmas? Study sheds light on possible effects",
-"url": "https://www.theguardian.com/society/2026/dec/15/letting-children-taste-alcohol-greater-risk-unsupervised-drinking-later-study",
-"published": "2026-12-14T23:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Burnham urged to hold Covid-style briefing on scale of climate crisis",
-"url": "https://www.theguardian.com/environment/2026/dec/15/calls-for-burnham-covid-style-briefing-climate-crisis",
-"published": "2026-12-14T23:00-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Legendary investor Warren Buffett’s will revealed",
-"url": "https://www.aljazeera.com/economy/2026/12/15/legendary-investor-warren-buffetts-will-revealed?traffic_source=rss",
-"published": "2026-12-14T22:58-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "G20 summit opens with leaders divided on Ukraine war, international trade",
-"url": "https://www.aljazeera.com/news/2026/12/15/g20-summit-opens-with-leaders-divided-on-ukraine-war-international-trade?traffic_source=rss",
-"published": "2026-12-14T22:57-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Red Hat’s latest VM migration kit targets Microsoft's Hyper-V",
-"url": "https://www.theregister.com/virtualization/2026/12/15/red-hats-latest-vm-migration-kit-targets-microsofts-hyper-v/5316610",
-"published": "2026-12-14T22:52-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Nvidia shares erase all gains since Jensen Huang returned as CEO",
-"url": "https://www.cnbc.com/2026/12/15/nvidia-stock-jensen-huang-return.html",
-"published": "2026-12-14T22:37-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "The central bank bonanza rolls on with BOE, ECB and BOJ up next this week",
-"url": "https://investinglive.com/central-banks/the-central-bank-bonanza-rolls-on-with-boe-ecb-and-boj-up-next-this-week/",
-"published": "2026-12-14T22:37-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "G20 meeting tests a U.S.-China relationship that looks likely to deteriorate further",
-"url": "https://www.cnbc.com/2026/12/15/trump-xi-g20-miami-us-china-trade-truce.html",
-"published": "2026-12-14T22:34-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Graphic texts from Alan Jones were banter between friends, broadcaster’s defence tells court",
-"url": "https://www.theguardian.com/australia-news/2026/dec/15/alan-jones-trial-court-text-messages-banter-ntwnfb",
-"published": "2026-12-14T22:28-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Trump woos world leaders at his Miami hotel – podcast",
-"url": "https://www.theguardian.com/us-news/audio/2026/dec/15/decoding-america-trump-g20-miami-hotel-podcast",
-"published": "2026-12-14T22:28-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Nvidia halts China shipments of AI chips that comply with U.S. export rules, sources say",
-"url": "https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html",
-"published": "2026-12-14T22:26-07:00"
-},
-{
-"outlet": "Al Jazeera",
-"hint": "world",
-"title": "Colombia plans to extradite four suspects to US over plot against president",
-"url": "https://www.aljazeera.com/news/2026/12/15/colombia-plans-to-extradite-four-suspects-to-us-over-plot-against-president?traffic_source=rss",
-"published": "2026-12-14T22:14-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
 "title": "Survivors struggle to find help as sexual violence surges in DRC, doctors report",
 "url": "https://www.theguardian.com/global-development/2026/dec/15/survivors-struggle-to-find-help-as-sexual-violence-surges-in-drc-doctors-report",
 "published": "2026-12-14T22:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Equality watchdog clears Greens over ‘Zionism is racism’ motion",
-"url": "https://www.theguardian.com/politics/2026/dec/15/equality-watchdog-ehrc-to-take-no-action-against-greens-over-zionism-is-racism-policy",
-"published": "2026-12-14T22:00-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "European markets face a tricky start as Wall Street looks to pick itself up",
-"url": "https://investinglive.com/news/european-markets-face-a-tricky-start-as-wall-street-looks-to-pick-itself-up/",
-"published": "2026-12-14T21:51-07:00"
 },
 {
 "outlet": "CNBC",
@@ -460,20 +1419,6 @@
 "title": "CNBC's The China Connection newsletter: Trump and Xi haven't solved the rare earths problem",
 "url": "https://www.cnbc.com/2026/12/14/cnbcs-the-china-connection-newsletter-trump-and-xi-havent-solved-the-rare-earths-problem.html",
 "published": "2026-12-14T21:43-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "investingLive Asia-Pacific market news: KOSPI sinks 4% below 5,000",
-"url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-kospi-sinks-4-below-5-000/",
-"published": "2026-12-14T21:42-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "KOSPI slides more than 4% below 5,000 as chip stocks lead Asian markets lower",
-"url": "https://investinglive.com/stock-market-update/kospi-slides-more-than-4-below-5-000-as-chip-stocks-lead-asian-markets-lower/",
-"published": "2026-12-14T21:26-07:00"
 },
 {
 "outlet": "BBC",
@@ -484,472 +1429,10 @@
 },
 {
 "outlet": "BBC",
-"hint": "world",
+"hint": "economy",
 "title": "US signs trade deals with Vietnam and India at G20",
 "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
 "published": "2026-12-14T21:05-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Cloudflare says the world doesn’t have enough CPUs to run agents, so it wants to use yours",
-"url": "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603",
-"published": "2026-12-14T20:44-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "China's economy shows continued weakness in November as key economic indicators disappoint",
-"url": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html",
-"published": "2026-12-14T20:30-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Read the email threatening to end the Lakers' TV deal",
-"url": "https://www.cnbc.com/2026/12/14/read-the-email-threatening-to-end-the-lakers-tv-deal.html",
-"published": "2026-12-14T20:17-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "ICE officers say Bay Area arrests were approved with heart emojis, not warrants",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/ice-bay-area-arrests-heart-emoji-warrants",
-"published": "2026-12-14T19:59-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "First major redesign of euro banknotes revealed",
-"url": "https://www.bbc.co.uk/news/articles/cxdd1v8p9844o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T19:21-07:00"
-},
-{
-"outlet": "investingLive",
-"hint": "economy",
-"title": "Free state AI for the public, Claude for companies: South Korea takes a two-track path",
-"url": "https://investinglive.com/stocks/free-state-ai-for-the-public-claude-for-companies-south-korea-takes-a-two-track-path/",
-"published": "2026-12-14T19:20-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Guterres laments deepening conflict and division in farewell to United Nations",
-"url": "https://www.bbc.co.uk/news/articles/c615e85zzq7lo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T19:18-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Judge throws out classified leak case against former FBI boss James Comey",
-"url": "https://www.bbc.co.uk/news/articles/c893rvrl5n29o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T19:06-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Oracle said it immediately sold Microsoft’s abandoned GPUs",
-"url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
-"published": "2026-12-14T18:06-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items",
-"url": "https://www.bbc.co.uk/news/articles/cm174zrx7dweo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T17:55-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out",
-"url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-"published": "2026-12-14T17:46-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "science",
-"title": "Lisa’s children played in the dirt near a proposed NSW mine. She’s ‘blown away’ with relief the project has been rejected",
-"url": "https://www.theguardian.com/australia-news/2026/dec/15/comminity-relief-nsw-mine-bowdens-silver-project-near-mudgee-rejected-health-effects",
-"published": "2026-12-14T17:39-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "‘We are devastated’: Texas plaintiffs in Ten Commandments in schools case condemn US supreme court decision – as it happened",
-"url": "https://www.theguardian.com/us-news/live/2026/dec/14/house-farm-bill-vote-nvidia-g20-politics-blog-latest-updates",
-"published": "2026-12-14T17:35-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Warren Buffett’s will sets aside millions for his longtime employees",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/warren-buffett-will-employees-details",
-"published": "2026-12-14T17:34-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Cloudflare CEO: AI will make the internet safer, but expect some disruption first",
-"url": "https://www.cnbc.com/2026/12/14/cloudflare-ceo-ai-will-make-the-internet-safer-but-expect-some-disruption-first.html",
-"published": "2026-12-14T17:30-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Coalition of 24 states seek to halt federal regulator’s prediction market rule",
-"url": "https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html",
-"published": "2026-12-14T17:06-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Will the Nvidia scandal help rival chip makers?",
-"url": "https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T17:03-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Pack a parachute: OpenAI Skydive aims to get you jumping into agentic PC ops",
-"url": "https://www.theregister.com/ai-and-ml/2026/12/15/pack-a-parachute-openai-skydive-aims-to-get-you-jumping-into-agentic-pc-ops/5316574",
-"published": "2026-12-14T17:02-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Social care in England ‘fundamentally flawed’, Louise Casey’s damning report finds",
-"url": "https://www.theguardian.com/society/2026/dec/15/social-care-england-fundamentally-flawed-louise-casey-damning-report",
-"published": "2026-12-14T17:01-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "G20 summit opens at Trump's golf resort with AI, energy and trade on agenda",
-"url": "https://www.pbs.org/newshour/show/g20-summit-opens-at-trumps-golf-resort-with-ai-energy-and-trade-on-agenda",
-"published": "2026-12-14T16:55-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
-"url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
-"published": "2026-12-14T16:51-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "News Wrap: Supreme Court allows states to require Ten Commandments in classrooms",
-"url": "https://www.pbs.org/newshour/show/news-wrap-supreme-court-allows-states-to-require-ten-commandments-in-classrooms",
-"published": "2026-12-14T16:50-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "White House holds unusual hearing on charges against Federal Reserve Governor Lisa Cook",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6078137/white-house-holds-unusual-hearing-on-charges-against-federal-reserve-governor-lisa-cook",
-"published": "2026-12-14T16:47-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Israel launches Oct. 7 inquiry after years of Netanyahu resistance",
-"url": "https://www.pbs.org/newshour/show/israel-launches-oct-7-inquiry-after-years-of-netanyahu-resistance",
-"published": "2026-12-14T16:45-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Milwaukee attack highlights dangers of anti-Muslim rhetoric and extremism",
-"url": "https://www.pbs.org/newshour/show/milwaukee-attack-highlights-dangers-of-anti-muslim-rhetoric-and-extremism",
-"published": "2026-12-14T16:40-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "AFRINIC exits receivership as court finds election results stand",
-"url": "https://www.theregister.com/legal/2026/12/14/afrinic-exits-receivership-as-court-finds-election-results-stand/5316562",
-"published": "2026-12-14T16:39-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Namibia's century-long fight for justice after Germany's genocide",
-"url": "https://www.pbs.org/newshour/show/namibias-long-fight-for-justice-over-germanys-genocide",
-"published": "2026-12-14T16:35-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "science",
-"title": "What really makes people happy? After analysing 1m data points, these researchers think they know",
-"url": "https://www.theguardian.com/environment/2026/dec/14/what-makes-people-happy-research",
-"published": "2026-12-14T16:30-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "How FEMA's outdated flood maps leave homeowners exposed to hidden risks",
-"url": "https://www.pbs.org/newshour/show/how-femas-outdated-flood-maps-leave-homeowners-exposed-to-hidden-risks",
-"published": "2026-12-14T16:30-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Trump Media shareholders approve merger with cash-strapped nuclear fusion company",
-"url": "https://www.cnbc.com/2026/12/14/trump-media-tae-technologies-nuclear-fusion-merger.html",
-"published": "2026-12-14T16:29-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Billionaire Warren Buffett leaves millions for longtime employees",
-"url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T16:27-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Tamara Keith and Amy Walter on what the Republican-led Congress accomplished",
-"url": "https://www.pbs.org/newshour/show/tamara-keith-and-amy-walter-on-what-the-republican-led-congress-accomplished",
-"published": "2026-12-14T16:25-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "What to know about Israel's newly launched commission of inquiry into the Oct. 7 attack",
-"url": "https://www.pbs.org/newshour/world/what-to-know-about-israels-newly-launched-commission-of-inquiry-into-the-oct-7-attack",
-"published": "2026-12-14T16:24-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
-"url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
-"published": "2026-12-14T16:13-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Rogue pilot who dropped leaflets over Cuba located and arrested in Florida",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/pilot-leaflets-cuba-arrested-florida",
-"published": "2026-12-14T16:05-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "WATCH: U.S. and India sign trade deal at G20 summit, but details are scarce",
-"url": "https://www.pbs.org/newshour/politics/watch-u-s-and-india-sign-trade-deal-at-g20-summit-but-details-are-scarce",
-"published": "2026-12-14T16:03-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Morocco appoints first ambassador to Israel to deepen ties",
-"url": "https://www.theguardian.com/world/2026/dec/14/morocco-appoints-first-israel-ambassador",
-"published": "2026-12-14T15:54-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’",
-"url": "https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety",
-"published": "2026-12-14T15:54-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Measles cases in Kosovo hit record high as officials blame misinformation for vaccine hesitancy",
-"url": "https://www.pbs.org/newshour/world/measles-cases-in-kosovo-hit-record-high-as-officials-blame-misinformation-for-vaccine-hesitancy",
-"published": "2026-12-14T15:54-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Two people dead after hostage standoff and police shooting in San Francisco",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/san-francisco-hostage-shooting",
-"published": "2026-12-14T15:40-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Candy canes and eggnog get kosher certified as consumers put faith in Jewish dietary rules",
-"url": "https://www.pbs.org/newshour/health/candy-canes-and-eggnog-get-kosher-certified-as-consumers-put-faith-in-jewish-dietary-rules",
-"published": "2026-12-14T15:30-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Apple delays AI listening features for Apple Watch to 'address feedback'",
-"url": "https://www.cnbc.com/2026/12/14/apple-delays-siri-recap-live-rewind-apple-watch.html",
-"published": "2026-12-14T15:27-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Judge dismisses Trump officials’ classified leak charges against James Comey",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/james-comey-charges-leak-statute-limitations",
-"published": "2026-12-14T15:09-07:00"
-},
-{
-"outlet": "PBS NewsHour",
-"hint": "us",
-"title": "Ohio reports first measles death in decades in Wayne County",
-"url": "https://www.pbs.org/newshour/health/ohio-reports-first-measles-death-in-decades-in-wayne-county",
-"published": "2026-12-14T15:06-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "UK electric vehicle sales target to be cut by government",
-"url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T15:02-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Meta is ripping books apart to scan them in a desperate bid to catch up with AI competitors",
-"url": "https://www.theregister.com/ai-and-ml/2026/12/14/meta-is-ripping-books-apart-to-scan-them-in-a-desperate-bid-to-catch-up-with-ai-competitors/5316523",
-"published": "2026-12-14T15:02-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
-"published": "2026-12-14T15:01-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Chipotle to remove nonstick cooking surface after online backlash",
-"url": "https://www.cnbc.com/2026/12/14/chipotle-to-remove-nonstick-cooking-surface-after-online-backlash.html",
-"published": "2026-12-14T15:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Eight states sue Trump administration over $1.1bn deal to cancel offshore wind lease",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/states-trump-administration-offshore-wind-lease-lawsuit",
-"published": "2026-12-14T14:58-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Diplomacy and Trump branding collide at G20 summit",
-"url": "https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T14:38-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Business Daily",
-"url": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T14:30-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Chinese-speaking cyberattackers targeted NASA, DOE, other agencies using ARTEX kit and NemesIIS flaw",
-"url": "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528",
-"published": "2026-12-14T14:15-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Should you skip your employer's 401(k)? Here's what financial planners say",
-"url": "https://www.cnbc.com/make-it/2026/12/14/should-you-contribute-to-your-employers-401k.html",
-"published": "2026-12-14T14:13-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Principal says customers can view accounts after outage, but full functionality not yet restored",
-"url": "https://www.cnbc.com/2026/12/14/principal-financial-401k-outage.html",
-"published": "2026-12-14T14:13-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Trump faces criticism over ‘absurd’ decision to host G20 summit at his own resorts",
-"url": "https://www.theguardian.com/world/2026/dec/14/trump-host-g20-at-his-own-resort",
-"published": "2026-12-14T13:56-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "Wife of Killers’ guitarist jumps from window with baby to escape burglary",
-"url": "https://www.theguardian.com/us-news/2026/dec/14/emilie-keuning-killers-wife-jumps-window-baby-robbery",
-"published": "2026-12-14T13:55-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "science",
-"title": "BP announces $3.6bn deal to exit North Sea after more than 60 years",
-"url": "https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy",
-"published": "2026-12-14T13:52-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Perplexity raises at $35B valuation with participation from Nvidia",
-"url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
-"published": "2026-12-14T13:41-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "markets",
-"title": "Use the market’s fourth-quarter slide to make these smart tax moves",
-"url": "https://www.cnbc.com/2026/12/14/2026-year-end-tax-moves-stock-market-sell-off.html",
-"published": "2026-12-14T13:36-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Hostile AI agents are like teenage boys – easily distracted by a video game",
-"url": "https://www.theregister.com/research/2026/12/14/hostile-ai-agents-are-like-teenage-boys-easily-distracted-by-a-video-game/5316535",
-"published": "2026-12-14T13:36-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Revered Indigenous leader Raoni Metuktire dies in Brazil",
-"url": "https://www.theguardian.com/world/2026/dec/14/indigenous-leader-raoni-metuktire-dies-brazil",
-"published": "2026-12-14T13:12-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "UK prepares new war plan in event of Russian attack",
-"url": "https://www.theguardian.com/politics/2026/dec/14/uk-has-new-plans-to-defend-uk-and-nato-from-russian-attack-defence-chief-says",
-"published": "2026-12-14T12:46-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Google overhauls its Gemini AI agent to better compete with Muse and Dots",
-"url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html",
-"published": "2026-12-14T12:41-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
-"url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
-"published": "2026-12-14T12:38-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Options traders see big moves for Oracle's earnings. Here are the trades",
-"url": "https://www.cnbc.com/2026/12/14/options-traders-see-big-moves-for-oracles-earnings-here-are-the-trades.html",
-"published": "2026-12-14T12:34-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Apple says Siri Recap and Live Rewind won’t ship with its latest software update",
-"url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
-"published": "2026-12-14T12:32-07:00"
 },
 {
 "outlet": "BBC",
@@ -959,137 +1442,11 @@
 "published": "2026-12-14T12:30-07:00"
 },
 {
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "ClickHouse raises $500M at $25B valuation from Goldman Sachs",
-"url": "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/",
-"published": "2026-12-14T12:20-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "DeepSeek hasn't kicked its Nvidia habit yet, but it's spreading the wealth to Huawei NPUs",
-"url": "https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510",
-"published": "2026-12-14T12:15-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
-"url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/",
-"published": "2026-12-14T12:13-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
-"url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
-"published": "2026-12-14T12:04-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "europe",
-"title": "South East Water shelves cash plan as investors balk at regulatory uncertainty",
-"url": "https://www.theguardian.com/business/2026/dec/14/south-east-water-shelves-cash-plan-as-investors-balk-at-regulatory-uncertainty",
-"published": "2026-12-14T11:50-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Windows Task Manager loses track of CPU speed after update",
-"url": "https://www.theregister.com/systems/2026/12/14/windows-task-manager-loses-track-of-cpu-speed-after-update/5316436",
-"published": "2026-12-14T11:41-07:00"
-},
-{
-"outlet": "Colorado Sun",
-"hint": "us",
-"title": "Fired Denver Public Schools supervisor who had Bible verse on email signature seeking $1M",
-"url": "https://coloradosun.com/2026/12/14/denver-public-schools-fired-supervisor-bible-verse/",
-"published": "2026-12-14T11:38-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Disney+ will soon include TikTok videos from fans and creators",
-"url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/",
-"published": "2026-12-14T11:17-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Windows Server 2016, Win 10 LTSC 2021 reach end of support next month, says Microsoft",
-"url": "https://www.theregister.com/software/2026/12/14/windows-server-2016-win-10-ltsc-2021-reach-end-of-support-next-month-says-microsoft/5316490",
-"published": "2026-12-14T11:10-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "In the absence of answers, rumours swirl over deadly Serbian explosion",
-"url": "https://www.bbc.co.uk/news/articles/cm702ly4n49eo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T10:55-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
-"url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T10:52-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams",
-"url": "https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/",
-"published": "2026-12-14T10:49-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "Memory price relief could arrive in early 2027 as device demand slumps",
-"url": "https://www.theregister.com/personal-tech/2026/12/14/memory-price-relief-could-arrive-in-early-2027-as-device-demand-slumps/5316466",
-"published": "2026-12-14T10:40-07:00"
-},
-{
-"outlet": "The Register",
-"hint": "tech",
-"title": "NASA explains how to stop Mars Odyssey coming back from the dead",
-"url": "https://www.theregister.com/science/2026/12/14/nasa-explains-how-to-stop-mars-odyssey-coming-back-from-the-dead/5316342",
-"published": "2026-12-14T10:29-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "European ETFs Have Highest Ever Monthly Inflows",
-"url": "https://www.marketsmedia.com/european-etfs-have-highest-ever-monthly-inflows/",
-"published": "2026-12-14T10:28-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "us",
-"title": "White House holds hearing on Lisa Cook in latest effort to oust Fed governor",
-"url": "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing",
-"published": "2026-12-14T10:21-07:00"
-},
-{
 "outlet": "Noema",
 "hint": "longread",
 "title": "2027 Is Our Last Chance To Control AI",
 "url": "https://www.noemamag.com/2027-is-our-last-chance-to-control-ai",
 "published": "2026-12-14T10:04-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
-"url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
-"published": "2026-12-14T10:00-07:00"
-},
-{
-"outlet": "TechCrunch",
-"hint": "tech",
-"title": "Google’s new Gemini agent takes on Muse and Instinct",
-"url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
-"published": "2026-12-14T10:00-07:00"
 },
 {
 "outlet": "SEC",
@@ -1106,46 +1463,11 @@
 "published": "2026-12-14T09:40-07:00"
 },
 {
-"outlet": "BBC",
-"hint": "world",
-"title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
-"url": "https://www.bbc.co.uk/news/articles/ckq6e3jy6gv5o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T09:23-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "world",
-"title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
-"url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T09:03-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "tech",
-"title": "UK must build more data centres to support AI, says ex-PM Blair",
-"url": "https://www.bbc.co.uk/news/articles/cjkgk7zqvweqo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T08:57-07:00"
-},
-{
 "outlet": "The Guardian",
 "hint": "science",
 "title": "SpaceX plan to buy Texas state park faces key hearing amid wildlife fears",
 "url": "https://www.theguardian.com/us-news/2026/dec/14/spacex-texas-state-park-hearing-birds",
 "published": "2026-12-14T08:47-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Trade wars, real wars and the economics of the G20",
-"url": "https://www.bbc.co.uk/news/videos/c6regrpnyv11o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T08:44-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "companies",
-"title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
-"url": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
-"published": "2026-12-14T08:35-07:00"
 },
 {
 "outlet": "ECB",
@@ -1162,20 +1484,6 @@
 "published": "2026-12-14T07:50-07:00"
 },
 {
-"outlet": "BBC",
-"hint": "economy",
-"title": "What's happening with BP's sell-off in the North Sea?",
-"url": "https://www.bbc.co.uk/news/videos/cm5y15w1x743o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T07:38-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Gunmen kill at least 13 people in guerrilla-controlled region of Colombia",
-"url": "https://www.theguardian.com/world/2026/dec/14/colombia-gunmen-attack-padilla",
-"published": "2026-12-14T07:34-07:00"
-},
-{
 "outlet": "Longreads",
 "hint": "longread",
 "title": "My Nights with the Lonely Crowd",
@@ -1183,95 +1491,11 @@
 "published": "2026-12-14T07:34-07:00"
 },
 {
-"outlet": "NPR",
-"hint": "us",
-"title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
-"published": "2026-12-14T07:33-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
-"url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
-"published": "2026-12-14T07:32-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "Last-minute revelation in Lisa Cook hearing: There’s no DOJ case against her",
-"url": "https://www.cnbc.com/2026/12/14/lisa-cook-kevin-hassett-doj-investigation-fed.html",
-"published": "2026-12-14T07:21-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Japan sentences remote ringleader of tokuryū crime gang to death",
-"url": "https://www.theguardian.com/world/2026/dec/14/japan-ringleader-of-tokuryu-gang-yuki-watanabe-sentenced-to-death",
-"published": "2026-12-14T06:45-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Goons for hire: gangs using TikTok to advertise services to Kenyan politicians",
-"url": "https://www.theguardian.com/world/2026/dec/14/violent-political-gangs-in-kenya-use-tiktok-to-advertise-their-services",
-"published": "2026-12-14T06:33-07:00"
-},
-{
 "outlet": "The Guardian",
 "hint": "science",
 "title": "Testing finds microplastics in every water sample from Chesapeake Bay",
 "url": "https://www.theguardian.com/us-news/2026/dec/14/microplastics-chesapeake-bay",
 "published": "2026-12-14T06:00-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Woman wins a shop rent-free for a year",
-"url": "https://www.bbc.co.uk/news/videos/cq4gnm01ygklo?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T05:59-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
-"url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T05:53-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Breaking with Netanyahu, Israel's new government launches Oct. 7 inquiry",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6078064/israels-new-govt-oct-7-inquiry",
-"published": "2026-12-14T05:42-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "economy",
-"title": "BP agrees $3.6bn deal to exit North Sea after 60 years",
-"url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-14T05:31-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "BP agrees to $3.6 billion deal to exit North Sea production after more than 60 years",
-"url": "https://www.cnbc.com/2026/12/14/bp-oil-gas-deal-north-sea-production.html",
-"published": "2026-12-14T05:13-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "China earthquake kills at least 62 as rescuers race to find survivors in sub-zero temperatures",
-"url": "https://www.theguardian.com/world/2026/dec/14/china-earthquake-kills-gansu-rescuers-race-to-find-survivors-in-sub-zero-temperatures",
-"published": "2026-12-14T05:09-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Trump hosts G20 summit in Florida. And, White House holds a 'hearing' for Lisa Cook",
-"url": "https://www.npr.org/2026/12/14/g-s1-159140/up-first-newsletter-g20-summit-congress-lisa-cook-white-house-hearing",
-"published": "2026-12-14T05:02-07:00"
 },
 {
 "outlet": "The Guardian",
@@ -1295,20 +1519,6 @@
 "published": "2026-12-14T05:00-07:00"
 },
 {
-"outlet": "Colorado Sun",
-"hint": "us",
-"title": "The Colorado Capitol is having its Instagram moment. But at what cost?",
-"url": "https://coloradosun.com/2026/12/14/colorado-capitol-photo-shoots-damage/",
-"published": "2026-12-14T04:10-07:00"
-},
-{
-"outlet": "Colorado Sun",
-"hint": "us",
-"title": "Colorado Springs plans to illegally charge solar homeowners more for electricity, lawsuit alleges",
-"url": "https://coloradosun.com/2026/12/14/colorado-springs-lawsuit-electric-rates-solar-panels/",
-"published": "2026-12-14T04:08-07:00"
-},
-{
 "outlet": "Aeon",
 "hint": "longread",
 "title": "Do forests feel?",
@@ -1317,23 +1527,9 @@
 },
 {
 "outlet": "The Guardian",
-"hint": "companies",
-"title": "Kristen Welker on prepping for Meet the Press, exhilarating interviews – and grilling Trump",
-"url": "https://www.theguardian.com/media/2026/dec/14/kristen-welker-meet-the-press-interview",
-"published": "2026-12-14T04:00-07:00"
-},
-{
-"outlet": "The Guardian",
 "hint": "science",
 "title": "Trump’s Baaja law will fast-track controversial gas pipeline projects",
 "url": "https://www.theguardian.com/environment/2026/dec/14/baaja-law-gas-pipeline-permits",
-"published": "2026-12-14T04:00-07:00"
-},
-{
-"outlet": "Colorado Sun",
-"hint": "us",
-"title": "More taxes on gambling and tobacco? “Bleagh,” says one top Colorado lawmaker.",
-"url": "https://coloradosun.com/2026/12/14/more-taxes-on-gambling-and-tobacco-bleagh-says-one-top-colorado-lawmaker/",
 "published": "2026-12-14T04:00-07:00"
 },
 {
@@ -1351,41 +1547,6 @@
 "published": "2026-12-14T04:00-07:00"
 },
 {
-"outlet": "Colorado Sun",
-"hint": "us",
-"title": "Mediation may be the path forward for stagnant, court-locked Colorado River negotiations",
-"url": "https://coloradosun.com/2026/12/14/mediation-path-forward-court-colorado-river-negotiations/",
-"published": "2026-12-14T03:58-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "Bitwise, Janus Henderson Launch AI Infrastructure Credit ETF",
-"url": "https://www.marketsmedia.com/bitwise-janus-henderson-launch-ai-infrastructure-credit-etf/",
-"published": "2026-12-14T03:44-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "LMAX Opens Institutional Market Data to Agentic Finance",
-"url": "https://www.marketsmedia.com/lmax-opens-institutional-market-data-to-agentic-finance/",
-"published": "2026-12-14T03:34-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "CME’s FX Spot & EUR/USD Futures Reach Record Volumes",
-"url": "https://www.marketsmedia.com/cmes-fx-spot-eur-usd-futures-reach-record-volumes/",
-"published": "2026-12-14T03:05-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Meat grown from animal cells is showing up on menus. What is it?",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6071930/chicken-lab-meat-cultivated-cells",
-"published": "2026-12-14T03:00-07:00"
-},
-{
 "outlet": "ProPublica",
 "hint": "longread",
 "title": "Florida Highway Patrol Turned Its Focus to Immigration Enforcement. The Consequences Have Been Stark.",
@@ -1398,48 +1559,6 @@
 "title": "Best of 2026: Our Most Popular Originals of the Year",
 "url": "https://longreads.com/2026/12/14/most-popular-originals/",
 "published": "2026-12-14T03:00-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "world",
-"title": "Somalia’s national airline takes off again 35 years after outbreak of civil war",
-"url": "https://www.theguardian.com/world/2026/dec/14/somalia-national-airline-takes-off-again-ceremony-mogadishu",
-"published": "2026-12-14T02:57-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "U.S. Sustainable Investment Market Expected to Grow",
-"url": "https://www.marketsmedia.com/u-s-sustainable-investment-market-expected-to-grow/",
-"published": "2026-12-14T02:57-07:00"
-},
-{
-"outlet": "Markets Media",
-"hint": "financials",
-"title": "ESMA Assesses Effectiveness of Active Account Requirement",
-"url": "https://www.marketsmedia.com/esma-assesses-effectiveness-of-active-account-requirement/",
-"published": "2026-12-14T02:42-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Father remembers son killed in Milwaukee mosque shooting",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6077427/father-remembers-son-killed-in-milwaukee-mosque-shooting",
-"published": "2026-12-14T02:16-07:00"
-},
-{
-"outlet": "NPR",
-"hint": "us",
-"title": "Trump's Florida G20 summit begins Monday with some notable absences",
-"url": "https://www.npr.org/2026/12/14/nx-s1-6073806/trump-g20-global-summit",
-"published": "2026-12-14T02:03-07:00"
-},
-{
-"outlet": "CNBC",
-"hint": "world",
-"title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
-"url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html",
-"published": "2026-12-14T01:57-07:00"
 },
 {
 "outlet": "BBC",
@@ -1482,20 +1601,6 @@
 "title": "How conflict is changing bird migration in Nigeria as ‘Africa’s feathered locusts’ strip crops",
 "url": "https://www.theguardian.com/environment/2026/dec/13/conflict-bird-migration-nigeria-farmers-farms-crops-food-insecurity",
 "published": "2026-12-12T23:00-07:00"
-},
-{
-"outlet": "BBC",
-"hint": "science",
-"title": "Escaped tiger recaptured alive in India after a week on loose",
-"url": "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o?at_medium=RSS&at_campaign=rss",
-"published": "2026-12-12T19:25-07:00"
-},
-{
-"outlet": "The Guardian",
-"hint": "science",
-"title": "Death Valley gleams as an ancient lake reappears after record rainfall",
-"url": "https://www.theguardian.com/environment/2026/dec/12/death-valley-lake-manly",
-"published": "2026-12-12T08:00-07:00"
 },
 {
 "outlet": "ProPublica",
@@ -1589,27 +1694,6 @@
 "published": "2026-12-10T07:00-07:00"
 },
 {
-"outlet": "Longreads",
-"hint": "longread",
-"title": "The Veterinary Hospital That Fights Wildlife Crime",
-"url": "https://longreads.com/2026/12/10/the-veterinary-hospital-that-fights-wildlife-crime/",
-"published": "2026-12-10T06:00-07:00"
-},
-{
-"outlet": "Longreads",
-"hint": "longread",
-"title": "Love (and Lunch) on the Spectrum",
-"url": "https://longreads.com/2026/12/10/love-and-lunch-on-the-spectrum/",
-"published": "2026-12-10T05:47-07:00"
-},
-{
-"outlet": "Longreads",
-"hint": "longread",
-"title": "What AI Surveillance Sees in the Borderlands",
-"url": "https://longreads.com/2026/12/10/surveillance-towers-border-photography/",
-"published": "2026-12-10T05:00-07:00"
-},
-{
 "outlet": "Aeon",
 "hint": "longread",
 "title": "Ani",
@@ -1631,25 +1715,11 @@
 "published": "2026-12-10T04:00-07:00"
 },
 {
-"outlet": "Longreads",
-"hint": "longread",
-"title": "A Year in Reading: Navigating the Uncanny",
-"url": "https://longreads.com/2026/12/10/navigating-the-uncanny/",
-"published": "2026-12-10T04:00-07:00"
-},
-{
 "outlet": "ProPublica",
 "hint": "longread",
 "title": "A Tartan Suit. A Leather Satchel. I Knew What to Look for on the D.C. Metro. But I Wasn’t Sure Who.",
 "url": "https://www.propublica.org/article/smithsonian-overhaul-metro-reporting-story",
 "published": "2026-12-10T03:00-07:00"
-},
-{
-"outlet": "ProPublica",
-"hint": "longread",
-"title": "Incoming Veterans Committee Chairs “Incredibly Disturbed” by ProPublica VA Investigation, Promise Hearings",
-"url": "https://www.propublica.org/article/veterans-affairs-committees-va-care-accountability-trump",
-"published": "2026-12-09T15:00-07:00"
 },
 {
 "outlet": "Quanta",
@@ -1664,26 +1734,5 @@
 "title": "The mystery of ‘Green Arabia’",
 "url": "https://aeon.co/videos/why-did-we-avoid-once-lush-landscapes-a-new-theory-of-human-migration",
 "published": "2026-12-09T04:01-07:00"
-},
-{
-"outlet": "ProPublica",
-"hint": "longread",
-"title": "How We Identified Oklahoma Oil Wells at Risk of Expelling Toxic Wastewater",
-"url": "https://www.propublica.org/article/oklahoma-oil-well-purges-pollution-model",
-"published": "2026-12-09T03:10-07:00"
-},
-{
-"outlet": "Noema",
-"hint": "longread",
-"title": "Noema’s Top 10 Reads Of 2026",
-"url": "https://www.noemamag.com/noemas-top-10-reads-of-2026",
-"published": "2026-12-08T10:31-07:00"
-},
-{
-"outlet": "Aeon",
-"hint": "longread",
-"title": "The whole of capitalism",
-"url": "https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role",
-"published": "2026-12-08T04:00-07:00"
 }
 ]
