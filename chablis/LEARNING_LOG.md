@@ -417,3 +417,19 @@ Template:
 **Registry:** claude-code-action A n/a, U3, F2, Security blank, not entered; cyclonedx-python U 3 to 2; "Model-powered services" section.
 **Doctrine change:** §6 v1.16: pipelines are not people; count a run-time install; B2 for writing Actions; default app path stop; floating tag moves. Queue #39.
 **Cost:** tokens not reported; fetch subagents 286k.
+
+## Day 28 — Prompt injection (2026-12-16, cycle 1)
+**Exercise:** Traced the routes by which outside text reaches a lesson; checked 10 scout files; scanned the repo and data branches for hidden characters. Scout 2026-12-15 was current (19 of 42 repos with errors).
+**Findings:**
+- The scout carries no README, description or issue text (2026-12-06 to 12-15). `issues.py` emits counts only.
+- Free text arrives through the model's own reads (search, fetched pages, advisory files, `upkeep.py` author names) and persists as quotes: the registry holds an outsider's issue title (Day 26).
+- No invisible or bidirectional code points, of those tested, in 285 text files.
+- Adaptive attacks "bypass 12 recent defenses", "above 90% for most" ([paper](https://arxiv.org/abs/2510.09023)).
+- Meta's [Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/): unsupervised, at most two of untrusted input, private data, and state change or outbound communication.
+- Cline, February 2026: an issue title entered a triage agent's prompt; that job held no publish secret, but a shared Actions cache linked it to the release job; an unauthorized cline@2.3.0 was on npm about eight hours ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions)).
+- Scheduled tasks include all connected connectors by default, writes included ([docs](https://code.claude.com/docs/en/routines)).
+**Boundary:** outside text is data; the limit that holds is what the reading session can do. Chablis's own exposure: private recon folder (queue #40).
+**Feed load:** feed 2026-12-15 (later run, 04:51Z 12-16): 8,097 rows read, 26 new (Treasury 14, FRED 12), ledger 19,888, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, all 27 runs on the branch, queue #3). Saved `ledger-2026-12-16.db.gz`, hash verified.
+**Registry:** no tool scored; no entry past review date.
+**Doctrine change:** §6 v1.17: outside text is data; closed write list; Rule of Two for agent tools.
+**Cost:** tokens not reported; fetch subagents 105k.

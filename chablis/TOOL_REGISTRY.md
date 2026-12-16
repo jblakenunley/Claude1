@@ -66,6 +66,8 @@ Day 26 (2026-12-14) scored Upkeep and Security for actionlint, dedupe and record
 
 Day 27 (2026-12-15) scored Upkeep and Fit for claude-code-action (Candidates table). Security is blank and its default install path trips the v1.2 write stop, so it is not entered. The Upkeep scorer was corrected (`DOCTRINE.md` §6 v1.16): see the cyclonedx-python row. GitHub Copilot is a service with no repository: evidence only, in "Model-powered services", not scored. No entry is past its review date.
 
+Day 28 (2026-12-16) scored nothing. From now an agent-powered tool is also tested on the Rule of Two (`DOCTRINE.md` §6 v1.17 item 5); claude-code-action stays not entered (Security blank); a job that opens it to any user (`allowed_non_write_users`, Day 27 evidence) reads outsider text, so it would also have to do without one of the other two properties. No entry is past its review date.
+
 ### Publisher tier (Day 9, 2026-11-27)
 
 | Action | `uses:` lines (SHA / tag) | GitHub-created | Verified creator badge | Advisory naming it | Read | Review by |
