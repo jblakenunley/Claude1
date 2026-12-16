@@ -4,6 +4,9 @@ Source: *A Practical Guide to AI Agents: Key agentic AI concepts, use cases and
 considerations to drive ROI*, Snowflake Inc., December 2025 (21 pp.). Distilled
 and paraphrased here as working doctrine; not a reproduction. Amended by the
 daily learning path — every amendment is dated and traced to a log entry.
+Cycle 1 amendments are folded into the sections below as "As amended" lines
+(2026-12-16). The dated Amendments list stays the record; where a fold line and
+an amendment differ, the amendment governs.
 
 ---
 
@@ -16,6 +19,9 @@ daily learning path — every amendment is dated and traced to a log entry.
 
 The class decides the governance model. A personal agent that later serves a
 team has changed class and must be re-reviewed.
+
+**As amended.** Output sets class too: output that reaches anyone but the
+owner makes the agent company-class for delivery (2026-11-18).
 
 ## 2. The agent loop
 
@@ -32,6 +38,13 @@ Every agent design should be traceable to six stages:
 
 A design with no stage 4 has no checkpoint. A design with no stage 6 does not
 improve; it only repeats.
+
+**As amended.** Stage 3 may be fixed in the prompt; the review records that it
+is (2026-11-19). Stage 4 needs a pause with the power to stop, triggered by
+novelty and class (2026-11-20). Stage 5 includes delivery, which fails loudly
+and writes a record (2026-11-24). Stage 6 exists only when a later run reads a
+scored outcome, scored on the output's own terms, with a minimum sample before
+it acts (2026-11-19, 2026-11-21).
 
 ## 3. The data agent
 
@@ -50,6 +63,12 @@ accuracy is the whole point. Three actions:
 Specialize. A data agent is scoped to a business function; sales and R&D get
 different agents over different data.
 
+**As amended.** Route to the structured form of a value and log what prose
+parsers miss (2026-11-22). Text-to-SQL only through a semantic layer and
+verified queries, with scope predicates injected by code (2026-11-27).
+Unstructured prep is a versioned derivation with locators on every chunk and
+claim (2026-11-28).
+
 ## 4. Three requirements for retrieval
 
 1. **Accuracy.** Wrong data makes the whole workflow worthless, however good
@@ -65,11 +84,27 @@ Primary architectural components: a retrieval tool for structured data
 columns), a retrieval tool for unstructured data (preparation maturity is the
 usual gap), both sitting on prepared, governed data.
 
+**As amended.** Accuracy needs a second, independent reference per value
+(2026-11-25; filed under §6, belongs here). Efficiency is measured against what
+the output consumes, not what is accessible (2026-11-26). Governance holds at
+every copy and every identity; the agent retrieves as its own user, and the
+access policy is written before enforcement (2026-11-23). Cost is a per-run
+usage record priced from a dated table (2026-12-09). Platforms are compared by
+pricing the system's own eval run and by shipped governance defaults
+(2026-12-15).
+
 ## 5. Multi-agent structure
 
 Agents need "managers" and "cross-functional teams" the way an org does: an
 orchestrating layer that routes work to specialists, each with its own data and
 tools. Design the org chart before the prompts.
+
+**As amended.** The source's "orchestrating layer" defaults to a router, not an
+orchestrator agent: routing with a written precedence rule where triggers
+overlap, fixed parallel lenses where the subtasks are known, orchestrator-worker
+only on a written trigger (2026-12-14). Model tier is set per step, frontier or
+checkable (2026-12-10). Scaling the org chart means shared-once vs per-client
+parts, and an anchor who can absorb each agent's decisions (2026-12-05).
 
 ## 6. Trust layer
 
@@ -91,6 +126,17 @@ Plus three practices:
 - **Ethics and bias.** Red-team, audit training and source data for diversity,
   and define an escalation path for when an action breaches policy.
 
+**As amended.** The source's guardrail column is model-side filtering. It is
+neither admission control nor an injection boundary. Guardrails for a data
+agent sit at source admission, enforced in schema or code (2026-11-29).
+Injection is bounded by removing write paths from any session that read
+outside text (2026-12-11). Evaluation grades against the system's own rules,
+deterministic first (2026-11-30). Observability watches outcomes from a
+separate job (2026-12-01). Handoff is a table of triggers and targets with
+closure counts (2026-12-02). Explainability is a rationale record with a
+warrant and a rebuttal (2026-12-03). The pipeline's CI is part of this layer
+(2026-12-07).
+
 ## 7. Accuracy tolerance is a design input
 
 The claims-agent case (Accenture on Snowflake) is the most useful idea in the
@@ -99,6 +145,10 @@ payouts for speed, decisions are internally appealable, regulation is lighter.
 Fiduciary advice tolerates none. **Set the accuracy bar per domain before
 choosing architecture**, and keep a human in the loop in proportion to the
 cost of a wrong answer.
+
+**As amended.** The bar is set per output class, not per system. Accuracy and
+authorization are rated separately, and the bar is written into config where a
+gate reads it (2026-12-04).
 
 ## 8. Review protocol — five principles plus rollout
 
@@ -125,6 +175,26 @@ Use this to assess any design. For each item: finding, evidence, risk, fix.
 5. Governance, compliance and human oversight in place, with a way to track
    changing regulation?
 
+**Amended checks (2026-12-16).** Run with the questions above. A check stated
+in doctrine but not enforced in code or config is scored absent.
+1. Scalability: shared vs per-client split; client key on queue rows and
+   contracts; decision backlog by age; one writer per path (2026-12-05).
+2. Flexibility: model layer pins full IDs; eval set re-runs on any model
+   change; vendor-held state has an export; retirement dates tracked
+   (2026-12-06). Tier set per step (2026-12-10).
+3. Data accessibility: each printed block has the source's own time, a class
+   and a max age; expired blocks print as absent (2026-12-12).
+4. Trust: admission guardrails, eval set, outside-the-pipeline signals,
+   handoff table, rationale record, injection boundary (§6 as amended).
+5. Security and compliance: read-only token for jobs that parse outside input;
+   SHA-pinned actions; leak check on committed files; unreadable settings
+   logged as unverified (2026-12-07). Retrieval identity and defaults
+   (2026-11-23, 2026-12-15).
+Rollout 1 adds the host marketplace's security rules as design inputs; rollout
+5 adds a named watch on them (2026-12-08). Every negative finding states its
+route and a review date. Every figure carries measured, estimate or recall
+(2026-12-13).
+
 ## 9. What the source does not cover
 
 The guide is an introductory vendor ebook. It is silent or thin on the
@@ -138,6 +208,11 @@ never from the guide:
   per-class time-to-live model in the 1+Claude freshness workstream)
 - Failure classes specific to LLM output (see register doctrine)
 - Concrete orchestration patterns and their failure modes
+
+**As amended (2026-12-16).** Cycle 1 covered every item: cost 2026-12-09, tier
+routing 2026-12-10, injection 2026-12-11, evaluation method 2026-11-30,
+freshness 2026-12-12, failure classes 2026-12-13, orchestration 2026-12-14.
+Covered means a first answer, not a settled one; cycle 2 re-runs each item.
 
 ## 10. Vendor claims — do not use as load-bearing
 
@@ -182,3 +257,4 @@ Each amendment: date, section, change, log entry that drove it.
 - **2026-12-13, §9 (LLM failure classes, now covered).** An agent's own log is subject to the register doctrine's failure classes, as its data findings are. A negative is a statement about a route ("no push seen on X"), never about the world ("no consumer"), and the heading carries the same scope as the body. Each negative records a review date and the record that would overturn it. Each figure is tagged measured, estimate or recall, and the tag goes with every later quote; an estimate cannot be the sole ground of an amendment or a Risk line. A later entry that relies on an earlier finding re-derives it from records on the day of use, and does not quote it. (Log: Cycle 1, Day 26.)
 - **2026-12-14, §5 (orchestration patterns, now covered).** Name the pattern each agent and skill runs, and use the simplest one that passes the eval set. Routing comes first. It needs a written precedence rule wherever two lanes' triggers overlap. Without one, the router guesses and leaves no trace. Fixed parallel lenses (the panel) are parallelization, and the aggregator's added option is part of the design. Use orchestrator-worker only when the subtasks cannot be known ahead of time and the work is parallel. Do not use it where workers must share one context or depend on each other's output, and require a written trigger before it runs, because it costs about 15× a chat (Anthropic, reported). An evaluator with written criteria re-checks only the items it flagged, under a fixed round cap, and then hands off to the owner. A single pass with no re-check leaves its own fixes unverified. (Log: Cycle 1, Day 27.)
 - **2026-12-15, §4.** A platform comparison is made on the system's own work, not on list prices. Price one run of the system's eval set on each platform from that vendor's dated rate card, convert per-action, per-row and per-token units into cost per completed run, and record the rate card's date and its change-notice terms. Compare governance by shipped defaults, not by capability: the identity a request runs as (including inherited secondary roles), what happens when a tool privilege is missing, who writes the tenant-isolation policy, and where the audit record lives. A spend cap counts only if it stops a request when the request is made. Budget alerts that arrive hours later are monitoring, and a watch outside the platform backs them. A figure taken from a vendor announcement is tagged as recall until it has been read on the current pricing page. (Log: Cycle 1, Day 28.)
+- **2026-12-16, §1–9 (fold).** Cycle 1's 28 amendments are folded into their sections as "As amended" lines, and the amendment governs where the two differ. Three conflicts are settled. (a) The 2026-11-25 accuracy amendment was filed under §6 but governs §4.1. (b) In §5, the source's "orchestrating layer" means a router by default, per 2026-12-14. (c) The §6 guardrail column is model-side filtering and counts as neither admission control (2026-11-29) nor an injection boundary (2026-12-11). §8 gains a list of amended checks for the Day 30 review, with a rule that a check not enforced in code or config is scored absent. §9 is marked covered for cycle 1, not settled. (Log: Cycle 1, Day 29.)

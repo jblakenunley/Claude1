@@ -301,3 +301,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Price one ERM eval run on each platform from dated rate cards. Set secondary roles to NONE and tool privileges to `reject`. Alert on spend outside the platform.
 **Doctrine change:** §4. See Amendments.
 **Sources:** [Snowflake AI pricing](https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing); [Cortex Agents access control](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-setup); [Multi-tenancy](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-multi-tenancy); [Resource budgets](https://docs.snowflake.com/user-guide/snowflake-cortex/cortex-agents-resource-budgets); [Agent usage history](https://docs.snowflake.com/en/sql-reference/account-usage/cortex_agent_usage_history); [Flex Credits rate card 12.2.26](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf); [Flexible pricing release](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/); [Trust Layer](https://developer.salesforce.com/docs/ai/agentforce/guide/trust.html)
+
+## 2026-12-16 — Cycle 1, Day 29: Doctrine revision
+**System:** `snowflake/DOCTRINE.md` (28 cycle-1 amendments), this log, and Actions run history for `morning-brief-data.yml` (read 12-16).
+**Finding:** The amendments sat in an appendix. Sections 1–9 still read as the source wrote them, and three of them conflicted with later amendments.
+1. **Misfiled.** The Day 8 accuracy amendment is tagged §6 but governs §4.1.
+2. **§5 vs Day 27.** The body calls for "an orchestrating layer". The amendment and `CLAUDE.md` ("There is no coordinator agent") make routing the default.
+3. **§6 guardrails.** The body places policy in the model. Days 12 and 24 place it at admission and at write paths.
+4. **§9.** All seven gaps now have a first answer. None has had a second pass.
+5. **Day 22 item 4, re-derived per Day 26.** The route is Actions push events on `mb-trigger-*`. The last two before 12-11 were 11-16 and 11-17 (12:34 UTC). Two came on 12-11 (01:58 and 02:01 UTC). None came between then and the scheduled run at 12-16 05:06 UTC. Desktop tasks are not visible from this route. Review on Day 30. One push event in the window would overturn it.
+**Risk:** A reviewer who reads only the sections applies the source's framing, which was superseded on the points that matter most here.
+**Fix:** Done: each section gets a dated "As amended" line, and the amendment governs where the two differ. §8 gets a list of amended checks for Day 30. Not done: re-verifying the cycle's external figures; they keep their original dates and cycle 2 re-reads them.
+**Doctrine change:** §1–9 fold, with three conflicts settled. See Amendments, 2026-12-16.
+**Sources:** none external. Actions run history, `morning-brief-data.yml`.
