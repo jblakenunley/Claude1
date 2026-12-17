@@ -314,3 +314,18 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Done: each section gets a dated "As amended" line, and the amendment governs where the two differ. §8 gets a list of amended checks for Day 30. Not done: re-verifying the cycle's external figures; they keep their original dates and cycle 2 re-reads them.
 **Doctrine change:** §1–9 fold, with three conflicts settled. See Amendments, 2026-12-16.
 **Sources:** none external. Actions run history, `morning-brief-data.yml`.
+
+## 2026-12-17 — Cycle 1, Day 30: Full review
+**System:** Chablis: agent file, `feed.py`, ledger schema, both workflows and 27 scheduled runs of each (read 12-17), against §8 as amended.
+**Finding:** Three pass, four absent, one new gap.
+1. **Pass.** Rows carry `retrieved_at`, freshness class and `_valid_until`; Actions are SHA-pinned; sources carry access class and license.
+2. **Absent: read-only token.** Each workflow parses outside input and commits in one job with `contents: write`; the pushing checkout keeps its credentials while `feed.py` and `scout.py` run. Breaks the 2026-12-07 amendment and Chablis C1.
+3. **Absent: model pin.** `model: sonnet` is an alias. No eval set found (route: grep of `chablis/`; review cycle 2).
+4. **Absent: leak check.** Rubric v1.13 describes a gitleaks gate; no workflow runs one.
+5. **Absent: client key.** Fine while Chablis stays personal-class (Day 1 drift case).
+6. **New: the schedule is not the run time** (measured). The feed's cron is 10:41 UTC, unchanged since 11-18. Starts ranged 00:01–23:41 UTC; none within 6 h. No run on 12-01, 12-07 or 12-09 UTC; two on 12-08 and 12-16. Scout matches. A folder's date does not say when it was fetched. GitHub documents delays and dropped jobs under load.
+7. **Day 22 item 4 re-checked.** No `mb-trigger-*` push since 12-11 02:01 UTC. It holds; review in cycle 2.
+**Risk:** A write token sits beside outside-data parsers; the lesson can load a stale or missing feed as "last night's".
+**Fix:** Split fetch (read) and commit (write) jobs. Have the lesson read `retrieved_at` from the manifest and log "no feed" past 30 h. Pin the full model ID. Workflow edits: handoff queue, Blake decides.
+**Doctrine change:** §8, data accessibility now checks run time against schedule. See Amendments.
+**Sources:** [GitHub Docs — Troubleshooting workflows](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows); Actions run history for `chablis-feed.yml`, `chablis-scout.yml`, `morning-brief-data.yml`.
