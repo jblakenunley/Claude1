@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -526,6 +526,14 @@ externally ([2025-10-31](https://ai.meta.com/blog/practical-ai-agent-security/);
 that reads outsider text also writes no cache that a privileged job restores
 ([Cline, February 2026](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions)). (6) The scout stays
 structured: no description, README or issue text unless a lesson needs it, and then in its own field, read as data.*
+
+*Note 2026-12-17 (Day 29, LEARNING_LOG). **Rubric v1.18: hygiene checks the code and the facts, not only the dates.**
+(1) Each hygiene pass matches every third-party import and `uses:` line to a registry row; a tool in use with no row is the first
+finding (jinja2 and playwright had none). (2) A row's review date does not extend a fact past its §4 class: prices and plan limits are
+`signal` class and are marked STALE on day 7 until re-read. Security that rests on a Scorecard record lapses when the record passes
+90 days, even if the row's date is later. (3) Security is computed from the newest record in any scout file, not from the latest scout
+alone (databento was scored from a superseded record). (4) Run `python3 chablis/hygiene.py --scout DIR` before and after a hygiene
+pass and after any lesson that scores Security; it checks (1), the review dates and (3), not prices.*
 
 ## 7. Run contract — state back before any run of size
 

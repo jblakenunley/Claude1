@@ -162,6 +162,14 @@
       "category": "sbom"
     },
     {
+      "repo": "pallets/jinja",
+      "category": "morning-brief"
+    },
+    {
+      "repo": "microsoft/playwright-python",
+      "category": "morning-brief"
+    },
+    {
       "repo": "jadchaar/sec-cik-mapper",
       "category": "identifiers"
     },

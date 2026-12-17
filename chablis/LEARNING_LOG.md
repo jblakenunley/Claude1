@@ -433,3 +433,20 @@ Template:
 **Registry:** no tool scored; no entry past review date.
 **Doctrine change:** §6 v1.17: outside text is data; closed write list; Rule of Two for agent tools.
 **Cost:** tokens not reported; fetch subagents 105k.
+
+## Day 29 — Registry hygiene (2026-12-17, cycle 1)
+**Exercise:** Checked review dates and class TTLs; recomputed Security from all 27 scout files; matched imports and `uses:` lines to rows. Scout 2026-12-16 was current (19 of 42 repos with errors).
+**Findings:**
+- No row was past its review date; the stale facts sat inside current rows.
+- jinja2 and playwright, both imported by the Morning Brief, had no row and no pin.
+- jinja2: last default-branch commit 2025-06-14, release 2025-03-05 ([PyPI](https://pypi.org/project/Jinja2/)): Upkeep 0 by the bands.
+- playwright: Upkeep 3, Fit 2 (bundled Node.js, licenses not read in full).
+- databento Security was wrong (1, should be 2): scored from a superseded record.
+- renovate 2 to 3 on a newer record, 0.25 above the cut.
+- Seven blank Security cells had records; syft now clears the entry rule (not adopted).
+- Vendor prices passed 7 days; re-read refused. Marked STALE.
+- Routes: the fetch tool refused all 11 pages tried; the shell proxy refuses the Scorecard and deps.dev APIs. Upkeep not re-run by clone (session scope).
+**Feed load:** feed 2026-12-16: 8,099 rows read, 2 new (FRED), ledger 19,890, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). Saved `ledger-2026-12-17.db.gz`, hash verified.
+**Registry:** 2 rows added, 9 Security cells set, sec-cik-mapper to Rejected; watchlist +2.
+**Doctrine change:** §6 v1.18; new `chablis/hygiene.py`. Queue #41.
+**Cost:** tokens not reported; fetch subagents 20k.
