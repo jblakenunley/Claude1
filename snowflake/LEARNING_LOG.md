@@ -329,3 +329,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Split fetch (read) and commit (write) jobs. Have the lesson read `retrieved_at` from the manifest and log "no feed" past 30 h. Pin the full model ID. Workflow edits: handoff queue, Blake decides.
 **Doctrine change:** §8, data accessibility now checks run time against schedule. See Amendments.
 **Sources:** [GitHub Docs — Troubleshooting workflows](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows); Actions run history for `chablis-feed.yml`, `chablis-scout.yml`, `morning-brief-data.yml`.
+
+## 2026-12-18 — Cycle 2, Day 1: Personal vs company agents
+**System:** all five against §1 as amended; Chablis read from `chablis-feed.yml`, `feed.py` source metadata, the `chablis-feed` branch tree and repo visibility (read 12-18). opc, ERM and Dragonwing are not in this repo; no record here shows their class changed since cycle 1.
+**Finding:** The cycle-1 drift case has reached delivery (measured).
+1. The repo is public (API, 12-18). The feed workflow commits the public lane to the `chablis-feed` branch: 27 date folders, 2026-11-19 to 12-17, each with a `SRC-FRED-GOV` file. Anyone can read them, so under §1 as amended the feed is company-class for delivery.
+2. The branch README calls the lane "Public domain". `feed.py` labels the FRED source "FRED terms apply". Queue #31 (open since 12-05) records that FRED's service terms bear on this source. The label and the README disagree on the same rows.
+3. Blake's 2026-11-18 decision scopes the feed to him and his agents, "not redistributed". `CLAUDE.md`: pulled data goes to Drive, "never here".
+4. Cycle-1 fix, re-checked: sources carry a free-text `license`, not a machine-readable permitted use, and nothing blocks an untagged or restricted source from a public write.
+5. FRED's terms page was not read this run. The fetch was refused because no one was there to approve it (route: web-fetch agent).
+**Risk:** Rows whose host terms are unsettled are being published nightly, under a README that says no restriction applies.
+**Fix:** Blake decides through #31. Smallest change: the commit step writes only sources whose license line says public domain, and the README stops saying "Public domain" for the whole lane. Moving feed output to private storage is the alternative. Workflow edits go through the queue.
+**Doctrine change:** §1. Class is read from where output is stored, not from who it is meant for. See Amendments, 2026-12-18.
+**Sources:** none external. Repo metadata, `chablis-feed` branch tree.
