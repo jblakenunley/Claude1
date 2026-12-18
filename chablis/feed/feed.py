@@ -219,7 +219,9 @@ def src_cftc(cfg, since):
         q["$where"] += " AND cftc_contract_market_code in (" + ",".join(f"'{c}'" for c in cfg["market_codes"]) + ")"
     url = "https://publicreporting.cftc.gov/resource/6dca-aqww.json?" + urllib.parse.urlencode(q)
     m = meta("SRC-CFTC-COT", "CFTC Commitments of Traders, legacy futures-only", "PUBLIC", "reference", "US Government work, public domain",
-             "Weekly positions by trader class as of Tuesday. Silent on: options, intra-week changes, OTC swaps, individual traders.")
+             "Positions by trader class as of each report date: Tuesdays to 2026-12-08, Mondays and Wednesdays from 2026-12-14 "
+             "(CFTC release 9336-26; spacing is no longer weekly). Silent on: options, OTC swaps, individual traders, "
+             "any day the dataset does not list.")
     body, err = fetch(url)
     return m, [url], (parse_cftc(json.loads(body), url, now()) if body else []), err
 

@@ -1,7 +1,7 @@
 {
-  "next_day": 30,
-  "cycle": 1,
-  "last_run": "2026-12-17",
+  "next_day": 1,
+  "cycle": 2,
+  "last_run": "2026-12-18",
   "scout_branch": "chablis-scout",
   "private_data": {
     "drive_folder": "Chablis Data (private)",

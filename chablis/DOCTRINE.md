@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -535,6 +535,35 @@ finding (jinja2 and playwright had none). (2) A row's review date does not exten
 alone (databento was scored from a superseded record). (4) Run `python3 chablis/hygiene.py --scout DIR` before and after a hygiene
 pass and after any lesson that scores Security; it checks (1), the review dates and (3), not prices.*
 
+*Note 2026-12-18 (Day 30, LEARNING_LOG). **Rubric v2.0: gates, floor, evidence.** This restates how a tool is chosen after 18
+amendments. Where it differs from a v1.x note, this one governs; the v1.x notes stay as the record of why. (1) **What decided
+picks in cycle 1.** Of 45 registry rows, 13 have all four scores and 15 have exactly one blank (9 of them Security). As the rows
+record it, every tool turned away was turned away by a stop (python-stdnum: LGPL at V; sec-cik-mapper: archived; claude-code-action:
+default install path) or by Upkeep 0 (fredapi, tiingo, cymbology), or was held by a blank; no Adoption or Security band alone changed
+a pick. So the order is **gates, then the Upkeep floor, then evidence.** (2) **Gates** are read from the artifact and tested at the
+registered posture, never scored: archived; an unpatched critical advisory on the resolved set, with a positive control (v1.13 item 6,
+v1.14); a license stop (Day 6); the write-permission job test (v1.2) and the Rule of Two for agent tools (v1.17); a library that
+invents the identity it sends (v1.10); a recon tool's default run (v1.11); a scanner's defaults (v1.13). (3) **Floor.** Upkeep 0
+means not used for the feed (§10, Day 17 item 5), and the row names the cause. *Silent*: min(L, R) is 0 before the deduction (jinja2,
+dedupe, recordlinkage, fredapi, tiingo, cymbology, sec-cik-mapper). *Thin*: min(L, R) is 1 or more and the one-author deduction made it 0
+(python-stdnum, actionlint, gitleaks). Either may stay where already in use, or run at posture U, only with a pin, an advisory re-check
+at each review and a named fallback. This closes the v1.10 item 3 and Day 29 questions. It is a choice, not a measurement: none of the
+10 Upkeep-0 rows has outcome data. The one data point is jinja2, a silent library whose last release (3.1.6, 2025-03-05) carries
+none of the three advisories that 3.1.4 does (Day 29, PyPI JSON). Measure at each review: any new advisory on a silent or thin tool, and days to fix.
+(4) **Evidence.** Adoption, Security (S6) and Fit rank the tools that passed (2) and (3); no composite (v1.1 item 5). The entry rule is
+unchanged (v1.1 item 5 with B3): all four scored, Adoption `n/a` only for a tool with no package, no stop, advisories checked.
+(5) **A blank has two causes: not yet read, and no route.** Security has no route for 17 of 44 scouted repos (no Scorecard record in
+scout 2026-12-17), and one more record is 1,586 days old. Adoption has none from a lesson while deps.dev is refused (19 rows blank;
+queue #14, #20). The Scorecard CLI scores any public repository: `scorecard --repo=github.com/OWNER/REPO`, with a token in
+`GITHUB_AUTH_TOKEN`, `GITHUB_TOKEN`, `GH_AUTH_TOKEN` or `GH_TOKEN`; its weekly scan omits CI-Tests, Contributors and
+Dependency-Update-Tool ([README](https://github.com/ossf/scorecard), read as code-search fragments 2026-12-18; the page fetch was
+refused). A CLI run for a repo with no record is labelled `self-run`, dated, and read for S6 like any record (queue #24, widened Day 30).
+(6) **Left as they are, with the test named.** The 50% bus line: the largest scorer error this cycle was a bot counted as a person
+(claude-code-action, factor 1 to 4, Day 27), not the cliff; read the top three authors behind every deduction. The v1.15 successor
+thresholds: no candidate passed either test (actionlint's three candidates, 355, 153 and 4 workflow files against 20,960, Day 26);
+recount at each review. (7) **Cycle 2** re-scores every row under this note; the first pass reads Security from every scout file
+(`hygiene.py`) and writes each blank as `not read` or `no route`.*
+
 ## 7. Run contract — state back before any run of size
 
 - **OBJECTIVE** — what data, for which project
@@ -754,6 +783,18 @@ pins ccxt 4.5.97 and yfinance 1.8.0. ccxt 4.5.96 and yfinance 1.8.0 cannot share
 `cffi>=2.1.1`), and `feed.py run --lane private` runs every enabled source in one process, so with a venv each (Day 18, Day 19) one
 run would have found only one of the two installed. Remove `orjson` after install (§6 v1.14). Unpinned `pip install ccxt yfinance`
 resolved to 4.5.97 today, which promises nothing about tomorrow. Tested on Linux by import and `feed.py selftest`; no live call.
+
+*Note 2026-12-18 (Day 30, LEARNING_LOG).* **A source's grain can change under the adapter: CFTC COT is now semiweekly.** CFTC release
+9336-26 (2026-12-14) says the agency "will begin publishing the Commitments of Traders Report twice a week starting Dec. 16"; positions
+are as of Monday and Wednesday ("data from Monday will publish Wednesday, and data from Wednesday will publish Friday"), released at
+3:30 p.m. ET. Release 9316-26 (2026-10-27) announced the plan ([9336-26](https://www.cftc.gov/PressRoom/PressReleases/9336-26),
+[9316-26](https://www.cftc.gov/PressRoom/PressReleases/9316-26); read by a fetch agent, quotes short; the first fetches of cftc.gov's
+report index pages were refused, and the shell cannot reach the host). Neither release names the legacy futures-only dataset. The ledger
+shows it followed: the feed of 2026-12-17 added 1,885 rows dated Monday 2026-12-14, after Tuesdays up to 2026-12-08. The ledger key
+(series, date, as_of) is unaffected and `parse_cftc` reads `report_date_as_yyyy_mm_dd` without testing the weekday, so no row was lost
+or overwritten. What was wrong is the manifest scope line ("as of Tuesday"); `feed.py` now states the change. A consumer must not assume
+a 7-day step: the series has one 6-day step (2026-12-08 to 12-14), then alternating 2 and 5 days. Rule for the Day 15 feed-health read:
+compare each source's stated cadence with the weekdays of its newest rows, not only with `status` and row counts.
 
 **Learning from GitHub.** Before writing an adapter, check whether a maintained
 library already does it (edgartools, fredapi, ccxt, OpenBB providers), score it,

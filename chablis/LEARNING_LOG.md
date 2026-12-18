@@ -450,3 +450,17 @@ Template:
 **Registry:** 2 rows added, 9 Security cells set, sec-cik-mapper to Rejected; watchlist +2.
 **Doctrine change:** §6 v1.18; new `chablis/hygiene.py`. Queue #41.
 **Cost:** tokens not reported; fetch subagents 20k.
+
+## Day 30 — Cycle close (2026-12-18, cycle 1)
+**Exercise:** Read the 18 rubric notes against the 45 registry rows and what each decided; recomputed Security from all 28 scout files. Scout 2026-12-17 was current (20 of 44 repos with errors, all Scorecard).
+**Findings:**
+- 13 of 45 rows have all four scores; 15 have one blank, 9 of them Security. The scout holds no Scorecard record for 17 of 44 repos.
+- As the rows record it, picks were decided by stops (python-stdnum, sec-cik-mapper, claude-code-action) or Upkeep 0 (fredapi, tiingo, cymbology), or held by a blank. No Adoption or Security band alone changed one.
+- 10 rows are Upkeep 0: 7 silent, 3 thin (live, one author).
+- Scorecard's CLI scores any public repo with a token; its weekly scan omits three checks ([README](https://github.com/ossf/scorecard), code-search fragments; the page fetch was refused).
+- CFTC went semiweekly on 2026-12-16, as of Monday and Wednesday ([9336-26](https://www.cftc.gov/PressRoom/PressReleases/9336-26), by fetch agent; index pages refused). The ledger's newest COT week is Monday 2026-12-14. The adapter was unaffected; its scope line said Tuesday, now fixed, selftest ok.
+- jinja2 Security 2, from a record `hygiene.py` found.
+**Feed load:** feed 2026-12-17: 9,983 rows read, 1,908 new (CFTC 1,885, Treasury 14, FRED 9), ledger 21,798, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` cannot write content (queue #15); saved `ledger-2026-12-18.db.gz`, hash verified.
+**Registry:** "Picks by job" (10) and "Upkeep 0 causes" added; jinja2 Security.
+**Doctrine change:** §6 v2.0 (gates, floor, evidence; a blank is `not read` or `no route`); §10 note on CFTC's new grain. Queue #24 widened.
+**Cost:** tokens not reported; fetch subagents 36k.
