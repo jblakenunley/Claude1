@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -563,6 +563,25 @@ refused). A CLI run for a repo with no record is labelled `self-run`, dated, and
 thresholds: no candidate passed either test (actionlint's three candidates, 355, 153 and 4 workflow files against 20,960, Day 26);
 recount at each review. (7) **Cycle 2** re-scores every row under this note; the first pass reads Security from every scout file
 (`hygiene.py`) and writes each blank as `not read` or `no route`.*
+
+*Note 2026-12-19 (Cycle 2 Day 1, LEARNING_LOG). **Rubric v2.1: a pin is tested against the named repository's branches; a pin freezes files, not the runtime.**
+(1) **Branch containment (adds to A1).** StepSecurity reports (2026-05-18) that all 53 tags of actions-cool/issues-helper were moved to imposter
+commits, one per tag; a figure caption says the commit "does not belong to any branch on the repository", and the page says "Only workflows pinned to a known-good full commit SHA are unaffected"
+([StepSecurity](https://stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials);
+quotes as the fetch agent copied them). A pin resolved from a tag after such a move is not known-good. So when a SHA is pinned or re-checked,
+`git branch -a --contains <sha>` on a blobless bare clone of the named repository (not a fork) must list at least one branch. Any branch counts,
+not the default: checkout's `11d5960` is on `releases/v4` only (a backport commit), and a main-only test would reject it. The test catches a
+dangling or fork commit; it does not catch a maintainer account that can push to a branch. Both live pins pass (2026-12-19). v1.15 item 6 stands.
+(2) **Not adopted.** A Hacker News piece of 2026-11-24 (contributed, promotes a webinar) says the May technique used forks and names a March 2026
+Trivy incident. StepSecurity's page never says "fork" and places the commits in the action's own repository; the Trivy claim has no second source
+here. Neither enters the rule. (3) **The pin does not freeze the runtime (corrects v1.2 item 4).** The 2026-12-18 feed run (success) carries the
+GitHub annotation "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24" naming both pinned
+SHAs. `action.yml` at those SHAs declares `node20`; at v7.0.1 (checkout) and v7.1.0 (setup-python) it declares `node24`. A2 still reads `runs.using`
+at the SHA and now also reads the job annotations: the runner decides what runs, so a pin's declared runtime is not what was tested. GitHub changelog
+titles "Node 20 is no longer available in GitHub Actions" (2026-09-23 and 09-24) appeared in search results only; the pages redirected to
+blog.github.com and that fetch was refused, so what the runner does after removal rests on the annotation alone. Day 8's "removed" did not stop this
+job. (4) **Update gap, measured.** The pins are three majors (checkout v4.4.0, newest v7.0.1) and two majors (setup-python v5.6.0, newest v7.1.0)
+behind, and `main` has no `.github/dependabot.yml`: A3's update route does not exist yet (queue #12, #25(b), #27).*
 
 ## 7. Run contract — state back before any run of size
 

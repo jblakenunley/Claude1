@@ -464,3 +464,18 @@ Template:
 **Registry:** "Picks by job" (10) and "Upkeep 0 causes" added; jinja2 Security.
 **Doctrine change:** §6 v2.0 (gates, floor, evidence; a blank is `not read` or `no route`); §10 note on CFTC's new grain. Queue #24 widened.
 **Cost:** tokens not reported; fetch subagents 36k.
+
+## Day 1 — Pinning (2026-12-19, cycle 2)
+**Exercise:** `scout.py pins` on `main`; each pin checked against the named repository by `git ls-remote` and a blobless clone; Upkeep and Security re-scored under v2.0. Scout 2026-12-18 was current (19 of 44 repos with errors).
+**Findings:**
+- 9 `uses:` lines, 3 tag-pinned (`morning-brief-data.yml`), unchanged since 2026-11-18. Actions lists 5 workflows; `chablis-keyed` and `chablis-probe` are still registered and not on `main`.
+- `v4` and `v4.4.0` still resolve to `11d5960`, `v5` and `v5.6.0` to `a26af69`. Newest: checkout v7.0.1, setup-python v7.1.0. No `dependabot.yml` on `main`.
+- `11d5960` is on `releases/v4` only (a backport commit); `a26af69` is on `main` and `releases/v5`.
+- Both pinned SHAs declare `node20`. The 2026-12-18 feed run succeeded with GitHub's annotation that both "are being forced to run on Node.js 24". The pin froze the files, not the runtime.
+- [StepSecurity](https://stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials) (2026-05-18): all 53 tags of actions-cool/issues-helper moved to imposter commits on no branch; SHA pins to known-good code unaffected. A Hacker News piece (2026-11-24, promotional) says "forks"; StepSecurity does not. Unverified, not used.
+- Advisories: checkout 2 hits, neither affects it; setup-python 0; control 3.
+- github.blog changelog pages redirected to blog.github.com and were refused; titles only.
+**Feed load:** feed 2026-12-18: 8,094 rows read, 25 new (Treasury 14, FRED 11), ledger 21,823, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). CFTC: none new; the 12-16 report publishes after this feed ran. `update_file` cannot write content (queue #15); saved `ledger-2026-12-19.db.gz`, hash verified.
+**Registry:** checkout (U1 S2) and setup-python (U3 S2) recomputed, no change; cycle 2 log added; review by 2027-03-19.
+**Doctrine change:** §6 v2.1: pin tested for branch containment; pin freezes files, not the runtime (corrects v1.2 item 4). Queue #12, #25 noted.
+**Cost:** tokens not reported; fetch subagents 47k.
