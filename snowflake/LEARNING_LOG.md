@@ -342,3 +342,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Blake decides through #31. Smallest change: the commit step writes only sources whose license line says public domain, and the README stops saying "Public domain" for the whole lane. Moving feed output to private storage is the alternative. Workflow edits go through the queue.
 **Doctrine change:** §1. Class is read from where output is stored, not from who it is meant for. See Amendments, 2026-12-18.
 **Sources:** none external. Repo metadata, `chablis-feed` branch tree.
+
+## 2026-12-19 — Cycle 2, Day 2: The six-stage loop
+**System:** morning-brief against §2 as amended. Read on 12-19: `fetch.py` (unchanged since 11-25), `TASK.md`, 41 `mb-data` data files and the Playbook `editions` collection.
+**Finding:** Stages 1, 3 and 5 are unchanged. Stage 4 still has no human pause. Stage 6 is still instrumentation only (measured).
+1. **No read-back.** No code reads `scores`. The cycle-1 fix was not built. `error_in` is still midpoint-based, against 11-21 (a), and the check uses depth only (b).
+2. **Sample.** 42 scores: 25 hit, 11 high, 6 low. They cover only 18 target days (11-13 to 12-16) because each issuance is scored, so n is 18.
+3. **Bias flips.** On dry days, 8 of 21 scores ran high and none low. On snow days, 6 of 21 ran low and 3 high. The pooled mean is +0.41 in. A single mean, as designed in cycle 1, would hedge snow days the wrong way.
+4. **The store has decayed.** `editions` holds 1 record from 11-18 to 12-18 against 39 data files. Repeat-avoidance, the one live feedback, reads 11-16, 11-17 and 12-10. Unarchived or unrun: not visible here.
+5. **Gaps.** The data files for 12-01 and 12-14 are missing; neighbouring calls go unscored.
+**Risk:** The feedback as designed acts on 18 outcomes with the wrong sign when it snows. The only live read-back is stale.
+**Fix:** Score each target day once, using its latest issuance. Split the results into dry and snow, and add no hedge until each split has 10 or more days. Flag a missing `editions` record. These code changes go through the queue, for Blake to decide.
+**Doctrine change:** §2, how stage-6 samples are counted and how a stale store is detected. See Amendments, 2026-12-19.
+**Sources:** none external. `mb-data` branch, `editions` collection.
