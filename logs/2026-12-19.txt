@@ -1,0 +1,4 @@
+run 2026-12-19T15:57:59Z cdot_key=set
+selftest: all parser checks passed
+wrote mb-data/data/2026-12-19.json and news-2026-12-19.json: 95/97 fetches ok; 227 stories; 0 validation issues
+valid
