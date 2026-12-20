@@ -479,3 +479,17 @@ Template:
 **Registry:** checkout (U1 S2) and setup-python (U3 S2) recomputed, no change; cycle 2 log added; review by 2027-03-19.
 **Doctrine change:** §6 v2.1: pin tested for branch containment; pin freezes files, not the runtime (corrects v1.2 item 4). Queue #12, #25 noted.
 **Cost:** tokens not reported; fetch subagents 47k.
+
+## Day 2 — Adoption vs attention (2026-12-20, cycle 2)
+**Exercise:** Stars against dependents for scrapy, duckdb, OpenBB, yfinance, fredapi; Upkeep and Security re-scored. Scout 2026-12-19 was current but carries no dependents (PR #19 unmerged), so dependents are the scout's deps.dev record of 2026-11-21, 29 d old, not re-pulled.
+**Findings:**
+- Live routes closed: WebFetch refused 16 URLs on `api.deps.dev`, `deps.dev` and `github.com` (PROVENANCE_REQUIRED, permission unanswered); the shell proxy refused deps.dev, pypistats, libraries.io, ecosyste.ms and BigQuery (CONNECT 403); search returned links only. Scoped to this run.
+- Stars rank / dependents rank: OpenBB 1 / 5 (76,562 / 2), scrapy 2 / 3 (65,943 / 552), duckdb 3 / 1 (44,135 / 2,583), yfinance 4 / 2 (26,201 / 894), fredapi 5 / 4 (1,691 / 39). Biggest gap: OpenBB.
+- That 2 counts PyPI `openbb` only. The repo also tags openbb-core, -cli, -mcp-server, -platform-api (`git ls-remote --tags`); PyPI lists `openbb-core` 2.0.1. Their dependents are unread: 2 is a floor.
+- Spearman 0.26 over the 18 repos with counts (cycle 1: 0.29, n=7); -0.30 over these five.
+- OpenBB Upkeep 2 to 3: the window rolled, absence factor 1 to 2. R3 lapses after 2026-12-28 without a release.
+- yfinance 1.9.0 was published 2026-12-17 (PyPI); the tested version is 1.8.0.
+**Feed load:** feed 2026-12-19: 9,729 rows read, 1,879 new (CFTC 1,865, Treasury 14), ledger 23,702, 0 revised. Failing: SRC-FRED-GOV (all 15 series HTTP 403; first failure, 230 rows on 12-18; cause not confirmed), SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` cannot write content (queue #15); saved `ledger-2026-12-20.db.gz`, hash verified.
+**Registry:** 5 rows re-scored; OpenBB Adoption `not read`; review by 2027-03-20.
+**Doctrine change:** §6 v2.2: a count belongs to one package name and one date.
+**Cost:** tokens not reported; fetch subagents 21k.
