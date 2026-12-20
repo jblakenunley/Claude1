@@ -355,3 +355,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Score each target day once, using its latest issuance. Split the results into dry and snow, and add no hedge until each split has 10 or more days. Flag a missing `editions` record. These code changes go through the queue, for Blake to decide.
 **Doctrine change:** §2, how stage-6 samples are counted and how a stale store is detected. See Amendments, 2026-12-19.
 **Sources:** none external. `mb-data` branch, `editions` collection.
+
+## 2026-12-20 — Cycle 2, Day 3: Coordination checkpoints
+**System:** Chablis against §2 as amended. Read 12-20: git history since 11-20, schema, feed workflow, both queues, `CONTRACTS.md`.
+**Finding:** The checkpoint designed in cycle 1 is untested for sources but bypassed for code (measured).
+1. **Sources.** No source was added since 11-18 (all seven ids date from `3cf80ec`), so the novelty gate has not had to fire. The `contract` column was not added: `schema.sql` is unchanged since 11-18.
+2. **Code.** 30 unattended Chablis lesson commits went straight to `main`. 7 changed `feed/feed.py`, the C2 producer that the nightly job runs with `contents: write`. 9 changed `watchlist.json`, which the scout reads. No human saw any first.
+3. **Queued after shipping.** Day 21 (12-09) renamed the SEC series, a change C2 readers see, and filed R1 the same day. The code was already live. `CONTRACTS.md` rule 2 says "No silent edits".
+4. **The channel does not close.** `QUEUE.md` has 39 open rows, 17 of them `choice`, the oldest from 11-18, and 1 row closed. R1 shows "Snowflake review: _open_" after 11 days. That review is this agent's job, and its lesson has no step for it.
+**Risk:** Any lesson can change what the write-token job runs that night, and the only record arrives after the change.
+**Fix:** Lesson commits stay log-only (log, progress, doctrine, queue). Code and config go to a PR for Blake; the scheduled job runs `main` only. Add a step to Snowflake's lesson: review any open `REVIEW_QUEUE` row first. Workflow and branch-rule edits: handoff queue, Blake decides.
+**Doctrine change:** §2. A change to code or config that a scheduled job runs counts as an act and needs the stage-4 pause. A queue row filed after the change ships is a record, not a checkpoint. See Amendments, 2026-12-20.
+**Sources:** none external. Repo history and queue files.
