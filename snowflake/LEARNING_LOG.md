@@ -367,3 +367,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Lesson commits stay log-only (log, progress, doctrine, queue). Code and config go to a PR for Blake; the scheduled job runs `main` only. Add a step to Snowflake's lesson: review any open `REVIEW_QUEUE` row first. Workflow and branch-rule edits: handoff queue, Blake decides.
 **Doctrine change:** §2. A change to code or config that a scheduled job runs counts as an act and needs the stage-4 pause. A queue row filed after the change ships is a record, not a checkpoint. See Amendments, 2026-12-20.
 **Sources:** none external. Repo history and queue files.
+
+## 2026-12-21 — Cycle 2, Day 4: Learning stage
+**System:** morning-brief, plus the Chablis feed. Backtested the cycle-1 signal on 43 `mb-data` files (11-06 to 12-20).
+**Finding:** The cycle-1 signal fails its backtest (measured).
+1. **It would have misfired.** Run day by day, it fires "NWS runs low" on 11-22 to 11-27, from three low records covering two target days. Neither next scored day ran over its band: 11-27 was under; 11-23 was under by depth, inside by SWE.
+2. **The SWE check is one-sided.** It excused 5 of 6 highs and tested no lows. Any 0.1 in gain excused a miss, even against a 2–4 in call. Scaling SWE at 10:1 to 14:1 (from Colorado–Wyoming site means of 72–103 kg/m³) leaves 3–4 high and 3 low over 19 target days: no direction.
+3. **It cannot meet the 12-19 sample rule.** No 14-day window held more than 9 scored target days.
+4. **A usable outcome goes unread.** RSS The TRADE returned HTTP 410 Gone on all 37 runs since 11-12. Day 14 logged the failure; it is still fetched. The feed's SEC source returned 403 in all 30 logs, and queue #3 has been open since 11-18. Recorded, never acted on.
+**Risk:** The snow signal would have changed the forecast wording on noise. Dead sources stay in the pool.
+**Fix:** Drop the snow hedge for now. Build the source signal first: at 3 consecutive failures, print the source, error and age in the log and flag it to Blake; he decides removal. For snow, compare liquid with liquid (`quantitativePrecipitation` against SWE gain) over the season. Code changes: Blake decides; none made or queued.
+**Doctrine change:** §2, backtest before use. See Amendments, 2026-12-21.
+**Sources:** [Judson & Doesken, new-snow density (abstract)](https://mountainscholar.org/items/d9d9c980-8e22-422b-a45c-f9f876cc5418); [NWS API gridpoints](https://weather-gov.github.io/api/gridpoints)
