@@ -493,3 +493,19 @@ Template:
 **Registry:** 5 rows re-scored; OpenBB Adoption `not read`; review by 2027-03-20.
 **Doctrine change:** §6 v2.2: a count belongs to one package name and one date.
 **Cost:** tokens not reported; fetch subagents 21k.
+
+=================
+## Day 3 — Upkeep (2026-12-21, cycle 2)
+**Exercise:** `upkeep.py` on scrapy, duckdb, OpenBB, yfinance and fredapi, then on all 44 watchlist repos at seven monthly dates (06-21 to 12-21). Scout 2026-12-20 was current (18 of 44 repos with errors).
+**Findings:**
+- The five read 2, 3, 3, 2, 0, unchanged. OpenBB's 3 lapses after 2026-12-28 without a release.
+- `--asof` had no upper bound: at 2026-06-30 it showed yfinance's latest release 170 days in the future. Fixed; synthetic-repo test passes.
+- One name under two addresses counted as two people. Merging them moves ossf/scorecard from 2 to 1.
+- One commit ("update github actions", 2026-12-20) moved jinja2 from 0 to blank. Guarded; it stays 0.
+- 47 of 264 monthly steps changed a score (21 repos); 9 crossed zero (7 repos). A three-read median did not help.
+- Dependabot's blank Upkeep reads 3, so all four are scored and it meets the entry rule. Queue #27 is still Blake's decision.
+- Route: anonymous treeless clones of public repositories. This session's stated GitHub scope is claude1 only; Day 29 treated such clones as out of scope, Days 1–2 did not (noted on queue #20).
+**Feed load:** feed 2026-12-20: 9,715 rows read, 0 new, ledger 23,702, 0 revised. Failing: SRC-FRED-GOV (15 of 15 series HTTP 403, second feed running), SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). Saved `ledger-2026-12-21.db.gz`, hash verified (`update_file` cannot write content, queue #15).
+**Registry:** 44 Upkeep reads; 4 scores changed, 7 blanks filled; review by 2027-03-21.
+**Doctrine change:** §6 v2.3: identity rule, 20-commit guard on "not scored", a floor call quotes two earlier reads.
+**Cost:** tokens not reported; no fetch subagents.

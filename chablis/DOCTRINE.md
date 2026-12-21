@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -584,6 +584,21 @@ job. (4) **Update gap, measured.** The pins are three majors (checkout v4.4.0, n
 behind, and `main` has no `.github/dependabot.yml`: A3's update route does not exist yet (queue #12, #25(b), #27).*
 
 *Note 2026-12-20 (Cycle 2 Day 2, LEARNING_LOG). **Rubric v2.2: a dependents count belongs to one package name and one date.** (1) Adoption is a count for a package name at a version, so a repository that publishes several packages has several counts. OpenBB-finance/OpenBB tags openbb-core, openbb-cli, openbb-mcp-server, openbb-platform-api and others (`git ls-remote --tags`, 2026-12-20; PyPI lists `openbb-core` 2.0.1), and the scout counted only `openbb`: 2 dependents against 76,562 stars. Where release tags carry package prefixes, the row names every package name the repository publishes. Adoption is applied only when all of them are counted; until then it is `not read`, and the counts that exist are evidence, a floor and never a 0. This is v1.1 item 1 (no route, no score) applied to a number that was measured: a low count is a finding about that name. (2) A recorded count is read with the date of its retrieval, not the lesson's date, and lapses to `not read` after 90 days. The only scout run that carried dependents is 2026-11-21 (PR #19's code); every Adoption cell rests on it and lapses after 2027-02-19 unless re-pulled (queue #14). (3) A rank comparison of stars against dependents is a description at small n: the five gave Spearman -0.30 and the 18 repositories with a count 0.26 on the same record (Day 7, cycle 1: 0.29 at n=7). Neither is a result about adoption.*
+
+*Note 2026-12-21 (Cycle 2 Day 3, LEARNING_LOG). **Rubric v2.3: Upkeep counts people, one late commit does not revive, a floor call shows its history.**
+(1) **Identity.** Authors are merged by email, then emails whose most-used name is the same name of two or more words are one person
+(`upkeep.py`; v1 merged by email only). Across 44 watchlist repos this changes one score (ossf/scorecard 2 to 1: one name under two
+addresses made 63.9% of 147 human commits) and shows two apparent 50%-line cases were not near it (meltano 50.6% to
+76.0%, frictionless-py 52.8% to 66.7%; v1.1 item 4). One-word names and handles are not merged, so concentration can still be undercounted,
+and two people with one full name would be merged. It surfaced from reading the top three authors behind each deduction (v2.0 item 6).
+(2) **L3 with R0 is "not scored" only with 20 or more human commits in 365 d; below that it is 0** (narrows v1.1 item 4). pallets/jinja:
+one commit on 2026-12-20, the first since 2025-06-14, would have moved it from 0 to blank.
+(3) **Back-dated reads now work.** `upkeep.py --asof` counted commits and tags dated after the date; it leaves them out now. It still reads
+today's history, so a later merge of an earlier-dated commit counts.
+(4) **The floor moves.** Monthly reads, 2026-06-21 to 12-21: 47 of 264 month-to-month steps changed a score, in 21 of 44 repos; 15 of the
+47 were the bus deduction alone and 12 liveness alone; 9 steps crossed zero, in 7 repos. A median of three reads did not reduce the zero
+crossings over the four steps where both could be compared (5 and 5), so no smoothing is added. Where Upkeep decides a pick (the v2.0
+floor), the row quotes the reads 30 and 60 days earlier. gitleaks today: 0, 0, and 1 at 60 days.*
 
 ## 7. Run contract — state back before any run of size
 

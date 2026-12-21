@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Chablis Upkeep scorer: Doctrine section 6, Upkeep bands v1. Stdlib plus git.
+"""Chablis Upkeep scorer: Doctrine section 6, Upkeep bands v1 (identity rule v2.3). Stdlib plus git.
 
   upkeep.py [--asof YYYY-MM-DD] OWNER/REPO [OWNER/REPO ...]
 
 Clones each repo bare and treeless (commits and tags only, a few MB) into a temp
 directory and scores Upkeep from git history alone. No API key, no API quota.
 
-Bands (all windows end at --asof; humans only, bots excluded, authors merged by email):
+Bands (all windows end at --asof; humans only, bots excluded). Authors are merged by email, then
+emails whose most-used name is the same name of two or more words are one person (a one-word name
+or handle is not merged). Commits and tags dated after --asof (UTC) are left out; a back-dated run
+reads today's history and tags, so a commit merged later but dated earlier still counts.
   L  liveness: days since last human commit on the default branch
        <=30 -> 3, <=90 -> 2, <=365 -> 1, else 0
   R  release:  latest full-version release tag and distinct release days in 365 d
        age<=90 and >=4 days -> 3; age<=180 and >=2 -> 2; age<=365 -> 1; else 0
   B  bus:      CHAOSS Contributor Absence Factor (fewest humans making >=50% of the
        last 365 d of commits). With >=20 human commits and AF = 1, deduct 1.
-  Upkeep = max(0, min(L, R) - deduction), except L=3 with R=0, which is null (not scored:
-  the repo is live but ships no release tag, so its release channel is unread).
+  Upkeep = max(0, min(L, R) - deduction), except L=3 with R=0 and >=20 human commits in 365 d,
+  which is null (not scored: the repo is live but ships no release tag, so its release channel is
+  unread). Below 20 commits it is 0: one late commit does not revive a silent repo.
   An archived repo is 0 (hard stop; read the
   flag from the scout, git cannot see it).
 """
@@ -36,6 +40,18 @@ def ident(email):
     return "gh:" + m.group(1) if m else e
 
 
+def persons(rows):
+    """Map each email identity to a person, by the identity rule in the module docstring."""
+    names = collections.defaultdict(collections.Counter)
+    for _, e, n in rows:
+        names[ident(e)][" ".join(n.casefold().split())] += 1
+    out = {}
+    for who, c in names.items():
+        name = c.most_common(1)[0][0]
+        out[who] = "name:" + name if " " in name else who
+    return out
+
+
 def bands(m):
     d = m["days_since_last_human_commit"]
     L = 3 if d is not None and d <= 30 else 2 if d is not None and d <= 90 else 1 if d is not None and d <= 365 else 0
@@ -44,34 +60,38 @@ def bands(m):
     w = m["w365"]
     deduct = 1 if w["commits_human"] >= 20 and w["absence_factor"] == 1 else 0
     # v1.1 (2026-11-25): live commits (L3) with no release tag in 365 d (R0) is "release channel unread", not 0.
-    up = None if (L == 3 and R == 0) else max(0, min(L, R) - deduct)
+    unread = L == 3 and R == 0 and w["commits_human"] >= 20  # v2.3: under 20 commits it is 0, not unread
+    up = None if unread else max(0, min(L, R) - deduct)
     return {"L": L, "R": R, "bus_deduction": deduct, "upkeep": up,
             "bus_scored": w["commits_human"] >= 20}
+
+
+def commits(g, asof, *a):
+    """(UTC commit date, email, name) on the default branch, newest first, none dated after asof."""
+    for l in git(g, "log", "HEAD", "--until=" + asof.isoformat() + "T23:59:59Z", *a, "--format=%cI\t%aE\t%aN").splitlines():
+        d, e, n = l.split("\t")
+        day = datetime.fromisoformat(d).astimezone(timezone.utc).date()
+        if day <= asof:
+            yield day, e, n
 
 
 def analyse(repo, g, asof):
     m = {"repo": repo, "asof": asof.isoformat()}
     cut365 = asof - timedelta(days=365)
-    rows = []
-    for l in git(g, "log", "HEAD", "--since=" + cut365.isoformat(), "--format=%cI\t%aE\t%aN").splitlines():
-        d, e, n = l.split("\t")
-        rows.append((datetime.fromisoformat(d).astimezone(timezone.utc).date(), e, n))
+    rows = list(commits(g, asof, "--since=" + cut365.isoformat() + "T00:00:00Z"))
     human = [r for r in rows if not (BOT.search(r[1]) or BOT.search(r[2]))]
-    lh = None
-    for l in git(g, "log", "HEAD", "-n", "2000", "--format=%cI\t%aE\t%aN").splitlines():
-        d, e, n = l.split("\t")
-        if not (BOT.search(e) or BOT.search(n)):
-            lh = d[:10]
-            break
+    lh = next((d.isoformat() for d, e, n in commits(g, asof, "-n", "2000")
+               if not (BOT.search(e) or BOT.search(n))), None)
     m["last_human_commit"] = lh
     m["days_since_last_human_commit"] = (asof - date.fromisoformat(lh)).days if lh else None
+    person = persons(human)
     for w in (90, 365):
         cut = asof - timedelta(days=w)
         sel = [r for r in human if r[0] >= cut]
-        c = collections.Counter(ident(r[1]) for r in sel)
+        c = collections.Counter(person[ident(r[1])] for r in sel)
         nm = collections.defaultdict(collections.Counter)
         for r in sel:
-            nm[ident(r[1])][r[2]] += 1
+            nm[person[ident(r[1])]][r[2]] += 1
         n, cum, af = len(sel), 0, 0
         for _, v in c.most_common():
             cum += v
@@ -86,7 +106,8 @@ def analyse(repo, g, asof):
                       "top3": [(nm[k].most_common(1)[0][0], v) for k, v in top]}
     rel = sorted(((date.fromisoformat(d), t) for d, t in
                   (l.split("\t") for l in git(g, "for-each-ref", "--format=%(creatordate:short)\t%(refname:short)",
-                                              "refs/tags").splitlines()) if REL.match(t)), reverse=True)
+                                              "refs/tags").splitlines()) if REL.match(t) and date.fromisoformat(d) <= asof),
+                 reverse=True)
     m["latest_release_tag"] = [rel[0][1], rel[0][0].isoformat()] if rel else None
     m["latest_release_age"] = (asof - rel[0][0]).days if rel else None
     m["release_days_365d"] = len({d for d, _ in rel if d >= cut365})
