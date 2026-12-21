@@ -1,0 +1,15 @@
+run 2026-12-21T19:57:25Z
+loaded 18 rows from 1 sources into /tmp/tmpuksi29_d/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 18 rows from 1 sources into /tmp/tmpuksi29_d/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (1 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (0 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (1 revised values kept as new rows, 0 held in quarantine)
+loaded 1 rows from 1 sources into /tmp/tmp09owsyjg/ledger.db (0 revised values kept as new rows, 1 held in quarantine)
+selftest ok (treasury 18, fred 2, cftc 5, sec 2; load idempotent; revisions kept)
+SRC-UST-CURVE: 266 rows
+SRC-FRED-GOV: 0 rows  ERROR DGS1MO: HTTP 403; DGS3MO: HTTP 403; DGS2: HTTP 403; DGS10: HTTP 403; DGS30: HTTP 403; T10Y2Y: HTTP 403; T10YIE: HTTP 403; DFF: HTTP 403; SOFR: HTTP 403; WALCL: HTTP 403; RRPONTSYD: HTTP 403; M2SL: HTTP 403; CPIAUCSL: HTTP 403; UNRATE: HTTP 403; PAYEMS: HTTP 403
+SRC-CFTC-COT: 9435 rows
+SRC-SEC-EDGAR: 0 rows  ERROR NVDA sub: HTTP 403; NVDA facts: HTTP 403
