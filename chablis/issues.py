@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chablis issue-health collector: Day 4 evidence. Stdlib plus the `gh` CLI.
 
-  issues.py [--asof YYYY-MM-DD] [--days 90] OWNER/REPO [OWNER/REPO ...]
+  issues.py [--asof YYYY-MM-DD] [--days 90] [--bots] OWNER/REPO [OWNER/REPO ...]
 
 Reads GitHub issue search only (`gh api -X GET search/issues`): counts, never
 repo-scoped endpoints, so it works for repos a session was not granted. Prints one
@@ -20,16 +20,31 @@ Per repo:
   cohort                issues created in the --days days BEFORE the window, so each has
                         had at least --days days to resolve: up to 500 newest of them.
                         no_comment_share, closed_share, closed_7d / closed_30d (share of
-                        the cohort closed within 7 / 30 days), median_days_closed (among
+                        the cohort closed within 7 / 30 days), completed_30d (the part of
+                        closed_30d whose state_reason is not "not_planned"; a closure as
+                        not planned is triage, not a resolution), median_days_closed (among
                         closed), not_planned_share (among closed). This is the measure
                         that does not move when a maintainer sweeps old issues.
 First-response time is not collected: it needs each issue's comments, which search
 does not return. `no_comment` is the nearest search-only proxy; it counts bot comments.
+
+--bots (Day 4, cycle 2) adds `cohort.bots`, the cohort bracketed by bot comments. The
+`commenter:app/NAME` qualifier counts issues a bot commented on (search only, so it works
+for repos the session was not granted). Per bot in BOTS: issues in the cohort it commented
+on. `commented_share` is the upper bound on human response (any comment, bots included);
+`commented_no_bot_share` the lower (a comment, and none from any listed bot that commented
+anywhere in the cohort), so an issue both a bot and a person answered is counted as
+unanswered there. The gap between them is the bot effect. A bot not in BOTS is not seen, and a slug search
+does not know is listed under `unknown_slugs` (so the bracket's lower bound did not use it).
 """
 import json, statistics, subprocess, sys, time
 from datetime import date, datetime, timedelta
 
 PAUSE = 2.2  # search allows ~30 requests a minute
+# GitHub App slugs tried by --bots. Search answers 0 for an app that exists and never commented, and 422 for a slug
+# that does not exist (sonarcloud, 2026-12-22): bot_bracket skips those and says so. Positive control: duckdb has 1,176
+# issues commented on by app/github-actions.
+BOTS = ["github-actions", "stale", "dependabot", "codecov", "pre-commit-ci", "copilot", "claude", "renovate", "allcontributors"]
 
 
 def search(q, per_page=1, page=1, sort="updated"):
@@ -55,7 +70,7 @@ def days(a, b):
     return (f(b) - f(a)).total_seconds() / 86400
 
 
-def cohort(base, start, end):
+def cohort(base, start, end, bots=False):
     """Up to 500 newest issues created in [start, end), with their outcomes."""
     q, items, total = f"{base} created:{start}..{end}", [], 0
     for page in range(1, 6):
@@ -68,15 +83,37 @@ def cohort(base, start, end):
     d = [days(i["created_at"], i["closed_at"]) for i in closed]
     n = len(items)
     share = lambda k, of: round(k / of, 2) if of else None
-    return {"created_total": total, "n": n, "sample_complete": n == total,
+    out = {"created_total": total, "n": n, "sample_complete": n == total,
             "no_comment_share": share(sum(i["comments"] == 0 for i in items), n),
             "closed_share": share(len(closed), n),
             "closed_7d": share(sum(x <= 7 for x in d), n), "closed_30d": share(sum(x <= 30 for x in d), n),
+            "completed_30d": share(sum(x <= 30 and i.get("state_reason") != "not_planned" for i, x in zip(closed, d)), n),
             "median_days_closed": round(statistics.median(d), 1) if d else None,
             "not_planned_share": share(sum(i.get("state_reason") == "not_planned" for i in closed), len(closed))}
+    if bots:
+        out["bots"] = bot_bracket(q, total)
+    return out
 
 
-def collect(repo, asof, window):
+def bot_bracket(q, total):
+    """Upper and lower bound on the share of cohort issues a person answered (see the docstring)."""
+    seen, unknown = {}, []
+    for b in BOTS:
+        try:
+            seen[b] = count(f"{q} commenter:app/{b}")
+        except RuntimeError as e:
+            if "cannot be searched" not in str(e):
+                raise
+            unknown.append(b)
+    active = [b for b, k in seen.items() if k]
+    commented = count(f"{q} comments:>0")
+    lower = count(f"{q} comments:>0 " + " ".join(f"-commenter:app/{b}" for b in active)) if active else commented
+    share = lambda k: round(k / total, 2) if total else None
+    return {"commented_by_bot": {b: seen[b] for b in active}, "unknown_slugs": unknown, "commented": commented, "commented_share": share(commented),
+            "commented_no_bot": lower, "commented_no_bot_share": share(lower), "total": total}
+
+
+def collect(repo, asof, window, bots=False):
     since = (asof - timedelta(days=window)).isoformat()
     base = f"repo:{repo} is:issue"
     m = {"repo": repo, "asof": asof.isoformat(), "window_days": window, "since": since}
@@ -99,25 +136,27 @@ def collect(repo, asof, window):
         "oldest_closed_in_sample": min(i["closed_at"] for i in items)[:10] if items else None,
     }
     m["cohort_range"] = [(asof - timedelta(days=2 * window)).isoformat(), since]
-    m["cohort"] = cohort(base, *m["cohort_range"])
+    m["cohort"] = cohort(base, *m["cohort_range"], bots=bots)
     return m
 
 
 def main(argv):
-    asof, window, repos = date.today(), 90, []
+    asof, window, repos, bots = date.today(), 90, [], False
     it = iter(argv)
     for a in it:
         if a == "--asof":
             asof = date.fromisoformat(next(it))
         elif a == "--days":
             window = int(next(it))
+        elif a == "--bots":
+            bots = True
         else:
             repos.append(a)
     if not repos:
         sys.exit(__doc__)
     for r in repos:
         try:
-            print(json.dumps(collect(r, asof, window)), flush=True)
+            print(json.dumps(collect(r, asof, window, bots)), flush=True)
         except Exception as e:  # one repo failing must not hide the rest
             print(json.dumps({"repo": r, "error": str(e)}), flush=True)
 

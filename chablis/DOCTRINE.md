@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note); v2.4, 2026-12-22 (Cycle 2 Day 4 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -599,6 +599,26 @@ today's history, so a later merge of an earlier-dated commit counts.
 47 were the bus deduction alone and 12 liveness alone; 9 steps crossed zero, in 7 repos. A median of three reads did not reduce the zero
 crossings over the four steps where both could be compared (5 and 5), so no smoothing is added. Where Upkeep decides a pick (the v2.0
 floor), the row quotes the reads 30 and 60 days earlier. gitleaks today: 0, 0, and 1 at 60 days.*
+
+*Note 2026-12-22 (Cycle 2 Day 4, LEARNING_LOG). **Rubric v2.4: issue health stays evidence; a closure is not a resolution; a floor call reads the tracker.**
+(1) **Still no scored line (Day 4 note stands).** Cohort read 2026-12-22 (issues created 2026-06-25 to 09-23) for 15 repos; 9 have fewer than 30 issues in it
+and 4 have none. Against the 2026-11-22 reads (the windows overlap by 60 of 90 days) no-comment share moved 0 to 6 points and raw 30-day closure 0 to 14
+(yfinance 68% to 82%, n 25 and 22). The three Upkeep 0 repos with 15 or more cohort issues are the three lowest on completion (item 3), so a line would restate
+Upkeep, as Scorecard's Maintained check would. (2) **Read completion, not closure.** `issues.py` now reports `completed_30d`: the share of the cohort closed
+within 30 days other than as "not planned". A closure as not planned is triage. yfinance 82% closed in 30 d is 23% completed (59% of its closures not
+planned); jinja 87% is 0% (13 of 13, three carry a label that names AI; counts and metadata only, no issue text used). Quote it with n. (3) **A floor call
+reads the tracker.** A row at Upkeep 0 (v2.0 item 3) quotes its cohort n and `completed_30d` when n is 15 or more (a choice, no outcome data), and
+otherwise says "no cohort": nobody filed, which is not health. Seen: jinja 0.00 (n 15), actionlint 0.11 (19), gitleaks 0.14 (21) against 0.23 to 0.66 for
+five repos at Upkeep 1 or more (n 22 to 500). Four Upkeep 0 repos (fredapi, recordlinkage, tiingo-python, cymbology) had no issue created in the window;
+dedupe 1 and python-stdnum 2 cannot be read. Three against five is a description, not a test of the floor. (4) **Bots.** `comments:0` counts bot comments.
+`issues.py --bots` brackets it: the upper bound is any comment, the lower is a comment with none from a bot seen in the cohort. One issue in 22 (yfinance,
+`github-actions`) had a bot comment; ten other repos with a cohort had none from the nine slugs tried; the widest gap was 5 points. The syntax is not in the
+GitHub page read (to 39,847 of 69,942 characters), which documents `commenter:USERNAME` and `-author:app/USERNAME`; it works by test (duckdb: 1,176 issues with a `github-actions` comment, 581 of
+them created in 2024 or 2025 and none in 2026; a slug that does not exist answers HTTP 422, so unknown slugs are listed and not negated). A bot outside the
+nine is not seen. (5) **Issue search takes the current name.** `repo:OpenBB-finance/OpenBB` returns 422 there while the scout's read of that name succeeds
+(137 open, 76,720 stars); `openbq-org/OpenBB` returns 76,772 stars a day later and a cohort. Take the full name from `search/repositories` before a run (Day 2 note
+item 2). (6) The scout's `open_issues` still includes pull requests: exact issues plus open PRs for 9 of 14 scouted repos (scrapy 177 = 98 + 79); the other
+five differ by 1 to 16 (duckdb, a day apart).*
 
 ## 7. Run contract — state back before any run of size
 

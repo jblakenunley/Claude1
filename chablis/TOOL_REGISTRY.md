@@ -61,6 +61,7 @@ Cycle 2 re-scores every row under `DOCTRINE.md` §6 v2.0 (item 7): gates, then t
 | 2026-12-21 | 3 | OpenBB-finance/OpenBB | not read / 3 / no route / not read | none; Upkeep re-read under v2.3 | 2027-03-21 (U) |
 | 2026-12-21 | 3 | ranaroussi/yfinance | 2 / 2 / 2 / 2 | none; Upkeep re-read under v2.3 | 2027-03-21 (U) |
 | 2026-12-21 | 3 | mortada/fredapi | 1 / 0 / 1 / 3 | none; Upkeep re-read under v2.3 | 2027-03-21 (U) |
+| 2026-12-22 | 4 | the 15 tools in the issue-health table below | unchanged | no score changed; issue-health evidence added (`DOCTRINE.md` §6 v2.4); OpenBB read under `openbq-org/OpenBB` | 2027-03-22 |
 
 Fit for both stays at its 2026-11-25 score (license field re-read in scout 2026-12-18, root license file not re-read). No blank cells on these two: Adoption is `n/a` by B3.
 
@@ -124,6 +125,34 @@ Scored 2026-12-21, review by 2027-03-21. `python3 chablis/upkeep.py --asof 2026-
 | microsoft/playwright-python | 3 | 3 | 3 / 3 / 0 | 44.2% of 129 | v1.66.1 (2026-12-17) | 2027-03-21 |
 | jadchaar/sec-cik-mapper | 0 | 0 | 0 / 0 / 0 | - | 2.1.0 (2022-01-09) | 2027-03-21 |
 | pmart123/cymbology | 0 | 0 | 0 / 0 / 0 | - | 0.2.3 (2017-09-20) | 2027-03-21 |
+
+### Issue health re-read, 15 tools (cycle 2 Day 4)
+
+Read 2026-12-22, re-read by 2027-03-22. `python3 chablis/issues.py --asof 2026-12-22 --bots OWNER/REPO` (issue search only; `is:issue`, so pull requests are not counted). Cohort = issues created 2026-06-25 to 2026-09-23, each with at least 90 days to resolve (duckdb: the newest 500 of 705). **Evidence only; no cell above changed and no scored line exists (`DOCTRINE.md` §6 v2.4).** "Completed 30 d" is the share of the cohort closed within 30 days other than as "not planned", read only where n is 15 or more. Bracket is the share of the cohort with a comment, from that count down to the count with none from a bot seen in the cohort (slugs tried: github-actions, stale, dependabot, codecov, pre-commit-ci, copilot, claude, renovate, allcontributors). Scout `open_issues` is the 2026-12-21 record, which counts pull requests.
+
+| Tool | Upkeep (v2.3) | Open / closed issues (open share) | Open PRs | Scout `open_issues` against issues + PRs | Cohort n | No comment | Closed 30 d | Completed 30 d | Not planned (of closed) | Bracket |
+|---|---|---|---|---|---|---|---|---|---|---|
+| actions/checkout | 1 | 554 / 585 (48.6%) | 156 | 712 / 710 | 28 | 57% | 54% | 54% | 0% | 0.39 to 0.39 |
+| actions/setup-python | 2 | 37 / 703 (5.0%) | 27 | 63 / 64 | 5 | 0% | 60% | n < 15 | 0% | 1.00 to 1.00 |
+| scrapy/scrapy | 2 | 98 / 3,230 (2.9%) | 79 | 177 / 177 | 32 | 34% | 53% | 38% | 24% | 0.66 to 0.66 |
+| duckdb/duckdb | 3 | 750 / 7,859 (8.7%) | 512 | 1,246 / 1,262 | 705 (500 read) | 44% | 67% | 66% | 0% | 0.54 to 0.54 |
+| OpenBB (`openbq-org/OpenBB`) | 3 | 59 / 2,287 (2.5%) | 78 | 137 / 137 | 26 | 35% | 38% | 31% | 11% | 0.65 to 0.65 |
+| ranaroussi/yfinance | 2 | 52 / 1,692 (3.0%) | 70 | 120 / 122 | 22 | 9% | 82% | 23% | 59% | 0.91 to 0.86 |
+| mortada/fredapi | 0 | 29 / 21 (58.0%) | 7 | 36 / 36 | 0 | no cohort | | | | |
+| pallets/jinja | 0 | 81 / 1,027 (7.3%) | 24 | 105 / 105 | 15 | 20% | 87% | 0% | 100% | 0.80 to 0.80 |
+| dedupeio/dedupe | 0 | 78 / 743 (9.5%) | 15 | 93 / 93 | 1 | 0% | 0% | n < 15 | | 1.00 to 1.00 |
+| J535D165/recordlinkage | 0 | 60 / 78 (43.5%) | 5 | 65 / 65 | 0 | no cohort | | | | |
+| hydrosquall/tiingo-python | 0 | 21 / 73 (22.3%) | 14 | not scouted | 0 | no cohort | | | | |
+| pmart123/cymbology | 0 | 1 / 1 (50.0%) | 2 | 3 / 3 | 0 | no cohort | | | | |
+| arthurdejong/python-stdnum | 0 | 91 / 158 (36.5%) | 50 | 141 / 141 | 2 | 50% | 50% | n < 15 | 0% | 0.50 to 0.50 |
+| rhysd/actionlint | 0 | 156 / 266 (37.0%) | 68 | 224 / 224 | 19 | 26% | 11% | 11% | 0% | 0.74 to 0.74 |
+| gitleaks/gitleaks | 0 | 304 / 721 (29.7%) | 304 | 604 / 608 | 21 | 29% | 14% | 14% | 25% | 0.71 to 0.71 |
+
+- **Floor evidence (v2.0 item 3).** Of the 10 Upkeep 0 rows, jinja (0%), actionlint (11%) and gitleaks (14%) have a cohort of 15 or more; the five Upkeep 1-or-more tools with n of 22 or more sit at 23% to 66%. Four have no cohort (nobody filed in the window), dedupe and python-stdnum have 1 and 2, and sec-cik-mapper (archived) was not run. A description at small n; the floor stands as a choice.
+- **jinja.** 13 of its 15 cohort issues were closed as not planned, 11 of them on the date they were filed (by date, not time) and the other 2 within 2 days; the last 2 are open. The row's "silent" label (1 human commit in 365 d) says nothing about triage, and closure here is not a fix.
+- **yfinance (private lane, in use at 1.8.0).** 82% of its cohort closed in 30 days, 23% as completed; 59% of its closures are not planned. Evidence for the row, not a change: Upkeep 2, Security 2 stand.
+- **Identity.** Issue search for `repo:OpenBB-finance/OpenBB` returned HTTP 422; the current full name from `search/repositories` is `openbq-org/OpenBB` (76,772 stars on 2026-12-22; the scout's read of the old name, 76,720 on 2026-12-21).
+- **Bots.** The only bot comment in any cohort was one `github-actions` comment in yfinance's. duckdb has 1,176 issues with a `github-actions` comment (581 created in 2024 or 2025, none created in 2026), so the qualifier sees a bot where one exists.
 
 ## In use
 

@@ -509,3 +509,17 @@ Template:
 **Registry:** 44 Upkeep reads; 4 scores changed, 7 blanks filled; review by 2027-03-21.
 **Doctrine change:** §6 v2.3: identity rule, 20-commit guard on "not scored", a floor call quotes two earlier reads.
 **Cost:** tokens not reported; no fetch subagents.
+
+## Day 4 — Issue health (2026-12-22, cycle 2)
+**Exercise:** `issues.py` on the seven cycle 1 tools and eight more Upkeep 0 rows (cohort: issues created 2026-06-25 to 09-23), now with `--bots` and `completed_30d`. Scout 2026-12-21 was current (19 of 44 repos with Scorecard errors).
+**Findings:**
+- Closure overstates response: yfinance closed 82% of its cohort in 30 d but completed 23% (59% of closures not planned); jinja 87% and 0% (13 of 13 not planned).
+- Against 2026-11-22 (windows overlap 60 of 90 d), no-comment share moved up to 6 points and raw closure up to 14 (yfinance 68 to 82, n 25 and 22). No scored line.
+- Upkeep 0 repos with 15+ cohort issues completed 0% (jinja), 11% (actionlint), 14% (gitleaks); five Upkeep 1+ tools 23 to 66%. Four Upkeep 0 repos had no issue filed.
+- Bots: 1 of 22 yfinance issues had a bot comment, none in ten others; widest gap 5 points. `commenter:app/NAME` is not on the [GitHub page](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests) (stored copy of 2026-10-27, read to 39,847 of 69,942 characters); it works by test (duckdb 1,176 issues; unknown slug HTTP 422).
+- `repo:OpenBB-finance/OpenBB` returns 422 in search; `openbq-org/OpenBB` works.
+- Scout `open_issues` equals issues plus PRs for 9 of 14 repos. The comments API is refused for out-of-scope repos: first-response time is still unread.
+**Feed load:** feed 2026-12-21: 9,701 rows read, 0 new, ledger 23,702, 0 revised. Failing: SRC-FRED-GOV (15 of 15 HTTP 403, third feed running; newest FRED row 2026-12-17; queue #31), SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` takes no content (queue #15); saved `ledger-2026-12-22.db.gz`, hash verified.
+**Registry:** issue evidence on 15 rows; no score changed; review by 2027-03-22.
+**Doctrine change:** §6 v2.4: completion, not closure; a floor call reads the tracker.
+**Cost:** tokens not reported; fetch subagent 26k.
