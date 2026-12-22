@@ -379,3 +379,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Drop the snow hedge for now. Build the source signal first: at 3 consecutive failures, print the source, error and age in the log and flag it to Blake; he decides removal. For snow, compare liquid with liquid (`quantitativePrecipitation` against SWE gain) over the season. Code changes: Blake decides; none made or queued.
 **Doctrine change:** §2, backtest before use. See Amendments, 2026-12-21.
 **Sources:** [Judson & Doesken, new-snow density (abstract)](https://mountainscholar.org/items/d9d9c980-8e22-422b-a45c-f9f876cc5418); [NWS API gridpoints](https://weather-gov.github.io/api/gridpoints)
+
+## 2026-12-22 — Cycle 2, Day 5: Data agent: retrieval routing
+**System:** morning-brief against §3 as amended. Read 12-22: `fetch.py`, `config.json`, 44 `mb-data` files (11-06 to 12-21).
+**Finding:** The cycle-1 parser risk did not occur. The gap is what a None means (measured).
+1. **Routing unchanged.** No source added or re-routed since cycle 1. The 11-22 fix was not built: snow calls still come from prose only (`snow_band`), and `forecastGridData` is never read.
+2. **The parser missed nothing.** 216 distinct summit periods. All 80 with an amount sentence parsed. The 12 snow periods with no band carry no amount at all: "slight chance"/"chance", PoP 20–30%, or blowing snow.
+3. **None is ambiguous, and dropped.** `record_calls` skips any day with no band. Dry, no-amount and unparsed all record nothing. Of 39 scorable days, 18 have a call and 21 are never scored. That drops 20 true negatives and hides false negatives.
+4. **The one unforecast gain is likely noise.** 12-09 shows a median gain of 1.0 in under "Sunny" and "Mostly clear". `max(0, …)` keeps upward depth jitter and drops settling. Ultrasonic depth degrades in wind and storms.
+5. RSS The TRADE: 42 of 44 runs failed; still fetched.
+**Risk:** The scorebook samples only days NWS named an amount. It cannot show a missed storm or tell a dry day from a failure.
+**Fix:** Record every day in the window as a call: band, `0 in` for a no-snow forecast, or `no_amount` with PoP. Score `0 in` days against a noise floor (≥1 in median and SWE gain). Code changes: Blake decides; none made or queued.
+**Doctrine change:** §3, a missing value is recorded with its reason. See Amendments, 2026-12-22.
+**Sources:** [Anderson & Wirt 2008, ultrasonic snow depth sensor performance (WSC abstract)](https://westernsnowconference.org/node/718); `mb-data` branch.
