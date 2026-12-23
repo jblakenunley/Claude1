@@ -14,6 +14,8 @@ from datetime import date
 from pathlib import Path
 
 # Security bands v1.1: the six weighted checks, -1 dropped, record at most 90 days old.
+# v2.5: S6 is applied only when 35 of the 45 weight was evaluable; below that the cell is "thin record".
+MIN_WEIGHT = 35
 WEIGHT = {"Dangerous-Workflow": 10, "Token-Permissions": 7.5, "Pinned-Dependencies": 5,
           "Binary-Artifacts": 7.5, "Code-Review": 7.5, "Branch-Protection": 7.5}
 
@@ -46,10 +48,11 @@ def records(scout_dir):
 
 def band(checks):
     used = {k: w for k, w in WEIGHT.items() if checks.get(k, -1) >= 0}
-    if not used:
-        return None, 0
-    s6 = sum(w * checks[k] for k, w in used.items()) / sum(used.values())
-    return (3 if s6 >= 7.5 else 2 if s6 >= 5 else 1 if s6 >= 2.5 else 0), len(used)
+    weight = sum(used.values())
+    if weight < MIN_WEIGHT:
+        return None, weight
+    s6 = sum(w * checks[k] for k, w in used.items()) / weight
+    return (3 if s6 >= 7.5 else 2 if s6 >= 5 else 1 if s6 >= 2.5 else 0), weight
 
 
 def third_party_imports():
@@ -91,9 +94,9 @@ def main():
         want, used = band(checks)
         if (a.asof - date.fromisoformat(day)).days > 90:
             want = None
-        have = int(row["Security"]) if row["Security"] else None
+        have = int(row["Security"]) if row["Security"].isdigit() else None
         if want != have:
-            out.append(f"line {n} {repo}: Security {have} in registry, {want} from record {day} ({used}/6 checks)")
+            out.append(f"line {n} {repo}: Security {have} in registry, {want} from record {day} (evaluable weight {used:g} of 45)")
     uses = set()
     for f in glob.glob(".github/workflows/*.y*ml"):
         uses |= set(re.findall(r"^\s*-?\s*uses:\s*([\w.-]+/[\w.-]+)", Path(f).read_text(), re.M))

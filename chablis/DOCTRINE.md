@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note); v2.4, 2026-12-22 (Cycle 2 Day 4 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note); v2.4, 2026-12-22 (Cycle 2 Day 4 note); v2.5, 2026-12-23 (Cycle 2 Day 5 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -619,6 +619,25 @@ nine is not seen. (5) **Issue search takes the current name.** `repo:OpenBB-fina
 (137 open, 76,720 stars); `openbq-org/OpenBB` returns 76,772 stars a day later and a cohort. Take the full name from `search/repositories` before a run (Day 2 note
 item 2). (6) The scout's `open_issues` still includes pull requests: exact issues plus open PRs for 9 of 14 scouted repos (scrapy 177 = 98 + 79); the other
 five differ by 1 to 16 (duckdb, a day apart).*
+
+*Note 2026-12-23 (Cycle 2 Day 5, LEARNING_LOG). **Rubric v2.5: the Scorecard marks re-read from source; S6 carries its weight; a Vulnerabilities 10 needs a reachable OSV.**
+(1) **Source read** (ossf/scorecard `main` at `c138c5e`, 2026-12-22, anonymous clone: `docs/checks.md`, `pkg/scorecard/scorecard_result.go`, `checks/all_checks.go`).
+20 checks are registered; SBOM and Webhooks run only with `SCORECARD_EXPERIMENTAL`, so a default run has 18. `GetAggregateScore` skips every check scored below 0 in both
+the numerator and the denominator, which closes the cycle 1 Day 5 question: recomputed from per-check values, 27 of 27 records match the reported score within 0.048.
+Records here carry 14 checks (24), 18 (3, all dated 2026-12-22) or 15 (1); none carries SBOM or Webhooks. (2) **The six weighted checks stand**; the per-check marks and
+counts are the registry table "Scorecard marks". Readings that limit them: Branch-Protection run without an admin token scores the "For administrators" requirements
+"as if all such requirements have been met" (docs), so a weekly value is an upper bound on those tiers, and -1 means no development or release branch was detected;
+Token-Permissions reads workflow files, and its docs say it cannot detect whether the repository's read-only token setting is on, so its 0 (18 of 26) is a floor; Pinned-Dependencies counts a
+`uses:` tag as pinned when its release is immutable (#5248, 2026-10-28; in v5.7.0, not v5.6.0) and a failed lookup as unpinned, so a 10 is not SHA proof and A1 stands;
+Code-Review ignores bot reviews, AI bots included. Which Scorecard version scored a weekly record is not stored by the scout (queue #42). (3) **S6 is quoted with its weight.**
+Of 27 records, 21 carry the full 45, four 37.5 (Branch-Protection -1), one 40, one 22.5 (cymbology, no workflow checks). Counting each missing check as 0 would move four
+bands (cyclonedx-python 3 to 2, databento-python and frictionless-py 2 to 1, cymbology 1 to 0). S6 is applied from 35 of 45, so any one check may be missing; below that the
+cell reads `thin record` and the value stays as evidence. The registry lists the lower band beside each record. This is a choice with no outcome data; `hygiene.py` now reads it.
+(4) **The CLI from a lesson.** The v5.7.0 Linux asset matches the release's checksum file (same origin: integrity, not authorship) and reports commit `d7552fb`, the tag's commit.
+`--repo` fails here because GitHub GraphQL is refused to sessions (HTTP 403). `--local` on a clean `git archive` of `main` runs the 11 file-based checks only (no Branch-Protection or
+Code-Review): evidence about the tree, never a Security record; its output is in the private recon folder. **A Vulnerabilities 10 from it is not read:** with api.osv.dev unreachable
+(CONNECT 403 through the session proxy; no route in the run made without it), three planted controls (two known-vulnerable Python pins, one Go module) all returned 10, "0 existing vulnerabilities detected". The source maps
+"no packages detected" to the same answer, and whether the packages were seen was not separated. The advisory gate keeps the PyPI and npm route (v1.14).*
 
 ## 7. Run contract — state back before any run of size
 

@@ -523,3 +523,17 @@ Template:
 **Registry:** issue evidence on 15 rows; no score changed; review by 2027-03-22.
 **Doctrine change:** §6 v2.4: completion, not closure; a floor call reads the tracker.
 **Cost:** tokens not reported; fetch subagent 26k.
+
+## Day 5 — OpenSSF Scorecard (2026-12-23, cycle 2)
+**Exercise:** Read [ossf/scorecard](https://github.com/ossf/scorecard) `main` (`c138c5e`); recomputed S6 over 27 records of 90 d or less (scout 2026-12-22, current; 19 of 44 repos HTTP 404); tried the CLI.
+**Findings:**
+- 20 checks are registered; SBOM and Webhooks are experimental, so 18 by default. Records here carry 14 (24), 18 (3) or 15 (1).
+- The aggregate drops checks scored -1 from numerator and denominator (`GetAggregateScore`). Recomputing matches 27 of 27 within 0.048. Cycle 1's open question is closed.
+- Branch-Protection without an admin token counts admin-only requirements as met: an upper bound. Token-Permissions reads files only: its 18 zeros of 26 are a floor. Pinned-Dependencies treats immutable-release tags as pinned (#5248, v5.7.0 not v5.6.0): a 10 is not SHA proof.
+- S6 evaluable weight: 21 records 45 of 45, four 37.5, one 40, one 22.5 (cymbology). Counting -1 as 0 moves four bands.
+- CLI: the [v5.7.0](https://github.com/ossf/scorecard/releases/tag/v5.7.0) asset matches its checksum file and the tag's commit. `--repo` is refused (GraphQL 403); `--local` ran 11 file checks. With api.osv.dev unreachable, three planted vulnerable dependencies all returned Vulnerabilities 10.
+- The API fetch for checkout was refused (PROVENANCE_REQUIRED); the scout stores no scoring version.
+**Feed load:** feed 2026-12-22: 9,933 rows read, 34 new (FRED 20, Treasury 14), ledger 23,736, 0 revised. FRED-GOV is complete again after three feeds of HTTP 403. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` cannot write content (queue #15); saved `ledger-2026-12-23.db.gz`, hash verified.
+**Registry:** 27 Security reads; renovate 3 to 2, cymbology 1 to `thin record`; marks table; review by 2027-03-23.
+**Doctrine change:** §6 v2.5: marks re-read from source; S6 applied from 35 of 45 weight; a CLI Vulnerabilities 10 needs reachable OSV. `hygiene.py` reads the weight. Queue #42.
+**Cost:** tokens not reported; fetch subagent 9k.
