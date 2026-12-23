@@ -392,3 +392,14 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Record every day in the window as a call: band, `0 in` for a no-snow forecast, or `no_amount` with PoP. Score `0 in` days against a noise floor (≥1 in median and SWE gain). Code changes: Blake decides; none made or queued.
 **Doctrine change:** §3, a missing value is recorded with its reason. See Amendments, 2026-12-22.
 **Sources:** [Anderson & Wirt 2008, ultrasonic snow depth sensor performance (WSC abstract)](https://westernsnowconference.org/node/718); `mb-data` branch.
+
+## 2026-12-23 — Cycle 2, Day 6: Retrieval-time governance
+**System:** ERM against §4 as amended. Searched 12-23: this repo, private Drive (full text), the salesforce log.
+**Finding:** Nothing to audit yet; one cycle-1 rule was too broad.
+1. **No policy, no code.** No ERM source, design or access policy on those three routes. The salesforce log has 0 entries, so its ERM lessons have not run. None of the 11-23 fixes can be checked. Review 2027-01-22; a written role → scope → path table overturns this.
+2. **API 67.0 confirmed, wider.** From API 67.0 (Summer '26), Apex database operations default to user mode, and classes with no sharing keyword run with user sharing. At 66.0 and earlier, system mode. A class's API version is therefore an access setting: a version bump changes access with no logic diff. (Inference: classes keep the version they were saved at.)
+3. **Agent identity depends on sign-in.** Cycle 1 said the agent always runs as its own user. A Sept 2026 article says an Agentforce service agent runs as the Agent User for anonymous or identified visitors, and as the visitor once authenticated. Employee agents and Apex/Flow action mode not covered. Not yet read on Salesforce's own pages.
+**Risk:** Policy written after code makes the code the policy. A channel serving signed-in and anonymous visitors has two identities; one policy row covers only one.
+**Fix:** Access policy with one row per entry point (LWC, agent anonymous, agent authenticated, Heroku): identity, record scope, class API version. Blake decides; nothing queued.
+**Doctrine change:** §4, identity per entry point; API version is an access setting. See Amendments, 2026-12-23.
+**Sources:** [Apex versioned behavior changes](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/versioned_behavior_changes.htm); [Set an access mode](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm); [Salesforce Ben: Agentforce permissions](https://www.salesforceben.com/agentforce-permissions-explained-agent-users-access-and-security/)
