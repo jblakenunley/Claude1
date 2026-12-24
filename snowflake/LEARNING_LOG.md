@@ -403,3 +403,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Access policy with one row per entry point (LWC, agent anonymous, agent authenticated, Heroku): identity, record scope, class API version. Blake decides; nothing queued.
 **Doctrine change:** §4, identity per entry point; API version is an access setting. See Amendments, 2026-12-23.
 **Sources:** [Apex versioned behavior changes](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/versioned_behavior_changes.htm); [Set an access mode](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm); [Salesforce Ben: Agentforce permissions](https://www.salesforceben.com/agentforce-permissions-explained-agent-users-access-and-security/)
+
+## 2026-12-24 — Cycle 2, Day 7: Output delivery as design
+**System:** morning-brief, Chablis. Re-read the three workflows, `TASK.md` steps 2 and 5–6, and Actions run history 11-24 to 12-23 (`gh api`, read 12-24).
+**Finding:** No cycle-1 delivery fix was built, and the brief's main data channel arrives too late (measured).
+1. **Unchanged.** All three workflows still end `git commit … && git push || echo "nothing new"` and swallow `fetch/feed/scout failed`. 89 runs in the window, 0 failed, while FRED and RSS The TRADE failed daily (Days 4–5). `TASK.md` still records no delivery.
+2. **The trigger is silent.** Step 2 pushes an `mb-trigger-<time>` branch for a fresh 5:33am run. Two push runs in 30 days, both 12-10 evening Denver; none in the morning. Not recorded: whether the task pushed and was refused, or did not push.
+3. **The backup misses the reader.** Of 30 Denver dates, the `mb-data` file landed before 5:33am MST on 2 (12-02, 12-15); 26 landed after; 12-01 and 12-14 got none. Scheduled starts ran 2 to 21 hours after the 11:30 UTC cron.
+4. So the brief's own build (step 2 fallback) is likely the normal path. Inference: nothing records which path served an edition.
+**Risk:** The data the workflow validates is not the data most editions print. A broken trigger or a dead fallback looks like a normal morning.
+**Fix:** Record `data_path: mb-data | self-built` and `trigger: pushed | refused | none` in the `editions` record, with one PushNotification line when self-built two days running. Workflow exit fix as cycle 1. Code changes: Blake decides; none made or queued.
+**Doctrine change:** §2, delivery is measured at the consumer's deadline, and a fallback that serves most runs is the primary path. See Amendments, 2026-12-24.
+**Sources:** [GitHub Docs: events that trigger workflows, `schedule`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) ("can be delayed during periods of high loads… some queued jobs may be dropped"); Actions run history; `mb-data` branch.
