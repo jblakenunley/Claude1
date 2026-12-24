@@ -376,7 +376,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 3. **It cannot meet the 12-19 sample rule.** No 14-day window held more than 9 scored target days.
 4. **A usable outcome goes unread.** RSS The TRADE returned HTTP 410 Gone on all 37 runs since 11-12. Day 14 logged the failure; it is still fetched. The feed's SEC source returned 403 in all 30 logs, and queue #3 has been open since 11-18. Recorded, never acted on.
 **Risk:** The snow signal would have changed the forecast wording on noise. Dead sources stay in the pool.
-**Fix:** Drop the snow hedge for now. Build the source signal first: at 3 consecutive failures, print the source, error and age in the log and flag it to Blake; he decides removal. For snow, compare liquid with liquid (`quantitativePrecipitation` against SWE gain) over the season. Code changes: Blake decides; none made or queued.
+**Fix:** Drop the snow hedge for now. Build the source signal first: at 3 consecutive failures, print the source, error and age in the log and flag it to Blake; he decides removal. For snow, compare liquid with liquid (`quantitativePrecipitation` against SWE gain) over the season. Blake decides; nothing queued.
 **Doctrine change:** §2, backtest before use. See Amendments, 2026-12-21.
 **Sources:** [Judson & Doesken, new-snow density (abstract)](https://mountainscholar.org/items/d9d9c980-8e22-422b-a45c-f9f876cc5418); [NWS API gridpoints](https://weather-gov.github.io/api/gridpoints)
 
@@ -389,7 +389,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 4. **The one unforecast gain is likely noise.** 12-09 shows a median gain of 1.0 in under "Sunny" and "Mostly clear". `max(0, …)` keeps upward depth jitter and drops settling. Ultrasonic depth degrades in wind and storms.
 5. RSS The TRADE: 42 of 44 runs failed; still fetched.
 **Risk:** The scorebook samples only days NWS named an amount. It cannot show a missed storm or tell a dry day from a failure.
-**Fix:** Record every day in the window as a call: band, `0 in` for a no-snow forecast, or `no_amount` with PoP. Score `0 in` days against a noise floor (≥1 in median and SWE gain). Code changes: Blake decides; none made or queued.
+**Fix:** Record every day in the window as a call: band, `0 in` for a no-snow forecast, or `no_amount` with PoP. Score `0 in` days against a noise floor (≥1 in median and SWE gain). Blake decides; nothing queued.
 **Doctrine change:** §3, a missing value is recorded with its reason. See Amendments, 2026-12-22.
 **Sources:** [Anderson & Wirt 2008, ultrasonic snow depth sensor performance (WSC abstract)](https://westernsnowconference.org/node/718); `mb-data` branch.
 
@@ -405,13 +405,13 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Sources:** [Apex versioned behavior changes](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/versioned_behavior_changes.htm); [Set an access mode](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm); [Salesforce Ben: Agentforce permissions](https://www.salesforceben.com/agentforce-permissions-explained-agent-users-access-and-security/)
 
 ## 2026-12-24 — Cycle 2, Day 7: Output delivery as design
-**System:** morning-brief, Chablis. Re-read the three workflows, `TASK.md` steps 2 and 5–6, and Actions run history 11-24 to 12-23 (`gh api`, read 12-24).
+**System:** morning-brief, Chablis. Read 12-24: three workflows, `TASK.md` steps 2, 5–6, Actions runs 11-24 to 12-23.
 **Finding:** No cycle-1 delivery fix was built, and the brief's main data channel arrives too late (measured).
 1. **Unchanged.** All three workflows still end `git commit … && git push || echo "nothing new"` and swallow `fetch/feed/scout failed`. 89 runs in the window, 0 failed, while FRED and RSS The TRADE failed daily (Days 4–5). `TASK.md` still records no delivery.
-2. **The trigger is silent.** Step 2 pushes an `mb-trigger-<time>` branch for a fresh 5:33am run. Two push runs in 30 days, both 12-10 evening Denver; none in the morning. Not recorded: whether the task pushed and was refused, or did not push.
+2. **The trigger is silent.** Step 2 pushes an `mb-trigger-<time>` branch for a fresh 5:33am run. Two push runs in 30 days, both 12-10 evening Denver; none in the morning. Unrecorded: refused, or never pushed.
 3. **The backup misses the reader.** Of 30 Denver dates, the `mb-data` file landed before 5:33am MST on 2 (12-02, 12-15); 26 landed after; 12-01 and 12-14 got none. Scheduled starts ran 2 to 21 hours after the 11:30 UTC cron.
 4. So the brief's own build (step 2 fallback) is likely the normal path. Inference: nothing records which path served an edition.
 **Risk:** The data the workflow validates is not the data most editions print. A broken trigger or a dead fallback looks like a normal morning.
-**Fix:** Record `data_path: mb-data | self-built` and `trigger: pushed | refused | none` in the `editions` record, with one PushNotification line when self-built two days running. Workflow exit fix as cycle 1. Code changes: Blake decides; none made or queued.
+**Fix:** Record `data_path: mb-data | self-built` and `trigger: pushed | refused | none` in the `editions` record, with one PushNotification line when self-built two days running. Workflow exit fix as cycle 1. Blake decides; nothing queued.
 **Doctrine change:** §2, delivery is measured at the consumer's deadline, and a fallback that serves most runs is the primary path. See Amendments, 2026-12-24.
-**Sources:** [GitHub Docs: events that trigger workflows, `schedule`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) ("can be delayed during periods of high loads… some queued jobs may be dropped"); Actions run history; `mb-data` branch.
+**Sources:** [GitHub Docs: events that trigger workflows, `schedule`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) ("can be delayed during periods of high loads… some queued jobs may be dropped"); Actions runs; `mb-data`.
