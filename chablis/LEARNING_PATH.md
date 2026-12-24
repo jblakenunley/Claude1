@@ -19,7 +19,7 @@ reports them; recon output goes to the private Drive folder's `recon/`, never th
 | 3 | Upkeep | Commit cadence, release cadence, bus factor for the same five. Define the 0–3 bands. |
 | 4 | Issue health | Open-vs-closed issue ratio and median response time; decide whether it earns a rubric line. |
 | 5 | OpenSSF Scorecard | Read every Scorecard check; mark which ones Chablis should weight and why. |
-| 6 | License fit | Map common licenses against this repo's proprietary LICENSE. Write the hard-stop list. |
+| 6 | License fit | Map common licenses against the postures of Blake's work (this public repo's `LICENSE` is Apache-2.0; his shipped products are proprietary). Write the hard-stop list. |
 | 7 | Rubric v1 review | Score the first ten watchlist tools end to end; amend §6 where the bands failed. |
 
 ## Week 2 — GitHub Actions supply chain

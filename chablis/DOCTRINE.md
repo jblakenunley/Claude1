@@ -82,7 +82,7 @@ time-to-live. At expiry `_current` flips to 0: binary CURRENT/STALE, no decay.
 
 ## 6. Tool rubric — GitHub tool quality and selection
 
-*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note); v2.4, 2026-12-22 (Cycle 2 Day 4 note); v2.5, 2026-12-23 (Cycle 2 Day 5 note).*
+*Amended by the learning path. v1, 2026-11-18; v1.1, 2026-11-25 (Day 7 note); v1.2, 2026-11-26 (Day 8 note); v1.3, 2026-11-27 (Day 9 note); v1.4, 2026-11-28 (Day 10 note); v1.5, 2026-11-29 (Day 11 note); v1.6, 2026-11-30 (Day 12 note); v1.7, 2026-12-01 (Day 13 note); v1.8, 2026-12-02 (Day 14 note); v1.9, 2026-12-06 (Day 18 note); v1.10, 2026-12-09 (Day 21 note); v1.11, 2026-12-10 (Day 22 note); v1.12, 2026-12-11 (Day 23 note); v1.13, 2026-12-12 (Day 24 note); v1.14, 2026-12-13 (Day 25 note); v1.15, 2026-12-14 (Day 26 note); v1.16, 2026-12-15 (Day 27 note); v1.17, 2026-12-16 (Day 28 note); v1.18, 2026-12-17 (Day 29 note); v2.0, 2026-12-18 (Day 30 note); v2.1, 2026-12-19 (Cycle 2 Day 1 note); v2.2, 2026-12-20 (Cycle 2 Day 2 note); v2.3, 2026-12-21 (Cycle 2 Day 3 note); v2.4, 2026-12-22 (Cycle 2 Day 4 note); v2.5, 2026-12-23 (Cycle 2 Day 5 note); v2.6, 2026-12-24 (Cycle 2 Day 6 note).*
 
 Score each dimension 0–3. A tool enters a 1+Claude system only with a recorded
 score, the evidence behind each number, and a review date (~90 days).
@@ -638,6 +638,21 @@ cell reads `thin record` and the value stays as evidence. The registry lists the
 Code-Review): evidence about the tree, never a Security record; its output is in the private recon folder. **A Vulnerabilities 10 from it is not read:** with api.osv.dev unreachable
 (CONNECT 403 through the session proxy; no route in the run made without it), three planted controls (two known-vulnerable Python pins, one Go module) all returned 10, "0 existing vulnerabilities detected". The source maps
 "no packages detected" to the same answer, and whether the packages were seen was not separated. The advisory gate keeps the PyPI and npm route (v1.14).*
+
+*Note 2026-12-24 (Cycle 2 Day 6, LEARNING_LOG). **Rubric v2.6: a license is resolved from the text in the artifact; stops match by family.**
+(1) **Re-read.** Detector values for all 44 watchlist repos (scout 2026-12-23) and the declared license of 30 published packages (PyPI 28, npm 2) were compared: no package contradicts its repository's
+license family, 27 of the 28 cycle 1 detector values are unchanged, and the 28th repository was renamed (polygon-io to massive-com). No stop in the Day 6 list changes. This repo's `LICENSE` is Apache-2.0
+(GitHub API; one commit, `0cc6d85`, 2026-08-12) and differs from `licenses/LICENSE-APACHE-2.0` by one leading blank line, which corrects the cycle 1 "same text".
+(2) **Metadata is not the text.** fredapi 0.5.2's package record has no license field, expression or classifier, yet its wheel and sdist each ship the Apache-2.0 text: blank metadata is not "no license text".
+cymbology 0.2.3 is the reverse: it declares only "BSD" and neither artifact (17 and 28 files) holds a license file, so a vendored or shipped copy would have no text to keep (the notice duty in the Day 6 note, item 3).
+The "no license text" stop and the Fit license cap are read from the files in the artifact (v1.9 item 2), and a declared license with no text in the artifact is `unresolved at V and S` whatever the metadata says.
+(3) **Match stops by family; read the grant from headers.** One license, several spellings: renovate is `AGPL-3.0` in the GitHub detector and `AGPL-3.0-only` in npm; python-stdnum is `LGPL-2.1` (detector),
+`LGPL` with classifier "LGPLv2+" (PyPI), and "version 2.1 ... or (at your option) any later version" in 338 of 338 source files that name the LGPL. Test stops on the family (GPL, LGPL, AGPL, ELv2, SSPL, BUSL) and record
+"only" or "or later" from the source headers, not from a detector. `scout.py` stores `spdx_id` verbatim and nothing in the repo matches license strings, so no code changes. Whether `AGPL-3.0` and `LGPL-2.1` are
+deprecated SPDX spellings was not checked: spdx.org is refused by the session proxy. (4) **Unread, scoped to this run.** NOASSERTION is 4 of 44: OpenBB's wheel declares Apache-2.0, a second source for the cycle 1 file
+read; airbyte stays ELv2 on the cycle 1 read; amass was not re-read; kjanat/actionlint has no license evidence beyond NOASSERTION and stays out of use until its file is read. The GPL FAQ entries (#UnreleasedMods and the AGPL
+one) and AGPL-3.0 §13 stay unread verbatim, so the Day 6 item 3 reading of them still rests on cycle 1's summary: the fetch agent got PROVENANCE_REQUIRED on all three requests (permission unanswered) and the proxy
+refuses gnu.org and spdx.org to the shell (queue #43).*
 
 ## 7. Run contract — state back before any run of size
 

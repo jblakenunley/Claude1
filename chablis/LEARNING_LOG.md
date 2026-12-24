@@ -537,3 +537,16 @@ Template:
 **Registry:** 27 Security reads; renovate 3 to 2, cymbology 1 to `thin record`; marks table; review by 2027-03-23.
 **Doctrine change:** §6 v2.5: marks re-read from source; S6 applied from 35 of 45 weight; a CLI Vulnerabilities 10 needs reachable OSV. `hygiene.py` reads the weight. Queue #42.
 **Cost:** tokens not reported; fetch subagent 9k.
+
+## Day 6 — License fit (2026-12-24, cycle 2)
+**Exercise:** Re-mapped licenses for all 44 watchlist repos from scout 2026-12-23 (current; 22 of 44 with errors) and the declared license of 30 published packages ([PyPI](https://pypi.org/pypi/fredapi/json) 28, [npm](https://registry.npmjs.org/renovate/latest) 2); read license files inside three artifacts. No other repository was read (session scope).
+**Findings:**
+- `LICENSE` here is Apache-2.0 (GitHub API; one commit, `0cc6d85`, 2026-08-12), not proprietary. It differs from `licenses/LICENSE-APACHE-2.0` by one leading blank line, not "same text" (cycle 1). Path wording fixed.
+- Detector: MIT 19, Apache-2.0 13, NOASSERTION 4, BSD-3-Clause 3, AGPL-3.0 2, MPL-2.0, LGPL-2.1, BSD-2-Clause 1 each. 27 of 28 cycle 1 values unchanged; the 28th was renamed.
+- No package contradicts its repo's license family. fredapi's record has no license metadata, yet its wheel and sdist ship the Apache-2.0 text; cymbology declares "BSD" and neither artifact (17 and 28 files) has a license file.
+- Spellings differ: renovate `AGPL-3.0` (GitHub) and `AGPL-3.0-only` (npm); python-stdnum `LGPL-2.1`, then `LGPL` plus "LGPLv2+" (PyPI), while 338 of 338 headers say 2.1 or any later version.
+- Not read: GPL FAQ entries and AGPL §13 verbatim (fetch agent: PROVENANCE_REQUIRED 3 of 3, unanswered; shell refused gnu.org and spdx.org; auto mode blocked a probe of other hosts, not retried); kjanat/actionlint's license (queue #43).
+**Feed load:** feed 2026-12-23: 9,958 rows read, 28 new (FRED 14, Treasury 14; one FRED_M2SL revision, 23,532.8 to 23,532.1), ledger 23,764. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` cannot write content (queue #15); saved `ledger-2026-12-24.db.gz`, hash verified.
+**Registry:** 44-repo license table; fredapi, python-stdnum Fit re-read, no score changed; review by 2027-03-24.
+**Doctrine change:** §6 v2.6: license resolved from the text in the artifact; stops match by family; grant read from headers.
+**Cost:** tokens not reported; fetch subagent 10k.

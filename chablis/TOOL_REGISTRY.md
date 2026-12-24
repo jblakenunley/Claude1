@@ -63,6 +63,8 @@ Cycle 2 re-scores every row under `DOCTRINE.md` §6 v2.0 (item 7): gates, then t
 | 2026-12-21 | 3 | mortada/fredapi | 1 / 0 / 1 / 3 | none; Upkeep re-read under v2.3 | 2027-03-21 (U) |
 | 2026-12-22 | 4 | the 15 tools in the issue-health table below | unchanged | no score changed; issue-health evidence added (`DOCTRINE.md` §6 v2.4); OpenBB read under `openbq-org/OpenBB` | 2027-03-22 |
 | 2026-12-23 | 5 | the 27 Scorecard records of 90 d or less (table below) | S6 band | renovate Security 3 to 2; cymbology Security 1 to `thin record` (v2.5); 25 unchanged | 2027-03-23 |
+| 2026-12-24 | 6 | mortada/fredapi | 1 / 0 / 1 / 3 | none; Fit's license cap read from the artifact (v2.6): wheel and sdist ship the Apache-2.0 text although the package record has no license metadata | 2027-03-24 |
+| 2026-12-24 | 6 | arthurdejong/python-stdnum | not read / 0 / 1 / 0 | none; artifact `COPYING` is LGPL-2.1 and 338 of 338 headers say "or any later version"; the stop at V and S stands | 2027-03-24 |
 
 Fit for both stays at its 2026-11-25 score (license field re-read in scout 2026-12-18, root license file not re-read). No blank cells on these two: Adoption is `n/a` by B3.
 
@@ -409,6 +411,47 @@ Evidence only: no Fit score is written, because Fit has no bands yet (Day 7) and
 | databento/databento-python | Apache-2.0 | Apache-2.0 | f6529f1 | none from root text |  |
 | alpacahq/alpaca-py | Apache-2.0 | Apache-2.0 | d63ecab | none from root text |  |
 | polygon-io/client-python | MIT | MIT | 0998686 | none from root text |  |
+
+## License re-read, 44 watchlist repos (cycle 2 Day 6, 2026-12-24)
+
+Evidence only; no score changes (`DOCTRINE.md` §6 v2.6). Detector is the scout's `license` field, 2026-12-23 (current, 12.5 h old). Package is the declared license of the latest published package, read from the [PyPI JSON API](https://pypi.org/pypi/fredapi/json) (28 packages) and the [npm registry](https://registry.npmjs.org/renovate/latest) (2) on 2026-12-24. No repository other than this one was read this run (session scope), so the cycle 1 file reads above are not re-read and stand as read on 2026-11-24. Detector values: MIT 19, Apache-2.0 13, NOASSERTION 4, BSD-3-Clause 3, AGPL-3.0 2, MPL-2.0 1, LGPL-2.1 1, BSD-2-Clause 1. 27 of the 28 cycle 1 detector values are unchanged; the 28th, polygon-io/client-python, is now massive-com/client-python (MIT; PyPI `massive` 2.15.0, MIT). No package contradicts its repository's license family; fredapi's record has no license metadata to contradict. Read 2026-12-24; review by 2027-03-24.
+
+| Repo | Detector (scout 2026-12-23) | Package, version | Package license (expression / field / classifier) | Note |
+|---|---|---|---|---|
+| scrapy/scrapy | BSD-3-Clause | scrapy 2.20.0 | BSD-3-Clause |  |
+| apify/crawlee-python | Apache-2.0 | crawlee 1.11.9 | Apache-2.0 |  |
+| dlt-hub/dlt | Apache-2.0 | dlt 1.34.0 | Apache-2.0 / Apache Software License | root Apache-2.0; hub docs carry the dltHub License (cycle 1) |
+| meltano/meltano | MIT | meltano 4.5.0 | MIT |  |
+| duckdb/duckdb | MIT | duckdb 2.0.1 | MIT License | 36 nested files (cycle 1); wheel contents not read |
+| simonw/sqlite-utils | Apache-2.0 | sqlite-utils 4.4 | Apache-2.0 |  |
+| great-expectations/great_expectations | Apache-2.0 | great_expectations 1.25.0 | Apache-2.0 / Apache Software License |  |
+| frictionlessdata/frictionless-py | MIT | frictionless 5.21.0 | MIT / MIT License |  |
+| moj-analytical-services/splink | MIT | splink 5.0.0 | MIT |  |
+| dedupeio/dedupe | MIT | dedupe 3.0.3 | (text in field) / MIT License | license text sits in the field |
+| J535D165/recordlinkage | BSD-3-Clause | recordlinkage 0.16 | BSD-3-Clause / BSD License |  |
+| OpenBB-finance/OpenBB | NOASSERTION | openbb 5.0.0 | Apache-2.0 | detector NOASSERTION; wheel Apache-2.0 agrees with the cycle 1 file read |
+| ccxt/ccxt | MIT | ccxt 4.5.99 | MIT |  |
+| ranaroussi/yfinance | Apache-2.0 | yfinance 1.9.0 | Apache-2.0 / Apache Software License |  |
+| dgunning/edgartools | MIT | edgartools 6.7.0 | MIT / MIT License |  |
+| mortada/fredapi | Apache-2.0 | fredapi 0.5.2 | none | **no license field, expression or classifier**; wheel and sdist each ship `LICENSE` (Apache-2.0 text, read 2026-12-24) |
+| databento/databento-python | Apache-2.0 | databento 0.94.0 | Apache-2.0 |  |
+| alpacahq/alpaca-py | Apache-2.0 | alpaca-py 0.45.0 | Apache-2.0 / Apache Software License |  |
+| massive-com/client-python | MIT | massive 2.15.0 | MIT / MIT License |  |
+| zizmorcore/zizmor | MIT | zizmor 1.33.1 | MIT |  |
+| arthurdejong/python-stdnum | LGPL-2.1 | python-stdnum 2.2 | LGPL / GNU Lesser General Public License v2 or later (LGPLv2+) | wheel `licenses/COPYING` and sdist `COPYING` are LGPL-2.1; 338 of 338 `stdnum` source files that name the LGPL say "version 2.1 ... or (at your option) any later version" |
+| CycloneDX/cyclonedx-python | Apache-2.0 | cyclonedx-bom 9.0.2 | Apache-2.0 / Apache Software License |  |
+| pallets/jinja | BSD-3-Clause | jinja2 3.1.6 | BSD License |  |
+| microsoft/playwright-python | Apache-2.0 | playwright 1.66.1 | Apache-2.0 |  |
+| jadchaar/sec-cik-mapper | MIT | sec-cik-mapper 2.1.0 | MIT License |  |
+| pmart123/cymbology | BSD-2-Clause | cymbology 0.2.3 | BSD | **declares "BSD" only; wheel (17 files) and sdist (28) contain no license file** |
+| rhysd/actionlint | MIT | actionlint-py 1.7.12.25 | (text in field) / MIT License | `actionlint-py` is a third-party packaging, not the repo's own package; license text sits in the field |
+| airbytehq/airbyte | NOASSERTION | airbyte-protocol-models 0.18.0 | MIT / MIT License | the MIT part only (`airbyte-protocol-models`); the platform is ELv2 (cycle 1 file read) |
+| renovatebot/renovate | AGPL-3.0 | renovate 45.50.3 | AGPL-3.0-only | detector `AGPL-3.0`, npm `AGPL-3.0-only`: same family, two spellings |
+| cdxgen/cdxgen | Apache-2.0 | @cyclonedx/cdxgen 12.9.3 | Apache-2.0 |  |
+
+No package route read (Go, Ruby, Actions), detector only: actions/checkout MIT, actions/setup-python MIT, projectdiscovery/subfinder MIT, owasp-amass/amass NOASSERTION (cycle 1: Apache-2.0 under a prepended notice; not re-read), SSLMate/certspotter MPL-2.0, gitleaks/gitleaks MIT, trufflesecurity/trufflehog AGPL-3.0, betterleaks/betterleaks MIT, ossf/scorecard Apache-2.0, anthropics/claude-code-action MIT, dependabot/dependabot-core MIT, jdx/jactionlint MIT, anchore/syft Apache-2.0, **kjanat/actionlint NOASSERTION (no license evidence at all: unread; evidence-only row, not entered)**.
+
+Stops at the registered posture, `DOCTRINE.md` §6 Day 6 note applied to today's values: none new, none lifted. python-stdnum (LGPL-2.1-or-later) stops at V and S; trufflehog and renovate (AGPL) are clear at U and stop at V and S, with H if modified (§13 not re-read, queue #43); airbyte (ELv2) stops at S and H where its UI or API is exposed; certspotter (MPL-2.0) is file-level and clear at U.
 
 ## Exchange terms, public market data (Day 18, 2026-12-06)
 
