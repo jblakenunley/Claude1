@@ -415,3 +415,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Record `data_path: mb-data | self-built` and `trigger: pushed | refused | none` in the `editions` record, with one PushNotification line when self-built two days running. Workflow exit fix as cycle 1. Blake decides; nothing queued.
 **Doctrine change:** §2, delivery is measured at the consumer's deadline, and a fallback that serves most runs is the primary path. See Amendments, 2026-12-24.
 **Sources:** [GitHub Docs: events that trigger workflows, `schedule`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) ("can be delayed during periods of high loads… some queued jobs may be dropped"); Actions runs; `mb-data`.
+
+## 2026-12-25 — Cycle 2, Day 8: Accuracy
+**System:** morning-brief, US 10-yr cell, against §4.1 as amended. Read 12-25: `fetch.py market`/`validate`, `config.json`, 47 `mb-data` files (11-06 to 12-24).
+**Finding:** No cycle-1 fix was built, and the cell's date label hides intraday prints (measured).
+1. **Unchanged.** No `source` field, no `bond_holidays`, no market range gate in `validate`. `sources` still says "Yahoo Finance" on all 47.
+2. **Traced point: 12-24, 5.032 %, 0 bp, as_of 2026-12-24.** Yahoo `^TNX` `regularMarketPrice`. The file was committed 17:51 UTC (12:51 ET). SIFMA's recommended early close that day was 2:00 p.m. So the print is intraday, about 70 minutes before the close, and labeled only with the date.
+3. **One date, two values.** Three sessions appear in two files with different values: 11-13 (5.139 / 5.154), 11-20 (4.948, −10 bp / 4.912, −14 bp) and 12-04 (5.024 / 5.022). Whichever file an edition used, the label read the same.
+4. **No independent check ran.** Yahoo and FRED were refused by this sandbox's proxy (403). The Treasury par-yield page fetch failed. Closes were not re-pulled.
+**Risk:** A provisional value prints as the day's close, up to 3.6 bp off in this archive, and nothing in the record lets a reader or the archive tell the difference.
+**Fix:** Store `regularMarketTime` as a full timestamp plus `state: intraday | close`, judged against the bond calendar, early closes included. Render "intraday HH:MM ET" when not closed. Cycle-1 fixes stand (source, holidays, range gate). Blake decides; nothing queued.
+**Doctrine change:** §4.1, a value carries its state (provisional or final), not only its time. See Amendments, 2026-12-25.
+**Sources:** [SIFMA, Christmas Day 2026 close recommendations](https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-the-christmas-day-and-u-k-boxing-day-holidays-2026) ("an early close at 2:00 p.m. EST on Thursday, December 24, 2026"); `mb-data` branch.
