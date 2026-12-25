@@ -550,3 +550,16 @@ Template:
 **Registry:** 44-repo license table; fredapi, python-stdnum Fit re-read, no score changed; review by 2027-03-24.
 **Doctrine change:** §6 v2.6: license resolved from the text in the artifact; stops match by family; grant read from headers.
 **Cost:** tokens not reported; fetch subagent 10k.
+
+## Day 7 — Rubric review, first ten (2026-12-25, cycle 2)
+**Exercise:** Re-scored the first ten watchlist tools under v2.6; replayed the Security band over all 35 scout files (28 repos with a record). Scout 2026-12-24 was current (17 of 44 repos with errors).
+**Findings:**
+- Five of ten have all four dimensions (cycle 1: three). Crawlee, dlt, meltano and duckdb have no Scorecard record in 35 of 35 files; airbyte's Upkeep is unscored.
+- Upkeep moved on three since 2026-11-25: setup-python 3 to 2, sqlite-utils 1 to 2, great_expectations 3 to 2 (top author 47.0% to 51.0%, across the 50% line v1.1 named). Fit footprints held their bands.
+- Security: 80 record-to-record steps, 4 band changes (renovate 3). renovate's Day 5 cell came from 1 of 24 records (7.38); the median of 13 is 7.75, band 3. By lesson day, newest-record changed the band 4 times, the 14-day median twice. Eleven of 28 records sit within 0.5 of a cut.
+- `great-expectations/great_expectations` is now `fivetran/great_expectations` (GitHub search, PyPI's Repository URL). Fivetran's [press release](https://www.fivetran.com/press/fivetran-to-become-steward-of-the-great-expectations-open-source-community-and-gx-core-project) of 2026-05-13 announces stewardship plans and names no repository. Search 422s on the old name; the scout reads it by redirect.
+- deps.dev still closed: shell refused (session network settings), fetch agent PROVENANCE_REQUIRED 3 of 3. Adoption lapses after 2027-02-19.
+**Feed load:** feed 2026-12-24: 11,818 rows read, 1,884 new (CFTC 1,860 for Monday 12-21, Treasury 14, FRED 10), ledger 25,648, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` cannot write content (queue #15); saved `ledger-2026-12-25.db.gz`, hash verified.
+**Registry:** ten rows re-scored; renovate Security 2 to 3; review by 2027-03-25.
+**Doctrine change:** §6 v2.7: Security is the median band over 14 days; a moved repo is read from `full_name`. `scout.py` stores `full_name`, `hygiene.py` reads the median, the watchlist gains fivetran/great_expectations.
+**Cost:** tokens not reported; fetch subagents 26k.

@@ -42,6 +42,10 @@
       "category": "validation"
     },
     {
+      "repo": "fivetran/great_expectations",
+      "category": "validation"
+    },
+    {
       "repo": "frictionlessdata/frictionless-py",
       "category": "validation"
     },

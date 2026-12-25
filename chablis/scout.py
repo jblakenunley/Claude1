@@ -102,6 +102,7 @@ def signals(full_name, token=None):
         s["errors"]["repo"] = err
         return s
     s.update({
+        "full_name": repo.get("full_name"),  # current owner/name; differs from "repo" when GitHub redirected a moved repo (Day 7, cycle 2)
         "stars": repo.get("stargazers_count"),
         "forks": repo.get("forks_count"),
         "open_issues": repo.get("open_issues_count"),
