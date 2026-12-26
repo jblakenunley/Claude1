@@ -427,3 +427,16 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Store `regularMarketTime` as a full timestamp plus `state: intraday | close`, judged against the bond calendar, early closes included. Render "intraday HH:MM ET" when not closed. Cycle-1 fixes stand (source, holidays, range gate). Blake decides; nothing queued.
 **Doctrine change:** §4.1, a value carries its state (provisional or final), not only its time. See Amendments, 2026-12-25.
 **Sources:** [SIFMA, Christmas Day 2026 close recommendations](https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-the-christmas-day-and-u-k-boxing-day-holidays-2026) ("an early close at 2:00 p.m. EST on Thursday, December 24, 2026"); `mb-data` branch.
+
+## 2026-12-26 — Cycle 2, Day 9: Efficiency
+**System:** morning-brief, against §4 as amended. Read 12-26: `fetch.py`, `TASK.md`, `STYLE.md`, `mb-data` data and news files 12-20 to 12-25.
+**Finding:** No cycle-1 efficiency fix was built; the waste is unchanged and still unpriced (measured unless tagged).
+1. **Points lookups.** 22 `/points` calls in each of 6 runs, 22 distinct URLs, 9.9 s of request time on 12-24. NWS: applications "may cache the grid for a location" and should "check back… periodically."
+2. **Headlines uncapped.** `headlines` prints every candidate: 183–252 lines, 20.8–29.3 KB a day (12-21 to 12-25). The cycle-1 cap (3× section maximum, newest first), simulated on 12-21 to 12-24, keeps 76–81 lines and cuts 65–69% of bytes.
+3. **Slots with no source.** `companies` 0–4 and `financials` 0–5 candidates against 3–4 and 2–3 slots; `world` 37–48 for 3–4. Weekday Asia-Pacific and Middle East, and five of six weekend sections, have no tagged feed, so the writer fills them by search.
+4. **Reuse ignores the source's contract.** Gridpoint endpoints support `If-Modified-Since` / 304; `fetch.py` never sends it. Its stale-forecast fallback appends `?units=us` to reach a fresh copy, a cache-bust (fired 0 times in 6 runs).
+5. **Cost absent.** No usage in the data archive or the `editions` record, so token waste stays an estimate (~7k tokens/day at 4 chars/token, estimate).
+**Risk:** Daily unread context and paid search for slots no feed covers, at a cost nothing records.
+**Fix:** Cycle-1 fixes (1)–(3) stand. Add a slot → source map to `STYLE.md` naming search-filled slots; send `If-Modified-Since` on gridpoint fetches. Blake decides; nothing queued.
+**Doctrine change:** §4, efficiency counted per slot; static lookups cached with re-check; conditional requests before refetch. See Amendments, 2026-12-26.
+**Sources:** [NWS API documentation](https://www.weather.gov/documentation/services-web-api); [NWS API gridpoints FAQ](https://weather-gov.github.io/api/gridpoints) ("The API supports HTTP conditional requests"); `mb-data` branch.
