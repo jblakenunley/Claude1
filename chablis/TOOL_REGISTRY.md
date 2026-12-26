@@ -76,6 +76,8 @@ Cycle 2 re-scores every row under `DOCTRINE.md` §6 v2.0 (item 7): gates, then t
 | 2026-12-25 | 7 | simonw/sqlite-utils | 2 / 2 / 1 / 2 | none; Upkeep falls to 1 after 2027-01-13 without a human commit | 2027-03-25 |
 | 2026-12-25 | 7 | great-expectations/great_expectations | 1 / 2 / 1 / 1 | none; repository now `fivetran/great_expectations` (identity finding, row above) | 2027-03-25 |
 | 2026-12-25 | 7 | renovatebot/renovate | n/a / 3 / 3 / 2 | Security 2 to 3 (v2.7): median of 13 records, not the single record of 12-22 | 2027-03-25 (S) |
+| 2026-12-26 | 8 | actions/checkout | n/a / 1 / 2 / 3 | none; job test re-read on the 2026-12-25 job logs (section below); scores not re-read | 2027-03-25 (scores); 2027-03-26 (job test) |
+| 2026-12-26 | 8 | actions/setup-python | n/a / 2 / 2 / 3 | none; job test re-read on the 2026-12-25 job logs; scores not re-read | 2027-03-25 (scores); 2027-03-26 (job test) |
 
 Fit for both stays at its 2026-11-25 score (license field re-read in scout 2026-12-18, root license file not re-read). No blank cells on these two: Adoption is `n/a` by B3.
 
@@ -234,6 +236,22 @@ Risk is from `docs/checks.md` in ossf/scorecard `main` at commit `c138c5e` (2026
 
 Descriptions, not tests: S6 against the reported overall, Spearman 0.87 (n=27; cycle 1 0.76, n=16). Dropping one of the six at a time gives 0.88 to 0.99 against the full S6.
 
+### Workflow permissions re-read (cycle 2 Day 8, 2026-12-26)
+
+Read from: Actions API `list_workflows`; a depth-1 fetch of all 28 branches, each workflow file parsed by blob; the job logs of the three 2026-12-25 scheduled runs. Branch-level exposure is in the private recon folder (`recon-2026-12-26-claude1-workflow-permissions-reread.md`).
+
+| Workflow | On `main` | `GITHUB_TOKEN Permissions` in the 2026-12-25 job log | The write | Fails the job test (v1.2) |
+|---|---|---|---|---|
+| chablis-feed | yes, SHA-pinned | Contents write, Metadata read | `git push` to `chablis-feed` (step in `out/`) | setup-python and the `main` checkout (neither takes part in the push; the checkout does not persist the token) |
+| chablis-scout | yes, SHA-pinned | Contents write, Metadata read | `git push` to `chablis-scout` | same |
+| morning-brief-data | yes, tag-pinned | Contents write, Metadata read | `git push` to `mb-data`; `git push origin --delete` of the trigger branch (root checkout) | setup-python; both checkouts persist the token while the fetch step holds `CDOT_API_KEY` |
+| chablis-keyed, chablis-probe | no (side branches; still registered active) | not run (no run in the logs read) | `git push` to `chablis-data` (cycle 1 read) | as cycle 1 |
+
+- 5 registered workflows, 11 file versions, on 24 of 28 branches (cycle 1: 11 versions, 23 of 27). All 11 carry one workflow-level `permissions: contents: write` and no job block; triggers across the 11 are `schedule`, `workflow_dispatch` and `push` only; none has a cache or artifact step. The commits API lists 7 commits touching `.github/workflows` on `main`, the newest 2026-11-18.
+- The log's token group is the same for 3 of 3 runs and as on 2026-11-25. A block that names `contents` alone left every other scope out (observed; the GITHUB_TOKEN docs page read has no sentence on unnamed scopes). Every version has its own block, so the repository default-token setting governs only a workflow with none. It could not be read: `actions/permissions` and `actions/permissions/workflow` answer HTTP 403 from the proxy (queue #30).
+- `Cache mode: write` appears in all three logs. GitHub's [2026-06-26 change](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers/) makes cache tokens read-only for untrusted triggers and keeps `push`, `schedule` and `workflow_dispatch` read-write (quoted by the fetch agent); no version here has an untrusted trigger or a cache step.
+- The read/write split moves files between jobs. The [GitHub docs](https://docs.github.com/en/actions/tutorials/store-and-share-data.md) say "You can use the `upload-artifact` and `download-artifact` actions to share data between jobs in a workflow." Neither is in a workflow or had a row; both are now Candidates below and on the watchlist (`actions-candidate`), all four dimensions `not read`. The docs' examples show `upload-artifact@v4` and `download-artifact@v5`: examples, not the newest versions.
+
 ## In use
 
 | Tool | Where | Adoption | Upkeep | Security | Fit | Hard stop | Pin | Evidence | Scored | Review by |
@@ -368,6 +386,8 @@ Day 7 (2026-11-25): scored the first ten watchlist tools (the two Actions above 
 | rhysd/actionlint | workflow-analysis | n/a | 0 | 1 |  | None found (archived: no; advisory-database search 0, control 3, 2026-12-14) | **Day 26 (2026-12-14).** Upkeep 0: L1 last human commit on the default branch 2026-04-19 (239 d); R1 v1.7.12 2026-03-30 (259 d); absence factor 1 (top author 68 of 111 human commits in 365 d), so -1 (GitHub commit search). Security 1 (partial): S6 4.06 from the Scorecard record of 2026-11-09 (scout 2026-12-13, 35 d old). Not entered (Fit blank). See "Forks and successors". **Day 12 (2026-11-30), evidence only, nothing scored.** [`expr_insecure.go`](https://www.github.com/rhysd/actionlint/blob/main/expr_insecure.go) on `main`, read in full, lists under `github` only `head_ref` and `event.*` paths. Not run: the session's permission check refused the install command and it was not retried. License not read. `advisory-database` search for `rhysd/actionlint` surfaced none. Added to the watchlist. | 2026-12-14 | 2027-03-14 |
 | jdx/jactionlint | workflow-analysis |  | 2 |  |  | None found (archived: no; advisory-database search 0, control 3) | **Day 26 (2026-12-14).** Upkeep 2: L3 last human commit 2026-12-13; R3 2.7.2 2026-12-13, 8 release days ([PyPI](https://pypi.org/project/jactionlint/)); absence factor 1 (327 of 334 human commits authored since 2026-10-01; inherited history excluded), so -1. All six 2.7.2 files carry provenance from `jdx/jactionlint` `release.yaml` (PyPI). Ten weeks old, which no band reads. Adoption blank (dependents not read), Security and Fit blank: not entered. | 2026-12-14 | 2027-03-14 |
 | kjanat/actionlint | workflow-analysis |  | 2 |  |  | Not tested (advisory-database search 0, control 3) | **Day 26 (2026-12-14), evidence only.** GitHub fork, created 2026-08-07; one author merged 238 of 245 non-bot pull requests in 90 d (issue search). Releases not read (GitHub page fetch refused); GitHub reports license NOASSERTION, file unread. Added to the watchlist. **Cycle 2 Day 3 (2026-12-21):** Upkeep blank to 2; evidence in the Day 3 Upkeep table. | 2026-12-14 (evidence), 2026-12-21 (U) | 2027-03-14 |
+| actions/upload-artifact | actions-candidate | n/a | not read | not read | not read | Not tested (advisories not searched) | **Cycle 2 Day 8 (2026-12-26), evidence only.** Named by GitHub's docs as the route for files between jobs ([docs](https://docs.github.com/en/actions/tutorials/store-and-share-data.md)); the read/write split (queue #25a) needs it. Added to the watchlist; the scout carries its signals from the next run. Pin, runtime at the SHA and update route (A1 to A3) are read before it is used. | 2026-12-26 | 2027-03-26 |
+| actions/download-artifact | actions-candidate | n/a | not read | not read | not read | Not tested; Day 9 found an advisory naming it as a search control, its affected versions not read here | **Cycle 2 Day 8 (2026-12-26), evidence only.** As upload-artifact. | 2026-12-26 | 2027-03-26 |
 
 ## Rubric v1.1 scoring (Day 7, 2026-11-25)
 

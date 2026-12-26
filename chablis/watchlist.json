@@ -180,6 +180,14 @@
     {
       "repo": "pmart123/cymbology",
       "category": "identifiers"
+    },
+    {
+      "repo": "actions/upload-artifact",
+      "category": "actions-candidate"
+    },
+    {
+      "repo": "actions/download-artifact",
+      "category": "actions-candidate"
     }
   ]
 }

@@ -563,3 +563,17 @@ Template:
 **Registry:** ten rows re-scored; renovate Security 2 to 3; review by 2027-03-25.
 **Doctrine change:** §6 v2.7: Security is the median band over 14 days; a moved repo is read from `full_name`. `scout.py` stores `full_name`, `hygiene.py` reads the median, the watchlist gains fivetran/great_expectations.
 **Cost:** tokens not reported; fetch subagents 26k.
+
+## Day 8 — Permissions (2026-12-26, cycle 2)
+**Exercise:** Re-audited `permissions:` in the 5 registered workflows and every file version on all 28 branches; read the effective token from the three 2026-12-25 job logs. Scout 2026-12-25 was current (19 of 45 repos with errors).
+**Findings:**
+- Unchanged: 11 file versions (24 of 28 branches; cycle 1 23 of 27), each with one workflow-level `permissions: contents: write`, no job block; triggers only `schedule`, `workflow_dispatch`, `push`. `main`'s workflows last changed 2026-11-18 (commits API).
+- Job logs, 3 of 3: Contents write, Metadata read, as on 2026-11-25. Every version has its own block, so the repository default governs none; that setting answers HTTP 403 from the proxy (queue #30).
+- Each write maps to a command: `git push` to `chablis-feed`, `chablis-scout`, `mb-data`; `git push origin --delete` of the trigger branch. morning-brief's checkouts persist the token while the fetch step holds `CDOT_API_KEY`.
+- The read/write split needs files to cross jobs; the [docs](https://docs.github.com/en/actions/tutorials/store-and-share-data.md) name `upload-artifact` and `download-artifact`. Neither is in any version: the fix adds two Actions to vet, now on the watchlist.
+- Logs show `Cache mode: write`; GitHub made [untrusted triggers read-only](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers/) on 2026-06-26. No version has such a trigger or a cache step.
+- New token key `vulnerability-alerts` ([changelog](https://github.blog/changelog/2026-09-03-github-actions-early-september-2026-updates)); not used here.
+**Feed load:** feed 2026-12-25: 9,906 rows read, 17 new (Treasury 14, FRED 3), ledger 25,665, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` takes no content (queue #15); saved `ledger-2026-12-26.db.gz`, hash verified.
+**Registry:** checkout, setup-python job test re-read, scores unchanged; two artifact Actions added, unscored; review by 2027-03-26.
+**Doctrine change:** §6 v2.8: scope read from the job log; a fix that adds an Action is a tool entry.
+**Cost:** tokens not reported; fetch subagents 49k.
