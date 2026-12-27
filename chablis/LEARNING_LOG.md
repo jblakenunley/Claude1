@@ -577,3 +577,17 @@ Template:
 **Registry:** checkout, setup-python job test re-read, scores unchanged; two artifact Actions added, unscored; review by 2027-03-26.
 **Doctrine change:** §6 v2.8: scope read from the job log; a fix that adds an Action is a tool entry.
 **Cost:** tokens not reported; fetch subagents 49k.
+
+## Day 9 — Third-party Actions (2026-12-27, cycle 2)
+**Exercise:** Counted every `uses:` in all 11 workflow versions on 28 branches; audited the production lockfile and bundle (`dist/`) of the two Actions in use and the two the Day 8 split would add. Scout 2026-12-26 was current (18 of 47 repos with errors).
+**Findings:**
+- 30 `uses:` lines (checkout 19, setup-python 11; 12 SHA, 18 tag). No third-party Action. All four are `actions`-org; the Marketplace badge is unread (5 of 5 pages refused, PROVENANCE_REQUIRED).
+- Tier does not predict contents. `npm audit --omit=dev` (control `@actions/artifact` 2.1.1: 10 hits): in-use setup-python v5.6.0 has 1 critical (form-data, in `dist/`) and 4 high; checkout v4.4.0 has 2 high. Their newest tags have 1 high each.
+- upload-artifact v7.0.2: its one critical (cross-spawn) is not in `dist/`; enters, 2 / 2 / 2. download-artifact v8.0.2: critical fast-xml-parser 5.3.4 is in `dist/`; stopped, 1 / 2 / 2. Both pins are HEAD; no commit since 2026-10-07.
+- Their READMEs, and checkout's, close contributions and promise security updates. Without a commit, download-artifact's Upkeep reads 0 from 2027-01-06.
+- download-artifact takes no token unless `github-token` is set (read, not run).
+- [GHSA-cxww-7g56-2vh6](https://github.com/advisories/GHSA-cxww-7g56-2vh6) names download-artifact (fixed 4.1.3); unreviewed GHSA-crfw-6q9f-w49f concerns the `act` runner.
+**Feed load:** feed 2026-12-26: 9,881 rows read, 0 new, ledger 25,665, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). Newest CFTC row 2026-12-21; none yet for Wednesday 12-23 (12-25 was a holiday; cause unchecked). `update_file` takes no content (queue #15); saved `ledger-2026-12-27.db.gz`, hash verified.
+**Registry:** 4 rows re-scored or scored, bundle table; review by 2027-03-27.
+**Doctrine change:** §6 v2.9: an Action's advisory set is its production lock filtered by `dist/`; the stop reads critical only. Queue #44.
+**Cost:** tokens not reported; fetch subagents 19k, both refused.
