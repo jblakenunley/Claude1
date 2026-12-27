@@ -440,3 +440,14 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Cycle-1 fixes (1)–(3) stand. Add a slot → source map to `STYLE.md` naming search-filled slots; send `If-Modified-Since` on gridpoint fetches. Blake decides; nothing queued.
 **Doctrine change:** §4, efficiency counted per slot; static lookups cached with re-check; conditional requests before refetch. See Amendments, 2026-12-26.
 **Sources:** [NWS API documentation](https://www.weather.gov/documentation/services-web-api); [NWS API gridpoints FAQ](https://weather-gov.github.io/api/gridpoints) ("The API supports HTTP conditional requests"); `mb-data` branch.
+
+## 2026-12-27 — Cycle 2, Day 10: Text-to-SQL
+**System:** ERM against §3–4 as amended. Searched 12-27: this repo, private Drive (full text, since 12-20), two Salesforce pages, Spider 2.0.
+**Finding:** Still nothing to score; the vendor path takes structured requests, not SQL.
+1. **No ERM schema or question set.** None on those routes; the cycle-1 fix (semantic layer, 20–30 verified queries, code-injected scope, held-out set) is unbuilt. Review 2027-01-26; a written ERM schema or question list overturns this.
+2. **The leaderboard tops have not moved since 11-27:** 76.23 Lite, 96.70 Snow; DBT tops at 65.6. Bare `Spider-Agent + model` rows sit far lower: 41.86 Lite (Claude Sonnet 4.5), 37.80 Snow, 14.70 DBT. The system around the model carries 35–59 points. Entries are undated; scores "may change slightly over time."
+3. **Salesforce's Oct 2026 path is not text-to-SQL.** Apps and agents send semantic-field requests through the Semantic Query API, also exposed over MCP. "Verified questions" come from Q&A Calibration. Access is by Data 360 "classifications, governance tags, and policies." The two pages say nothing on record sharing or which identity a query runs as.
+**Risk:** An MCP server over the semantic model is a new entry point with no row in the Day 6 access policy. An undocumented identity cannot be assumed to enforce tenant scope.
+**Fix:** Cycle-1 fix stands, narrowed: the model picks measures, filters and verified-query IDs; code compiles the SQL and adds tenant and caller scope. Add MCP and Semantic Query API rows to the access policy. Blake decides; nothing queued.
+**Doctrine change:** §3, the model emits a structured request, never SQL text; vendor sharing is unproven until documented per entry point. See Amendments, 2026-12-27.
+**Sources:** [Spider 2.0 leaderboard](https://spider2-sql.github.io/); [Salesforce Developers, Oct 29 2026: Data 360 and Tableau Semantics](https://developer.salesforce.com/blogs/2026/10/build-trusted-conversational-analytics-with-aiforce-data-360-and-tableau-semantics); [Salesforce: semantic layer for agents](https://www.salesforce.com/blog/semantic-layer-ai-agents-data-360/)
