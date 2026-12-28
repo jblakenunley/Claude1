@@ -451,3 +451,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Cycle-1 fix stands, narrowed: the model picks measures, filters and verified-query IDs; code compiles the SQL and adds tenant and caller scope. Add MCP and Semantic Query API rows to the access policy. Blake decides; nothing queued.
 **Doctrine change:** §3, the model emits a structured request, never SQL text; vendor sharing is unproven until documented per entry point. See Amendments, 2026-12-27.
 **Sources:** [Spider 2.0 leaderboard](https://spider2-sql.github.io/); [Salesforce Developers, Oct 29 2026: Data 360 and Tableau Semantics](https://developer.salesforce.com/blogs/2026/10/build-trusted-conversational-analytics-with-aiforce-data-360-and-tableau-semantics); [Salesforce: semantic layer for agents](https://www.salesforce.com/blog/semantic-layer-ai-agents-data-360/)
+
+## 2026-12-28 — Cycle 2, Day 11: Unstructured prep
+**System:** Dragonwing Signal against §3 as amended. Read 12-28: architecture rev 3 and record workbook (private Drive; specifics stay there). Re-derived from the workbook, not quoted from Day 11.
+**Finding:** No admission fix was built; both files last modified 2026-09-23.
+1. **Admission unchanged (measured).** 27 of 27 snapshots citation-only, no hash; 15 have no document date, 5 no publisher, 3 no source class. Pipeline code: none on any route searched.
+2. **The freshness gate cannot fire.** Checker reports 0 STALE, but 25 of 51 claims have TTL open, so they never age. Qualcomm has since reported FY2026 (secondary report: revenue $43.12bn, published Nov 4, 2026), superseding the seeded FY2025 and Q3 FY2026 reference figures. Nothing in the workbook records that a newer period exists.
+3. **Two negative findings are past their review date** (2026-10-05 and 2026-12-01) with no review recorded.
+4. **Structured route not tested.** EDGAR refused from the shell (proxy 403); the fetch route's permission went unanswered. Undated filing rows remain unrecovered by this route; review 2027-01-27.
+**Risk:** "0 STALE" reads as current while the seed's financial base is a fiscal year old, and expired negatives still back the central finding.
+**Fix:** Cycle-1 fixes (1)–(4) stand. Give periodic sources (filings, earnings releases) a supersession trigger: the next period's publication marks dependent claims STALE regardless of TTL. Checker counts TTL-open claims as "not evaluated", not as passing, and lists overdue review dates as a gate. Raise as a decision record; spec is locked. Blake decides; nothing queued.
+**Doctrine change:** §3, a periodic source is superseded by its next period; an open TTL is unevaluated, not current. See Amendments, 2026-12-28.
+**Sources:** [Constellation Research, Nov 4 2026: Qualcomm Q4 FY2026](https://www.constellationr.com/insights/news/qualcomms-diversification-push-comes-view-q4) ("revenue of $43.12 billion, down 3%"); private Drive workbook (not linked).
