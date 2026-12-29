@@ -463,3 +463,17 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Cycle-1 fixes (1)–(4) stand. Give periodic sources (filings, earnings releases) a supersession trigger: the next period's publication marks dependent claims STALE regardless of TTL. Checker counts TTL-open claims as "not evaluated", not as passing, and lists overdue review dates as a gate. Raise as a decision record; spec is locked. Blake decides; nothing queued.
 **Doctrine change:** §3, a periodic source is superseded by its next period; an open TTL is unevaluated, not current. See Amendments, 2026-12-28.
 **Sources:** [Constellation Research, Nov 4 2026: Qualcomm Q4 FY2026](https://www.constellationr.com/insights/news/qualcomms-diversification-push-comes-view-q4) ("revenue of $43.12 billion, down 3%"); private Drive workbook (not linked).
+
+## 2026-12-29 — Cycle 2, Day 12: Guardrails
+**System:** Chablis against §6 as amended (2026-11-29, 2026-12-18). Read 12-29: `ledger/schema.sql`, `feed/feed.py`, `scout.py`, `chablis/DOCTRINE.md`.
+**Finding:** Policy v1 is unbuilt; schema last changed before 11-29 in every field the policy names.
+1. **Terms and permitted use.** `license` stays optional and free text; no `permitted_use` column. `feed.py` passes a license string for all seven sources, so the gap is in the ledger, not the data: nothing at `source` insert blocks an untagged row.
+2. **Robots.** `robots_checked_at` nullable; no code fetches `robots.txt`. All seven hosts are APIs, so still latent.
+3. **Personal data.** No `contains_personal` field and no rule in Chablis's doctrine, though record verification runs through it.
+4. **Denials.** `fetch()` returns 403 as the string "HTTP 403" into `missing`/`deadletter` with ordinary errors.
+5. **What is enforced is in code.** Rate limits sit at the call site: SEC 0.2 s (SEC: "max request rate: 10 requests/second"; declared User-Agent, skipped if unset), Massive 13 s. They count as enforced, but live as comments, not in the source record.
+6. **New signal.** IETF AI preferences (`train-ai`, `ai-use`, `search`) are at draft-09 (2026-12-14), a WG draft, not an RFC; it "does not: ensure that preferences are followed" and "Preferences are not a security mechanism."
+**Risk:** The first non-API or personal-data source enters with no recorded right, and an access terms change is invisible to the ledger.
+**Fix:** Policy v1 stands. Add `rate_limit` and `declared_identity` to `source`, read by `fetch()`. Record an AI-preference verdict per host with the draft version, stricter of terms, robots and preference governs. Schema change is for Chablis's owner. Blake decides; nothing queued.
+**Doctrine change:** §6, access terms (rate, identity) and AI-usage preferences join the admission record; a preference is a restriction to honor, never a grant. See Amendments, 2026-12-29.
+**Sources:** [IETF draft-ietf-aipref-vocab](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/); [SEC, Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data)
