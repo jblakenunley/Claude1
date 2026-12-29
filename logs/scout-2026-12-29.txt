@@ -1,0 +1,3 @@
+run 2026-12-29T17:15:13Z
+selftest ok (47 watchlist repos)
+wrote out/scout/2026-12-29.json: 47 repos, 19 with at least one error
