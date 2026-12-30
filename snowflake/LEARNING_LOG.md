@@ -479,13 +479,13 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Sources:** [IETF draft-ietf-aipref-vocab](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/); [SEC, Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data)
 
 ## 2026-12-30 — Cycle 2, Day 13: Evaluation
-**System:** morning-brief against §6 as amended. Read 12-30: `render.py check_edition`, `tests/`, `samples/`, and the Playbook `editions` records (10, 11-09 to 12-10).
-**Finding:** None of the cycle-1 items is built. The one edition since 11-17 shows the set grades against the wrong reference (all measured).
-1. **Unchanged.** `check_edition` still tests form only. No regression test uses the 11-06 sample, and `factcheck` is still prose.
-2. **Graded 12-10 on what its record holds.** Item 2: 50 story URLs, none repeated, pass. Item 7: 0 overlap, but the "last three editions" are 11-15 to 11-17, 23 days back, so the pass means nothing. Item 6: 26 URLs carry a date inside the window, and 24 carry no date, so they can't be graded from the record.
-3. **Item 3 trusts a wrong input.** Since 11-20 `fetch.py` had rated Independence Pass "Open, no incidents". CDOT had closed it for winter on 11-03. The writer patched the data file before rendering. So item 3 would pass the wrong value and fail the corrected one.
-4. **Not covered.** 0 story pages were opened, so all 50 stories rest on feed titles. The run fired at 6:58 pm MT against a 5:33 am edition.
+**System:** morning-brief against §6 as amended. Read 12-30: `render.py check_edition`, `tests/`, `samples/`, and Playbook `editions` (10 records, 11-09 to 12-10).
+**Finding:** Cycle-1 items unbuilt; the one edition since 11-17 shows the set grades against an unchecked reference (measured).
+1. **Unchanged.** `check_edition` tests form only; no 11-06 regression case; `factcheck` still prose.
+2. **Graded 12-10 on what its record holds.** Item 2: 50 URLs, none repeated, pass. Item 7: 0 overlap, but the last three editions are 23+ days old, so the pass is vacuous. Item 6: 26 URLs dated in window, 24 undated, ungradable.
+3. **Item 3 trusts a wrong input.** `fetch.py` rated Independence Pass "Open, no incidents" from 11-20; CDOT closed it 11-03. The writer patched the data file, so item 3 passes the wrong value and fails the fix.
+4. **Not covered.** 0 story pages opened (all 50 on feed titles); run fired 6:58 pm MT for a 5:33 am edition.
 **Risk:** A gate that checks only against the data file approves whatever errors that file contains.
-**Fix:** Cycle-1 items stand. Add (11) safety blocks (roads, alerts) cross-checked against an independent source, where "no incident" is absent, not open. (12) Each story either links to a page that was opened or is labeled as title-only. (13) The edition arrives before its deadline. (14) Provisional values print their state. Items 1–8 and 11–14 become regression items that block delivery, targeting about 100%. Items 9–10 are capability items. Seed new items from `factcheck` corrections. Blake decides; nothing queued.
+**Fix:** Cycle-1 items stand. Add (11) roads and alerts cross-checked against an independent source, "no incident" graded absent; (12) each story opened or labeled title-only; (13) delivered before deadline; (14) provisional values print their state. 1–8 and 11–14 block delivery (target ~100%); 9–10 score only. Seed items from `factcheck` corrections. Blake decides; nothing queued.
 **Doctrine change:** §6, an eval also checks the truth of its reference input, and the repeat window is set in days. See Amendments, 2026-12-30.
 **Sources:** [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (regression evals "should have a nearly 100% pass rate"; "20-50 simple tasks drawn from real failures is a great start"); Playbook `editions` (private).
