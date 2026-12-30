@@ -591,3 +591,18 @@ Template:
 **Registry:** 4 rows re-scored or scored, bundle table; review by 2027-03-27.
 **Doctrine change:** §6 v2.9: an Action's advisory set is its production lock filtered by `dist/`; the stop reads critical only. Queue #44.
 **Cost:** tokens not reported; fetch subagents 19k, both refused.
+
+## Day 10 — Secrets in workflows (2026-12-30, cycle 2)
+**Exercise:** The 12-28 and 12-29 runs each did this lesson but left only a patch in the private folder; nothing reached `main` (cause unrecorded). This run re-ran the commit guard and a candidate against 12 fake-value cases, zizmor 1.33.1 `--offline` on 11 workflow versions, branch reach, and the docs. Scout 2026-12-29 was current (19 of 47 repos with errors).
+**Findings:**
+- The live guard does not pass the case matrix (third reproduction); a candidate caught 8 of 8 fake-value leak cases, kept both controls clean and stopped on a bad path. Specifics and reach counts are in the private recon folder.
+- `.github/workflows` on `main` last changed 2026-11-18 (commits API); queue #26 is open.
+- zizmor `secrets-outside-env` fires only under `--persona=auditor`; no persona tests a script's handling of a secret.
+- [Secure use](https://docs.github.com/en/actions/reference/security/secure-use.md) (copy 2026-11-02): "automatic redaction is not guaranteed". [Environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) (copy 2026-12-16): Free has environment secrets and deployment-branch rules for public repositories; silent on a branch's own workflow copy.
+- [Roadmap](https://github.blog/news-insights/product-news/whats-coming-to-our-github-actions-2026-security-roadmap/) (updated 2026-03-30): scoped secrets planned, shipped status unread. [Log scanning](https://github.blog/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs/): still an enterprise preview.
+- CFTC [release schedule](https://cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm) (copy 2026-12-30) lists December releases 16, 18, 23, 30, none on 25 or 28: no row after 12-21 is due before 12-30. It shows no as-of dates.
+- Unread: repository and environment secrets (HTTP 403).
+**Feed load:** feeds 2026-12-27 to 12-29: 9,880, 9,872 and 9,888 rows read, 17 new (FRED), ledger 25,698, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` has no content field (queue #15); saved `ledger-2026-12-30.db.gz`, hash verified.
+**Registry:** zizmor blanks named, Fit re-read; review by 2027-03-30.
+**Doctrine change:** §6 v2.10: guard case matrix; detector coverage read; a roadmap is not a control. Queue #26 amended.
+**Cost:** tokens not reported; fetch subagents 92k.
