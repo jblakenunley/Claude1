@@ -489,3 +489,15 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Cycle-1 items stand. Add (11) roads and alerts cross-checked against an independent source, "no incident" graded absent; (12) each story opened or labeled title-only; (13) delivered before deadline; (14) provisional values print their state. 1–8 and 11–14 block delivery (target ~100%); 9–10 score only. Seed items from `factcheck` corrections. Blake decides; nothing queued.
 **Doctrine change:** §6, an eval also checks the truth of its reference input, and the repeat window is set in days. See Amendments, 2026-12-30.
 **Sources:** [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (regression evals "should have a nearly 100% pass rate"; "20-50 simple tasks drawn from real failures is a great start"); Playbook `editions` (private).
+
+## 2026-12-31 — Cycle 2, Day 14: Observability
+**System:** morning-brief against §6 as amended (2026-12-01). Read 12-31: Actions runs since 12-01, `mb-data` files 12-02 to 12-30, `fetch.py validate`.
+**Finding:** No cycle-1 watchdog was built; every run is still green with "0 validation issues", and the validator cannot see a missing block (measured).
+1. **No consumer, unflagged.** Last `mb-trigger-*` push run 12-11 01:58 UTC; 20 scheduled runs since fed no edition, unreconciled.
+2. **Cron unchanged, never on time.** Still 4:30 MT. 28 runs started 2.1–21.7 h after the slot (median 7.9 h); none before the 5:33 edition. 12-14 MT got no run and no data file, unnoticed.
+3. **A dead source stays a ratio.** RSS The TRADE failed in 28 of 28 files, about 50 consecutive days; the log line still reads "96/97 fetches ok".
+4. **Absent blocks pass.** 12-25: both NRCS SNOTEL fetches failed and `paper.snow` is missing, yet "valid". `validate` range-checks stations only if present. 12-23: NWS points failed, `nws_age_h` null, also "valid". 12-26: NWS age 10.4 h, over the 2 h signal, unflagged.
+**Risk:** A live paper could print without snow or a current forecast while every gate reports health.
+**Fix:** Cycle-1 watchdog stands (separate job, 06:30 MT). Add to `validate` a required-block manifest per weekday: absent block, null age, or a source failing 3 runs in a row is an issue, and the run exits non-zero. After 14 failing days a source is dropped or queued, not refetched. Pause the cron while the edition task is off. Blake decides; nothing queued.
+**Doctrine change:** §6, completeness is checked against a manifest of expected blocks; an absent value is a failure, not a pass. See Amendments, 2026-12-31.
+**Sources:** [GitHub REST API, workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) (run start times); [GitHub community, no assurance on scheduled jobs](https://github.com/orgs/community/discussions/27130); `mb-data` branch.
