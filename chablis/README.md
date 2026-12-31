@@ -14,6 +14,7 @@ tool quality and selection. "Chablis exists to connect you to data."
 | `scout.py` | Signal collector and Actions pin audit (stdlib, no model) |
 | `upkeep.py` | Upkeep scorer from git history (§6 bands; stdlib plus git) |
 | `hygiene.py` | Registry check: passed review dates, Security cells against the newest Scorecard record, imports and Actions with no row (§6 v1.18; stdlib plus git) |
+| `pinsim.py` | Replay of a weekly, grouped, cooldown-filtered pin-update route over a repository's tag history (§6 v2.11; stdlib plus git) |
 | `issues.py` | Issue-health evidence from GitHub issue search: counts and a creation cohort (§6 Day 4 note; stdlib plus `gh`) |
 | `ledger/schema.sql` | Shared ledger schema, including the market data tables |
 | `ledger/master_schema.sql` | Security master schema (`master.db`, a separate private file; not contract C2) |

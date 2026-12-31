@@ -606,3 +606,18 @@ Template:
 **Registry:** zizmor blanks named, Fit re-read; review by 2027-03-30.
 **Doctrine change:** §6 v2.10: guard case matrix; detector coverage read; a roadmap is not a control. Queue #26 amended.
 **Cost:** tokens not reported; fetch subagents 92k.
+
+## Day 11 — Keeping pins current (2026-12-31, cycle 2)
+**Exercise:** Read the cooldown and tag-date code of Dependabot (`fab0c91`), Renovate (`7415fee`) and GitHub's option docs (`4810584`) from anonymous clones; replayed a weekly grouped route over the two pinned Actions' tags (`chablis/pinsim.py`); audited Renovate's resolved set. Scout 2026-12-30 was current (18 of 47 repos with errors).
+**Findings:**
+- Gap unchanged: pins checkout v4.4.0, setup-python v5.6.0; newest v7.0.1, v7.1.0. No update-bot config on 28 branches.
+- 2026 replay: 7 grouped PRs, 8 bumps at any cooldown 0 to 14 d (A3 guessed ten); median merge delay 4, 5, 11, 18 d after tag date. First PR from today's pins: Monday 2027-01-04.
+- Dependabot cooldown covers Actions through `default-days` only (docs table and code agree); default 3 d, not for security updates.
+- Its tag date is git's `creatordate`, which the pusher sets (local test: a 2020-01-01 committer date reads 2020-01-01). checkout v7.0.1: tag 2026-07-17, Release 2026-07-20, so 7 d is 4.15 d from the Release. A date-lookup error skips the filter.
+- Renovate takes the later of git date and Release date; `minimumReleaseAge` is off by default; a missing timestamp holds the update.
+- Renovate 45.60.5 resolved set (596 packages): 0 critical, 1 high (nested node-tar), 4 moderate; control 44.0.0: 19. Its repository-only advisory GHSA-g4qr-hw2h-687r shows in neither the advisory-database search nor `npm audit`.
+- Dependabot on standard runners uses no included minutes ([docs](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-on-actions)). Recommendation unchanged: Dependabot (queue #27).
+**Feed load:** feed 2026-12-30: 9,914 rows read, 27 new (Treasury 14, FRED 13), ledger 25,725, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` takes no content (queue #15); saved `ledger-2026-12-31.db.gz`, hash verified.
+**Registry:** both bots re-read, no score changed; review by 2027-03-31.
+**Doctrine change:** §6 v2.11: a cooldown's date source and missing-date behaviour; repository-only advisories.
+**Cost:** tokens not reported; no fetch subagents.
