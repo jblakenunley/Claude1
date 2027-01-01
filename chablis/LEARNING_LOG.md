@@ -621,3 +621,17 @@ Template:
 **Registry:** both bots re-read, no score changed; review by 2027-03-31.
 **Doctrine change:** §6 v2.11: a cooldown's date source and missing-date behaviour; repository-only advisories.
 **Cost:** tokens not reported; no fetch subagents.
+
+## Day 12 — Workflow injection (2027-01-01, cycle 2)
+**Exercise:** Re-parsed triggers and script text in all 11 workflow versions on 28 branches; ran zizmor 1.34.0, actionlint 1.7.12 and Scorecard 5.7.0 (`--local`) on them and on 16 fixtures (13 unsafe, 3 safe). Scout 2026-12-31 was current (18 of 47 repos with errors). Second repo: outside session scope, not checked.
+**Findings:**
+- Unchanged since 2026-11-30: triggers are `push`, `schedule`, `workflow_dispatch` only; `main`'s workflows last changed 2026-11-18; PR #19 is open. zizmor's result on the live files is in the private recon folder (queue #28).
+- Fixtures: zizmor 13 of 13 unsafe, 0 of 3 safe; actionlint 5; Scorecard Dangerous-Workflow 5 (four injections, one untrusted checkout). Both miss `github.ref_name`, `github.ref`, `inputs` and `workflow_run.head_branch`; their source lists agree (Scorecard `3db5a7e`, actionlint `914e7df`).
+- On the 11 live versions actionlint reports nothing and Dangerous-Workflow scores 10.
+- `actions/checkout` v4.4.0 (the pin) and v7.0.1 refuse fork pull request code under `pull_request_target` and `workflow_run` unless `allow-unsafe-pr-checkout: true`. Read, not run.
+- `pull_request_target` block: the changelog copy (11-30) says all public repositories; the docs copy (12-02, 20:58 UTC) says evaluate mode, enforcing for repositories already on the default policy. Enforcement unseen. Script-injections page refused, 2 of 2.
+- actionlint's `go install` failed (proxy.golang.org unreachable); its release asset, checksum matched, ran.
+**Feed load:** feed 2026-12-31: 11,778 rows read, 1,888 new (CFTC 1,865 for Monday 12-28, Treasury 14, FRED 9), ledger 27,613, 0 revised. Failing: SRC-SEC-EDGAR (NVDA HTTP 403, queue #3). `update_file` takes no content (queue #15); saved `ledger-2027-01-01.db.gz`, hash verified.
+**Registry:** zizmor Fit 3 re-read, actionlint evidence only, checkout guard noted; no score changed; review by 2027-04-01.
+**Doctrine change:** §6 v2.12: coverage measured on a fixture matrix; a clean actionlint or Scorecard result is not evidence of no injection.
+**Cost:** tokens not reported; fetch subagents 44k.
