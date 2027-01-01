@@ -501,3 +501,14 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** Cycle-1 watchdog stands (separate job, 06:30 MT). Add to `validate` a required-block manifest per weekday: absent block, null age, or a source failing 3 runs in a row is an issue, and the run exits non-zero. After 14 failing days a source is dropped or queued, not refetched. Pause the cron while the edition task is off. Blake decides; nothing queued.
 **Doctrine change:** §6, completeness is checked against a manifest of expected blocks; an absent value is a failure, not a pass. See Amendments, 2026-12-31.
 **Sources:** [GitHub REST API, workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) (run start times); [GitHub community, no assurance on scheduled jobs](https://github.com/orgs/community/discussions/27130); `mb-data` branch.
+
+## 2027-01-01 — Cycle 2, Day 15: Human handoff
+**System:** Chablis against §6 as amended (2026-12-02). Read 01-01: schema, `cmd_run`, `chablis-feed.yml`, 42 feed manifests, Actions runs, handoff queue.
+**Finding:** The v1 trigger table is unbuilt, and one trigger has fired for 41 days with no one seeing it (measured).
+1. **No held state.** No `hold` table or confidence column; `quarantine` and `deadletter` still carry a reason with no target, owner or resolved date.
+2. **Failure is swallowed twice.** `cmd_run` now writes `status: failed` per source but still returns 0. The workflow step then appends `|| echo "feed failed"`, so even a non-zero exit would end green. GitHub sets the check run from the exit code: nonzero is `failure`. SEC EDGAR failed in 41 of 42 feeds (HTTP 403), past the 3-run ceiling since 11-21; the last 10 runs all read `success`.
+3. **The one human channel is still a sink.** Queue: 42 open, 1 done, 18 waiting on Blake's choice; oldest 44 days, median 41; no age column. The SEC fix (#3) waits on his choice of contact address, open since 11-18.
+**Risk:** A fired trigger routed to a channel nobody drains, inside a run that reports success, is the same as no trigger.
+**Fix:** v1 stands. Drop the `|| echo`; commit the manifest in an `if: always()` step, then fail the job. `cmd_run` exits 1 when any source fails 3 feeds running. Add an age column; a choice item past 14 days goes to Blake as one batched question. Blake decides; nothing queued.
+**Doctrine change:** §6, a failure signal counts only where the run status reads it, and an escalation target is checked for closures. See Amendments, 2027-01-01.
+**Sources:** [GitHub Docs, Set exit codes](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes) ("Any other exit code indicates the action failed"); [SEC, Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data) ("Please declare your user agent in request headers"); `chablis-feed` branch.
