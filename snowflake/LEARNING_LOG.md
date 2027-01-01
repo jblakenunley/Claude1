@@ -332,7 +332,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-18 — Cycle 2, Day 1: Personal vs company agents
 **System:** all five against §1 as amended; Chablis read from `chablis-feed.yml`, `feed.py` source metadata, the `chablis-feed` branch tree and repo visibility (read 12-18). opc, ERM and Dragonwing are not in this repo; no record here shows their class changed since cycle 1.
-**Finding:** The cycle-1 drift case has reached delivery.
+**Finding:** The cycle-1 drift case has reached delivery (measured).
 1. The repo is public (API, 12-18). The feed workflow commits the public lane to the `chablis-feed` branch: 27 date folders, 2026-11-19 to 12-17, each with a `SRC-FRED-GOV` file. Anyone can read them, so under §1 as amended the feed is company-class for delivery.
 2. The branch README calls the lane "Public domain". `feed.py` labels the FRED source "FRED terms apply". Queue #31 (open since 12-05) records that FRED's service terms bear on this source. The label and the README disagree on the same rows.
 3. Blake's 2026-11-18 decision scopes the feed to him and his agents, "not redistributed". `CLAUDE.md`: pulled data goes to Drive, "never here".
@@ -345,7 +345,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-19 — Cycle 2, Day 2: The six-stage loop
 **System:** morning-brief against §2 as amended. Read on 12-19: `fetch.py` (unchanged since 11-25), `TASK.md`, 41 `mb-data` data files and the Playbook `editions` collection.
-**Finding:** Stages 1, 3 and 5 are unchanged. Stage 4 still has no human pause. Stage 6 is still instrumentation only.
+**Finding:** Stages 1, 3 and 5 are unchanged. Stage 4 still has no human pause. Stage 6 is still instrumentation only (measured).
 1. **No read-back.** No code reads `scores`. The cycle-1 fix was not built. `error_in` is still midpoint-based, against 11-21 (a), and the check uses depth only (b).
 2. **Sample.** 42 scores: 25 hit, 11 high, 6 low. They cover only 18 target days (11-13 to 12-16) because each issuance is scored, so n is 18.
 3. **Bias flips.** On dry days, 8 of 21 scores ran high and none low. On snow days, 6 of 21 ran low and 3 high. The pooled mean is +0.41 in. A single mean, as designed in cycle 1, would hedge snow days the wrong way.
@@ -358,7 +358,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-20 — Cycle 2, Day 3: Coordination checkpoints
 **System:** Chablis against §2 as amended. Read 12-20: git history since 11-20, schema, feed workflow, both queues, `CONTRACTS.md`.
-**Finding:** The checkpoint designed in cycle 1 is untested for sources but bypassed for code.
+**Finding:** The checkpoint designed in cycle 1 is untested for sources but bypassed for code (measured).
 1. **Sources.** No source was added since 11-18 (all seven ids date from `3cf80ec`), so the novelty gate has not had to fire. The `contract` column was not added: `schema.sql` is unchanged since 11-18.
 2. **Code.** 30 unattended Chablis lesson commits went straight to `main`. 7 changed `feed/feed.py`, the C2 producer that the nightly job runs with `contents: write`. 9 changed `watchlist.json`, which the scout reads. No human saw any first.
 3. **Queued after shipping.** Day 21 (12-09) renamed the SEC series, a change C2 readers see, and filed R1 the same day. The code was already live. `CONTRACTS.md` rule 2 says "No silent edits".
@@ -370,7 +370,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-21 — Cycle 2, Day 4: Learning stage
 **System:** morning-brief, plus the Chablis feed. Backtested the cycle-1 signal on 43 `mb-data` files (11-06 to 12-20).
-**Finding:** The cycle-1 signal fails its backtest.
+**Finding:** The cycle-1 signal fails its backtest (measured).
 1. **It would have misfired.** Run day by day, it fires "NWS runs low" on 11-22 to 11-27, from three low records covering two target days. Neither next scored day ran over its band: 11-27 was under; 11-23 was under by depth, inside by SWE.
 2. **The SWE check is one-sided.** It excused 5 of 6 highs and tested no lows. Any 0.1 in gain excused a miss, even against a 2–4 in call. Scaling SWE at 10:1 to 14:1 (from Colorado–Wyoming site means of 72–103 kg/m³) leaves 3–4 high and 3 low over 19 target days: no direction.
 3. **It cannot meet the 12-19 sample rule.** No 14-day window held more than 9 scored target days.
@@ -382,7 +382,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-22 — Cycle 2, Day 5: Data agent: retrieval routing
 **System:** morning-brief against §3 as amended. Read 12-22: `fetch.py`, `config.json`, 44 `mb-data` files (11-06 to 12-21).
-**Finding:** The cycle-1 parser risk did not occur. The gap is what a None means.
+**Finding:** The cycle-1 parser risk did not occur. The gap is what a None means (measured).
 1. **Routing unchanged.** No source added or re-routed since cycle 1. The 11-22 fix was not built: snow calls still come from prose only (`snow_band`), and `forecastGridData` is never read.
 2. **The parser missed nothing.** 216 distinct summit periods. All 80 with an amount sentence parsed. The 12 snow periods with no band carry no amount at all: "slight chance"/"chance", PoP 20–30%, or blowing snow.
 3. **None is ambiguous, and dropped.** `record_calls` skips any day with no band. Dry, no-amount and unparsed all record nothing. Of 39 scorable days, 18 have a call and 21 are never scored. That drops 20 true negatives and hides false negatives.
@@ -406,7 +406,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-24 — Cycle 2, Day 7: Output delivery as design
 **System:** morning-brief, Chablis. Read 12-24: three workflows, `TASK.md` steps 2, 5–6, Actions runs 11-24 to 12-23.
-**Finding:** No cycle-1 delivery fix was built, and the brief's main data channel arrives too late.
+**Finding:** No cycle-1 delivery fix was built, and the brief's main data channel arrives too late (measured).
 1. **Unchanged.** All three workflows still end `git commit … && git push || echo "nothing new"` and swallow `fetch/feed/scout failed`. 89 runs in the window, 0 failed, while FRED and RSS The TRADE failed daily (Days 4–5). `TASK.md` still records no delivery.
 2. **The trigger is silent.** Step 2 pushes an `mb-trigger-<time>` branch for a fresh 5:33am run. Two push runs in 30 days, both 12-10 evening Denver; none in the morning. Unrecorded: refused, or never pushed.
 3. **The backup misses the reader.** Of 30 Denver dates, the `mb-data` file landed before 5:33am MST on 2 (12-02, 12-15); 26 landed after; 12-01 and 12-14 got none. Scheduled starts ran 2 to 21 hours after the 11:30 UTC cron.
@@ -418,7 +418,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-25 — Cycle 2, Day 8: Accuracy
 **System:** morning-brief, US 10-yr cell, against §4.1 as amended. Read 12-25: `fetch.py market`/`validate`, `config.json`, 47 `mb-data` files (11-06 to 12-24).
-**Finding:** No cycle-1 fix was built, and the cell's date label hides intraday prints.
+**Finding:** No cycle-1 fix was built, and the cell's date label hides intraday prints (measured).
 1. **Unchanged.** No `source` field, no `bond_holidays`, no market range gate in `validate`. `sources` still says "Yahoo Finance" on all 47.
 2. **Traced point: 12-24, 5.032 %, 0 bp, as_of 2026-12-24.** Yahoo `^TNX` `regularMarketPrice`. The file was committed 17:51 UTC (12:51 ET). SIFMA's recommended early close that day was 2:00 p.m. So the print is intraday, about 70 minutes before the close, and labeled only with the date.
 3. **One date, two values.** Three sessions appear in two files with different values: 11-13 (5.139 / 5.154), 11-20 (4.948, −10 bp / 4.912, −14 bp) and 12-04 (5.024 / 5.022). Whichever file an edition used, the label read the same.
@@ -480,7 +480,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-30 — Cycle 2, Day 13: Evaluation
 **System:** morning-brief against §6 as amended. Read 12-30: `render.py check_edition`, `tests/`, `samples/`, and Playbook `editions` (10 records, 11-09 to 12-10).
-**Finding:** Cycle-1 items unbuilt; the one edition since 11-17 shows the set grades against an unchecked reference.
+**Finding:** Cycle-1 items unbuilt; the one edition since 11-17 shows the set grades against an unchecked reference (measured).
 1. **Unchanged.** `check_edition` tests form only; no 11-06 regression case; `factcheck` still prose.
 2. **Graded 12-10 on what its record holds.** Item 2: 50 URLs, none repeated, pass. Item 7: 0 overlap, but the last three editions are 23+ days old, so the pass is vacuous. Item 6: 26 URLs dated in window, 24 undated, ungradable.
 3. **Item 3 trusts a wrong input.** `fetch.py` rated Independence Pass "Open, no incidents" from 11-20; CDOT closed it 11-03. The writer patched the data file, so item 3 passes the wrong value and fails the fix.
@@ -492,7 +492,7 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 
 ## 2026-12-31 — Cycle 2, Day 14: Observability
 **System:** morning-brief against §6 as amended (2026-12-01). Read 12-31: Actions runs since 12-01, `mb-data` files 12-02 to 12-30, `fetch.py validate`.
-**Finding:** No cycle-1 watchdog was built; every run is still green with "0 validation issues", and the validator cannot see a missing block.
+**Finding:** No cycle-1 watchdog was built; every run is still green with "0 validation issues", and the validator cannot see a missing block (measured).
 1. **No consumer, unflagged.** Last `mb-trigger-*` push run 12-11 01:58 UTC; 20 scheduled runs since fed no edition, unreconciled.
 2. **Cron unchanged, never on time.** Still 4:30 MT. 28 runs started 2.1–21.7 h after the slot (median 7.9 h); none before the 5:33 edition. 12-14 MT got no run and no data file, unnoticed.
 3. **A dead source stays a ratio.** RSS The TRADE failed in 28 of 28 files, about 50 consecutive days; the log line still reads "96/97 fetches ok".
