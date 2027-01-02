@@ -635,3 +635,18 @@ Template:
 **Registry:** zizmor Fit 3 re-read, actionlint evidence only, checkout guard noted; no score changed; review by 2027-04-01.
 **Doctrine change:** §6 v2.12: coverage measured on a fixture matrix; a clean actionlint or Scorecard result is not evidence of no injection.
 **Cost:** tokens not reported; fetch subagents 44k.
+
+## Day 13 — Actions cost (2027-01-02, cycle 2)
+**Exercise:** Timed the 174 runs the Actions API lists (2026-11-06 to 2027-01-01), costed each live workflow by step, re-read GitHub's billing terms. Scout 2027-01-01 was current (18 of 47 repos with errors).
+**Findings:**
+- Scheduled runs, last 30 d: 151 rounded minutes (feed 54, scout 57, morning brief 40); cycle 1: 118. All 174 runs: 272 rounded, 193.9 unrounded; 0 billable ms on the run timed (public repo).
+- Scout median 87 s over 47 repos (cycle 1: 64 s over 32): 2 minutes a run; the slowest, 119 s, is 1 s under 3.
+- Read/write split (queue #25): 239 minutes per 30 d (cycle 1: 208), 12.0% of a $12 allowance against 7.6% now; assumes 6 s set-up.
+- Terms, from `github/docs` source via code search (fetch refused 8 of 8 pages): allowance is "a monetary amount, not a fixed number of minutes"; Free $12, Pro $18, Team $18; jobs round up; Linux 2-core $0.006.
+- The split's artifacts use storage: Free 500 MB, default retention 90 days; one night's feed is 4.07 MB, about 366 MB over 90 nights uncompressed.
+- Lag: 0 of 30 feeds ready before that day's lesson; last 14 d ran 4.9 to 10.7 h late, against 9 of the 16 before over 11.2 h.
+- Unread: self-hosted charge status (cycle 1's "postponed" is STALE).
+**Feed load:** feed 2027-01-01: 9,863 rows read, 24 new (Treasury 14, FRED 10), ledger 27,637, 0 revised. Failing: SRC-SEC-EDGAR (HTTP 403, queue #3); SRC-UST-CURVE partial (2027 file HTTP 404). `update_file` takes no content (queue #15); saved `ledger-2027-01-02.db.gz`, hash verified.
+**Registry:** no scores; cost section added.
+**Doctrine change:** §6 v2.13: cost carries storage and a source date; a refused page has a second route. §10: lag.
+**Cost:** tokens not reported; fetch subagents 22.6k, refused.
