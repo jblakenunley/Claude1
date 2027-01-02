@@ -512,3 +512,17 @@ NIST AI RMF does not prescribe tolerance: it is "highly contextual", set by the 
 **Fix:** v1 stands. Drop the `|| echo`; commit the manifest in an `if: always()` step, then fail the job. `cmd_run` exits 1 when any source fails 3 feeds running. Add an age column; a choice item past 14 days goes to Blake as one batched question. Blake decides; nothing queued.
 **Doctrine change:** §6, a failure signal counts only where the run status reads it, and an escalation target is checked for closures. See Amendments, 2027-01-01.
 **Sources:** [GitHub Docs, Set exit codes](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes) ("Any other exit code indicates the action failed"); [SEC, Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data) ("Please declare your user agent in request headers"); `chablis-feed` branch.
+
+## 2027-01-02 — Cycle 2, Day 16: Explainability
+**System:** Dragonwing Signal against §6 as amended (2026-12-03). Read 01-02: record workbook, architecture rev 3 (private Drive). Re-derived from the workbook.
+**Finding:** The v1 rationale block is unbuilt; both files last modified 2026-09-23 (measured).
+1. **No roles.** 0 of 39 dependency links carry one.
+2. **No warrant, qualifier or rebuttal fields.** 0 of 4 positive findings name an overturning artifact.
+3. **The checker passes findings with no reasoning.** Two findings read PASS with blank warrant, blank stability test and no approval. A derived-figure correction rests on two TTL-open claims, one superseded by FY2026 (Day 11), with no computation on file.
+4. **Empty on all 16 findings:** approval and stability test. 6 rest on no records.
+5. **Qualifier is derivable now:** each link records its tier. Only role and warrant need authoring.
+6. **New signal.** EU AI Act Art. 50 deployer duties apply from 2 Aug 2026; for AI text on public-interest matters the exit is review by someone "identifiable and empowered to approve, change, or reject". Whether a market brief is in scope is Blake's call; I am not a lawyer.
+**Risk:** PASS tells a reader nothing about why a finding follows or who reviewed it.
+**Fix:** v1 stands. Checker computes the qualifier, flags a blank warrant or role, and blocks an unapproved finding. Approval records reviewer, decision and date. Decision record (spec locked); Blake decides; nothing queued.
+**Doctrine change:** §6, a gate passing a blank warrant is reported as not run; approval names reviewer and decision. See Amendments, 2027-01-02.
+**Sources:** [Ropes & Gray, Art. 50](https://www.ropesgray.com/en/insights/viewpoints/2026/08/102nfqm/you-talkin-to-me-operationalising-the-eu-ai-acts-transparency-obligations); [Morgan Lewis](https://www.morganlewis.com/fr/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august) ("On 2 August 2026, the transparency obligations in Article 50 ... began to apply"); private Drive workbook.
